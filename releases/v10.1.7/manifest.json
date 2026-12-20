@@ -1,0 +1,19 @@
+{
+  "version": "10.1.7",
+  "previous": "10.1.6",
+  "notes": "一次生成增加结构分析及本场质量建议，按通用库与七类专项分轮排查，逐项登记与选择修订",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "c39472f08b53c6733ca2b5e7d609a595c1c298bb10c81574990b77887e3a7b97",
+    "VERSION": "107c0a5b56279959ff63ac491e668fc923047a81f2a9ccdff4132b9690ef327c",
+    "site/index.html": "6433ea86fb11d46b0e433ccb599e22c1a25f8a807b8cb063594c4b8ec35d0d12",
+    "site/pages-preview.html": "aa7e7e615d9570f7e35f55a265bfe8fd72776c278ebfb2f306e0c1465cbea082",
+    "site/workbench.html": "43af43f6f9fed9959318c93f81984377192571c782bdc7ef9dc09b2aa080ee98",
+    "src/index.js": "5ad3fe3cea9343de3a15b8561948f051d0cea3ac7b92f785b44b855b4736aacc",
+    "version.mjs": "609ff8d7f86e6b4f06e4059eef3c7b13c341fea58dca20387149086de0c42c45",
+    "wrangler.jsonc": "b59bab279e9fe6bcd6ac23c58e3045135e92c912b3b0bce2b16e8f181bc20c5b"
+  }
+}
