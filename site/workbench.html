@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.10</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.12</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -292,6 +292,8 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 .cmpHead strong{font-size:17px;white-space:nowrap}
 .cmpFile{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:13px;flex:1;min-width:0}
 .cmpHead button,.cmpFoot button,.cmpControls button{padding:6px 10px;white-space:nowrap;font-size:13px}
+#bClearTable:enabled{color:var(--danger)}
+#bClearTable:enabled:hover{border-color:currentColor;background:color-mix(in srgb,var(--danger) 7%,var(--paper))}
 .cmpFoot{border-top:1px solid var(--line);padding:7px 12px;color:var(--sub);font-size:13px;min-height:48px}
 .cmpFoot select{width:auto;max-width:38%;padding:3px 7px;height:31px}
 .cmpView{position:relative;overflow:auto;min-width:0;overscroll-behavior:contain}
@@ -373,7 +375,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.10</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.12</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -1280,7 +1282,8 @@ function parseRaw(value){
 function serialRows(){return state.board.rows.map(r=>r.map(c=>/["\t\n]/.test(c)?'"'+c.replaceAll('"','""')+'"':c).join('\t')).join('\n')}
 function renderBoard(){
  const b=state.board,s=boardSession;
- if(!Array.isArray(b.rows))b.rows=[];
+ // 旧草稿的默认空行不算表格内容，也不应出现在粘贴框里。
+ if(!Array.isArray(b.rows)||(!b.bookName&&!b.edited&&JSON.stringify(b.rows)==='[["S001","","","",""]]'))b.rows=[];
  if(b.rows.length&&/^(分镜号|镜头号|镜号)$/.test(b.rows[0][0])&&b.rows[0][1].includes('时长'))b.rows=b.rows.slice(1);
  const mark=type=>'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h18l10 10v29H10z M28 4v11h10"/>'+(type==='doc'?'<path d="M16 22h16M16 29h16M16 36h9"/>':'<path d="M15 21h18v16H15zM21 21v16M15 29h18"/>')+'</svg>';
  $('page').innerHTML=`
@@ -1298,7 +1301,7 @@ function renderBoard(){
   <section class="cmpPane"><div class="cmpHead"><strong>剧本原文</strong><span id="bWordName" class="cmpFile"></span><button id="bUpload">上传剧本</button><input hidden id="bWord" type="file" accept=".docx"></div>
   <div id="bDoc" class="cmpView"></div>
   <div class="cmpFoot"><button id="bZoomOut" aria-label="缩小剧本">−</button><span id="bZoom"></span><button id="bZoomIn" aria-label="放大剧本">＋</button><button id="bPaper">原版式</button><span class="grow"></span><button id="bExcerpt" disabled>选文填入 ②</button></div></section>
-  <section class="cmpPane"><div class="cmpHead"><strong>分镜表</strong><span id="bBookName" class="cmpFile"></span><button id="bImport">导入 XLSX</button><input hidden id="bFile" type="file" accept=".xlsx"></div>
+  <section class="cmpPane"><div class="cmpHead"><strong>分镜表</strong><span id="bBookName" class="cmpFile"></span><button id="bImport">导入 XLSX</button><input hidden id="bFile" type="file" accept=".xlsx"><button id="bClearTable" type="button">清空分镜表</button></div>
   <div id="bSheet" class="cmpView"><button class="cmpEmpty" id="bStart">${mark('sheet')}<strong>选择 Excel 分镜表</strong><span>导入 .xlsx 后，勾选镜头号填入 ①</span></button><table id="bTable"><colgroup><col style="width:19%"><col style="width:10%"><col style="width:20%"><col style="width:27%"><col style="width:24%"></colgroup><thead><tr>${boardLabels.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody></tbody></table></div>
   <div class="cmpFoot"><select hidden id="bSheets" aria-label="工作表"></select><span id="bCount"></span><span class="grow"></span><button id="bLess">字−</button><button id="bMore">字＋</button><button id="bClear">取消勾选</button></div></section>
  </div>
@@ -1343,12 +1346,12 @@ function renderBoard(){
  const setIds=a=>{b.ids=$('bIds').value=[...new Set(a)].join('、')};
  for(const [id,key] of Object.entries({bIds:'ids',bPart:'part',bNote:'note',bFolder:'sourceFolder',bSave:'folder',bPrompt:'prompt',bAssets:'assetNotes',bRaw:'raw'})){
   const el=$(id);el.value=b[key]||(id==='bRaw'&&b.rows.length&&!b.bookName?serialRows():'');
-  el.oninput=()=>{b[key]=el.value;if(id==='bIds')checks();if(id==='bRaw')persist();else update()};
+  el.oninput=()=>{b[key]=el.value;if(id==='bIds')checks();if(id==='bRaw'){syncClearButton();persist()}else update()};
  }
  $('bMode').value=b.partMode==='add'?'add':'script';
  $('bMode').onchange=e=>{b.partMode=e.target.value;update()};
  const word=$('bWord'),doc=$('bDoc'),sheet=$('bSheet'),table=$('bTable'),tb=table.tBodies[0],list=$('bSheets');
- let frame,excerpt='',pending=0,active=-1,peer=0,sequence=0;
+ let frame,excerpt='',pending=0,active=-1,peer=0,sequence=0,reading=false;
  function send(action,value){frame?.contentWindow?.postMessage({action,value},'*')}
  function zoom(delta){s.zoom=Math.min(220,Math.max(70,s.zoom+delta));$('bZoom').textContent=s.zoom+'%';send('zoom',s.zoom)}
  function paper(){ $('bPaper').textContent=s.paper?'适应宽度':'原版式';send('paper',!!s.paper)}
@@ -1394,8 +1397,12 @@ function renderBoard(){
   });
   $('bCount').textContent='共 '+(table.hidden?0:b.rows.length)+' 镜 · 已选 '+(table.hidden?0:count);
  }
+ function syncClearButton(){
+  $('bClearTable').disabled=!(b.rows.length||b.bookName||$('bRaw').value||s.book||reading);
+ }
  function draw(){
-  active=-1;const empty=!b.rows.length||(!b.bookName&&!b.edited&&JSON.stringify(b.rows)==='[["S001","","","",""]]');
+  active=-1;const empty=!b.rows.length;
+  syncClearButton();
   $('bStart').hidden=!empty;table.hidden=empty;
   $('bBookName').title=$('bBookName').textContent=b.bookName||'';
   tb.innerHTML=b.rows.map(r=>'<tr>'+r.map((c,j)=>'<td>'+(j?'':'<input type="checkbox">')+'<div contenteditable="plaintext-only" style="'+(j?'':'display:inline')+'">'+esc(c)+'</div></td>').join('')+'</tr>').join('');
@@ -1411,17 +1418,33 @@ function renderBoard(){
    });
   });checks();
  }
- $('bClear').onclick=()=>{const ids=new Set(b.rows.map(r=>r[0].trim()));setIds(split().filter(x=>!ids.has(x)));checks();update()};
+ function removeTableIds(){
+  const ids=new Set(b.rows.map(r=>r[0].trim())),current=split(),keep=current.filter(x=>!ids.has(x));
+  if(keep.length!==current.length)setIds(keep);
+ }
+ $('bClear').onclick=()=>{removeTableIds();checks();update()};
+ $('bClearTable').onclick=()=>{
+  if(!confirm('确定清空分镜表（共 '+b.rows.length+' 行）？\n将清除所有行、粘贴的表格和①中与本表匹配的镜头号。\n保留剧本和其他填写内容，原文件不受影响。'))return;
+  ++sequence;reading=false;
+  removeTableIds();
+  b.rows=[];b.bookName='';b.edited=false;b.raw=$('bRaw').value='';
+  s.book=null;s.sheet=0;options();draw();
+  peer=sheet.scrollTop=sheet.scrollLeft=0;warn('');update();
+  $('bImport').focus({preventScroll:true});
+ };
  function apply(rows,name){
-  if(b.bookName||b.edited){const old=new Set(b.rows.map(r=>r[0].trim()));setIds(split().filter(x=>!old.has(x)))}
+  if(b.bookName||b.edited)removeTableIds();
   b.rows=rows;b.bookName=name;b.edited=true;draw();sheet.scrollTop=sheet.scrollLeft=0;warn('');update()
  }
  function options(){
   list.hidden=!s.book||s.book.sheets.length<2;
   if(s.book){list.replaceChildren(...s.book.sheets.map((x,i)=>new Option(x.name,i)));list.value=String(s.sheet??0)}
+  else list.replaceChildren();
  }
+ function beginRead(){reading=true;syncClearButton();return ++sequence}
+ function finishRead(token){if(alive()&&token===sequence){reading=false;syncClearButton()}}
  async function readBook(file,index){
-  const token=++sequence;
+  const token=beginRead();
   try{
    warn('正在读取工作表…');
    const book=file?await workbook(file):s.book;
@@ -1431,13 +1454,22 @@ function renderBoard(){
    if(!alive()||sequence!==token)return;
    s.sheet=index;options();apply(rows,book.name+' · '+book.sheets[index].name)
   }catch(err){if(alive()&&token===sequence){warn('导入失败，原表已保留。'+err.message);options()}}
+  finally{finishRead(token)}
  }
  list.onchange=()=>readBook(null,+list.value);
  $('bImport').onclick=$('bStart').onclick=()=>$('bFile').click();
  $('bFile').onchange=e=>{const file=e.target.files[0];e.target.value='';if(file)readBook(file,0)};
  $('bLegacy').onclick=()=>$('bText').click();
- function parse(name){try{const rows=parseRaw($('bRaw').value);++sequence;s.book=null;options();apply(rows,name)}catch(e){warn(e.message)}}
- $('bText').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f){const raw=await f.text();if(alive()){b.raw=$('bRaw').value=raw;parse(f.name)}}};
+ function parse(name){try{const rows=parseRaw($('bRaw').value);++sequence;reading=false;s.book=null;options();apply(rows,name)}catch(e){warn(e.message)}}
+ $('bText').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const token=beginRead();
+  try{
+   const raw=await f.text();if(!alive()||token!==sequence)return;
+   b.raw=$('bRaw').value=raw;parse(f.name)
+  }catch(err){if(alive()&&token===sequence)warn('导入失败，原表已保留。'+err.message)}
+  finally{finishRead(token)}
+ };
  $('bParse').onclick=()=>parse('粘贴的分镜表');
  $('bExport').onclick=()=>download('分镜表.tsv','\uFEFF'+serialRows(),'text/tab-separated-values;charset=utf-8');
  $('bAdd').onclick=()=>{if(!table.hidden){let i=b.rows.length+1;while(b.rows.some(r=>r[0]==='S'+String(i).padStart(3,'0')))i++;b.rows.push(['S'+String(i).padStart(3,'0'),'','','',''])}else b.rows=[['S001','','','','']];b.edited=true;draw();sheet.scrollTop=sheet.scrollHeight;update()};

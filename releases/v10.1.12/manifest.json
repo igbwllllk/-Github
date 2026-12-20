@@ -1,0 +1,19 @@
+{
+  "version": "10.1.12",
+  "previous": "10.1.10",
+  "notes": "分镜修改新增「清空分镜表」。确认后批量移除导入行、手填行、粘贴的表格和对应勾选，保留剧本与其他输入。V10.1.11 用于本地目录整理，上一个发布版为 V10.1.10。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "c39472f08b53c6733ca2b5e7d609a595c1c298bb10c81574990b77887e3a7b97",
+    "VERSION": "304804e46e06b2cd48194cb5bd44c8b8f5dc2fc6c0f4ca04e6c6f27ddede9618",
+    "site/index.html": "e16b6c6577ebe2e550b662135187d9a9b19df69bb376798586997d55b7de7565",
+    "site/pages-preview.html": "91c1b7929f3c73278f670dd2518f5be42fc3df93b158c5e388fb161b1d6ecfbe",
+    "site/workbench.html": "97252021d268bc04f2800bc88fd7a2e0f7fcfa5e53794ea61cb0fcd0bca44b59",
+    "src/index.js": "5ad3fe3cea9343de3a15b8561948f051d0cea3ac7b92f785b44b855b4736aacc",
+    "version.mjs": "5831420ca5dc31f69aa9b985d266bafa5595ddb543af1c899ec6c236f1f51d7d",
+    "wrangler.jsonc": "b59bab279e9fe6bcd6ac23c58e3045135e92c912b3b0bce2b16e8f181bc20c5b"
+  }
+}
