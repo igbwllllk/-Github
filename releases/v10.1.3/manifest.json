@@ -1,0 +1,19 @@
+{
+  "version": "10.1.3",
+  "previous": "10.1.2",
+  "notes": "分镜修改只输出受影响组提示词，支持补加情节、原稿定位、资产增替和原格式复用",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "c39472f08b53c6733ca2b5e7d609a595c1c298bb10c81574990b77887e3a7b97",
+    "VERSION": "60e789a597f3e139cfaa4d9dcc43c572f208ee6a0da7b69b1dbd04c4976bb15c",
+    "site/index.html": "f9b2c3f49b60d82279fb833b835264463025ad1b75d98912e433221feabfc68f",
+    "site/pages-preview.html": "4480c15a096c3446e543909ba84641dfa299c2b994483dec73a967f143f661dd",
+    "site/workbench.html": "3618f6f626a4215c4c7fed7c5ecb16a96bf85a51c3b4b05e5bec6721cb1b808d",
+    "src/index.js": "5ad3fe3cea9343de3a15b8561948f051d0cea3ac7b92f785b44b855b4736aacc",
+    "version.mjs": "609ff8d7f86e6b4f06e4059eef3c7b13c341fea58dca20387149086de0c42c45",
+    "wrangler.jsonc": "b59bab279e9fe6bcd6ac23c58e3045135e92c912b3b0bce2b16e8f181bc20c5b"
+  }
+}

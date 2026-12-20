@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>国漫电影分镜工作台 · V10.1.2</title>
+<title>国漫电影分镜工作台 · V10.1.3</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -318,12 +318,16 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 .comparing .cmpInputs input{padding-block:10px}
 @media(max-width:690px){.comparing #page{padding-inline:9px}}
 
+.cmpInputs.boardRefs{margin-top:14px}
+.partSwitch{display:flex;justify-content:flex-end;margin:-36px 0 7px}
+.partSwitch select{width:auto;max-width:49%;font-size:13px;height:29px;padding:2px 6px}
+@container(max-width:975px){.partSwitch{margin:0 0 6px;justify-content:flex-start}.partSwitch select{max-width:100%}}
 </style>
 <body>
 <aside id="rail">
  <div class="brand">
   <svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><g fill="var(--mint)"><path d="M3 18h34v13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><path d="M2.9 15 2 11a3.5 3.5 0 0 1 2.7-4.1L30 1.4a3.5 3.5 0 0 1 4.2 2.7l.9 4.1z"/></g><path d="m9 6 6 7m5-10 6 7M9 17l5 7m7-7 5 7M3 23h34" stroke="var(--nav)" stroke-width="2.3"/><path d="m17 25.5 7 4-7 4Z" fill="var(--nav)"/></svg>
-  <div><strong>国漫电影分镜</strong><span>工作台 <b data-version>V10.1.2</b></span></div>
+  <div><strong>国漫电影分镜</strong><span>工作台 <b data-version>V10.1.3</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -1215,27 +1219,31 @@ function renderBoard(){
   <div id="bSheet" class="cmpView"><button class="cmpEmpty" id="bStart">${mark('sheet')}<strong>选择 Excel 分镜表</strong><span>导入 .xlsx 后，勾选镜头号填入 ①</span></button><table id="bTable"><colgroup><col style="width:19%"><col style="width:10%"><col style="width:20%"><col style="width:27%"><col style="width:24%"></colgroup><thead><tr>${boardLabels.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody></tbody></table></div>
   <div class="cmpFoot"><select hidden id="bSheets" aria-label="工作表"></select><span id="bCount"></span><span class="grow"></span><button id="bLess">字−</button><button id="bMore">字＋</button><button id="bClear">取消勾选</button></div></section>
  </div>
- <div class="cmpControls"><span>文件在本机解析，刷新后需重新选择 Word。</span><span class="grow"></span><button id="bAdd">新增行</button><button id="bDel">删除当前行</button><button id="bExport">导出 TSV</button></div>
+ <div class="cmpControls"><span>分镜表仅供对照，指令只带镜头号和填写的内容。刷新后需重选 Word。</span><span class="grow"></span><button id="bAdd">新增行</button><button id="bDel">删除当前行</button><button id="bExport">导出 TSV</button></div>
  <div role="status" id="bError" class="cmpError"></div>
  <div class="cmpInputs">
  <div><label for="bIds"><i>1</i>修改镜头号</label><textarea id="bIds" placeholder="勾选自动填入，也可手动输入，例如 S001、S003"></textarea></div>
- <div><label for="bPart"><i>2</i>剧本片段重拍</label><textarea id="bPart" placeholder="从左侧复制剧本原文，粘贴到这里"></textarea></div>
+ <div><label for="bPart"><i>2</i>剧本片段 / 补加情节</label><div class="partSwitch"><select id="bMode" aria-label="片段类型"><option value="script">剧本原文</option><option value="add">用户补加动作或情节</option></select></div><textarea id="bPart" placeholder="粘贴原文，或切换为补加情节后填写插入位置与动作"></textarea></div>
  <div><label for="bNote"><i>3</i>本次修改意见</label><textarea id="bNote" placeholder="写明要改的动作、对白、运镜或节奏"></textarea></div>
- <div><label for="bFolder"><i>4</i>本地提示词所在文件夹地址</label><input id="bFolder" placeholder="粘贴原提示词所在的文件夹路径"><small>路径随指令复制，网页不会读取本地目录。</small></div></div>
- <details class="cmpTools"><summary>其他导入方式 · 原完整版提示词 · 保存位置</summary>
+ <div><label for="bFolder"><i>4</i>本地提示词所在文件夹地址</label><input id="bFolder" placeholder="粘贴原提示词所在的文件夹路径"><small>交给能读取本地文件的 AI。填写后优先读此目录，不附粘贴稿。</small></div></div>
+ <div class="cmpInputs boardRefs"><div><label for="bPrompt">原提示词（可选）</label><textarea id="bPrompt" placeholder="粘贴目标组原文，保留资产锚定和时间轴。填了④可留空。"></textarea><small id="bSourceHint"></small></div>
+ <div><label for="bAssets">新增或替换的资产参考（可选）</label><textarea id="bAssets" placeholder="例如 图片3 换为角色雨衣版.png，音频1 沿用。留空沿用原组。"></textarea></div></div>
+ <details class="cmpTools"><summary>其他导入方式 · 原保存位置</summary>
  <label for="bRaw">粘贴五列表格</label><textarea id="bRaw"></textarea>
  <div class="bar"><button id="bParse">解析为表格</button><button id="bLegacy">导入 TSV / CSV</button><input id="bText" type="file" hidden accept=".tsv,.csv,.txt"></div>
- <label for="bPrompt">原完整版提示词（可选）</label><textarea id="bPrompt"></textarea><label for="bSave">本地保存文件夹</label><input id="bSave" placeholder="留空使用默认保存位置"></details>`;
+ <label for="bSave">原保存路径备忘（不随指令复制）</label><input id="bSave" placeholder="留空使用默认保存位置"></details>`;
  const page=$('bView'),alive=()=>page.isConnected;
  page.onclick=()=>focusReader(true);
  const warn=t=>{$('bError').textContent=t};
  const update=()=>{persist();showOut(buildBoard())};
  const split=()=>String(b.ids||'').split(/[\s,，、;；]+/).filter(Boolean);
  const setIds=a=>{b.ids=$('bIds').value=[...new Set(a)].join('、')};
- for(const [id,key] of Object.entries({bIds:'ids',bPart:'part',bNote:'note',bFolder:'sourceFolder',bSave:'folder',bPrompt:'prompt',bRaw:'raw'})){
+ for(const [id,key] of Object.entries({bIds:'ids',bPart:'part',bNote:'note',bFolder:'sourceFolder',bSave:'folder',bPrompt:'prompt',bAssets:'assetNotes',bRaw:'raw'})){
   const el=$(id);el.value=b[key]||(id==='bRaw'&&b.rows.length&&!b.bookName?serialRows():'');
   el.oninput=()=>{b[key]=el.value;if(id==='bIds')checks();if(id==='bRaw')persist();else update()};
  }
+ $('bMode').value=b.partMode==='add'?'add':'script';
+ $('bMode').onchange=e=>{b.partMode=e.target.value;update()};
  const word=$('bWord'),doc=$('bDoc'),sheet=$('bSheet'),table=$('bTable'),tb=table.tBodies[0],list=$('bSheets');
  let frame,excerpt='',pending=0,active=-1,peer=0,sequence=0;
  function send(action,value){frame?.contentWindow?.postMessage({action,value},'*')}
@@ -1335,21 +1343,54 @@ function renderBoard(){
  $('bLess').onclick=()=>size(-1);$('bMore').onclick=()=>size(1);
  size(0);options();draw();showOut(buildBoard());
 }
+function boardReference(raw,ids){
+ if(!raw)return '';
+ // 查找提示词正文，忽略交付 HTML 中的分镜表和 Markdown 代码块外的说明。
+ let groups=[];
+ if(/<pre\b/i.test(raw)){
+  try{groups=readDelivery(raw,'').groups.map(g=>[g.heading||g.id,g.uploads,g.body].filter(Boolean).join('\n'))}
+  catch{return ''}
+ }else{
+  const blocks=[...raw.matchAll(/^```[^\n]*\n([\s\S]*?)^```[ \t]*$/gm)].map(m=>m[1].trim()).filter(x=>/总时长/.test(x));
+  if(blocks.length)groups=blocks;
+  else{
+   const rows=raw.split('\n');
+   if(rows.some(l=>/分镜号|镜头号/.test(l)&&/时长/.test(l)&&/运镜/.test(l)&&/动作/.test(l)))return '';
+   const starts=[...raw.matchAll(/^[ \t]*总时长/gm)].map(m=>m.index);
+   groups=starts.length>1?starts.map((n,i)=>raw.slice(n,starts[i+1]).trim()):[raw];
+  }
+ }
+ if(!ids)return groups.length===1?groups[0]:'';
+ const wanted=ids.toUpperCase().split(/[\s,，、;；]+/).filter(Boolean);
+ const chosen=new Set();
+ for(const id of wanted){
+  const matched=groups.filter(g=>[...g.matchAll(/(?:^|[^a-z0-9-])((?:E\d+-C\d+-)?S\d+)(?![a-z0-9])/ig)].some(m=>{
+   const code=m[1].toUpperCase();
+   return code===id||code.endsWith('-'+id)||(groups.length===1&&id.endsWith('-'+code));
+  }));
+  if(matched.length!==1){
+   if(groups.length===1&&!/\bS\d+\b/i.test(groups[0]))return groups[0];
+   return '';
+  }
+  chosen.add(matched[0]);
+ }
+ return groups.filter(g=>chosen.has(g)).join('\n\n');
+}
 function buildBoard(){
- const b=state.board,original=b.prompt?.trim(),dir=b.sourceFolder?.trim(),ids=b.ids?.trim(),part=b.part?.trim();
- const valid=b.edited||b.bookName||JSON.stringify(b.rows)!=='[["S001","","","",""]]';
+ const b=state.board,ids=b.ids?.trim(),part=b.part?.trim(),note=b.note?.trim(),dir=b.sourceFolder?.trim(),assets=b.assetNotes?.trim();
+ const pasted=b.prompt?.trim(),ref=dir?'':boardReference(pasted,ids);
+ const status=$('bSourceHint');
+ if(status)status.textContent=dir?'优先使用④，粘贴稿不随指令复制。':ref?'仅附匹配的原提示词，请在预览中核对。':pasted?'无法唯一匹配，未附原稿。请粘贴目标组或填写④。':'未填④时可粘贴目标组，或随指令附上原稿。';
  return [
- '【分镜修改】按五列表交付完整提示词，保留逐镜时间轴。'+(ids||part?'只修改指定镜头或重拍片段对应的镜头。两者同时提供时以镜头号限定范围，若不对应先确认。同步受影响的清单、分组和锚定，未修改的原文保留。':original||dir?'只更新表中变化及受影响的清单和锚定，未变化镜头原文保留。':'未提供原提示词，按表生成全部镜头。'),
- ids?'【① 修改镜头号】'+ids:'',
- part?'【② 剧本片段重拍】按原文重拍，逐字保留对白。\n<screenplay>\n'+b.part+'\n</screenplay>':'',
- b.note.trim()?'【③ 本次修改意见】\n'+b.note.trim():'',
- dir?'【④ 本地提示词所在文件夹地址】\n'+dir+'\n读取匹配的原提示词，文件不唯一或无法读取时先索取原稿。不要覆盖原文件。':'',
- (ids||part)&&!dir&&!original?'没有原提示词时先交付指定范围内的修改，缺少定位依据先询问，不编造其余原文。':'',
- '【制作参数】'+(original?settingsText():limitsText()+speechText()),
- original?'以下规范仅用于改写部分，沿用已有正确引用。':groupText(),
- sceneText(),genAssetText(),spokenText(),uploadText(),saveText(b.folder),
- valid&&b.rows.length?'【五列分镜表】\n'+boardLabels.join('\t')+'\n'+serialRows():'',
- original?'【原完整提示词】\n'+original:''
+  '【任务】只改视频提示词，不改、不输出分镜表。'+(ids?'限指定镜头。':'按下述内容定位原稿中的对应段落。')+'未指定内容保持原样，保留原对白，除非明确要求改词。',
+  ids?'【镜头】'+ids:'',
+  part?(b.partMode==='add'?'【用户补加的动作或情节】':'【剧本片段】')+'\n'+b.part:'',
+  note?'【修改意见】'+b.note:'',
+  !part&&!note?'未说明修改内容时先询问，不自行改写。':'',
+  dir?'【原稿】读取以下目录中对应的提示词原文，按镜号或剧情定位。\n'+dir:ref?'【原稿】以末尾所附原提示词为准。':'【原稿】读取随附的原提示词。',
+  '【资产】沿用对应组的场景、人物、道具图片及说话人音频，保留文件名、形态和编号对应关系。'+(assets?'本次指定的参考优先。\n'+b.assetNotes:''),
+  '【输出】仅输出受影响组修改后的完整提示词，每组独立代码块。照原稿的总时长、资产锚定、风格、场景、逐镜时间轴和结尾格式排版，不附说明。原稿不可读、定位不唯一、镜号与片段冲突或缺必要资产时，先问缺项。',
+  ref?'【原提示词】\n'+ref:''
  ].filter(Boolean).join('\n\n');
 }
 
@@ -1769,7 +1810,7 @@ async function copyText(){
  }
 }
 function showOut(text,error=''){
- const title=['制作指令','分镜修改指令','返修指令','排查扫尾指令','问题库预览','制作参数','升级指令'];
+ const title=['制作指令','提示词修改指令','返修指令','排查扫尾指令','问题库预览','制作参数','升级指令'];
  if(state.tab===4&&text.startsWith('【问题库采集】'))title[4]='问题库采集指令';
  if(state.tab===3)title[3]=text.startsWith('【排查扫尾 · 统一修改】')?'确认修改指令':'逐项排查指令';
  const changed=sourceTab!==state.tab||$('outTitle').textContent!==title[state.tab];
