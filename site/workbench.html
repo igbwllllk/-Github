@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.5</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.6</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -320,7 +320,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 @media(max-width:690px){.comparing #page{padding-inline:9px}}
 
 .cmpInputs.boardRefs{margin-top:14px}
-.editPlan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);margin-bottom:14px}.editPlan label{margin:0;font-size:13px;color:var(--sub)}.editPlan select,.editPlan input{width:100%;margin-top:5px}.editPlan small{display:block;margin-top:4px}.editPlan .planHint{grid-column:1/-1;margin:0;font-size:12px;color:var(--muted)}
+.editPlan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);margin-bottom:14px}.editPlan label{margin:0;font-size:13px;color:var(--sub)}.editPlan select,.editPlan input{width:100%;margin-top:5px}.seconds,#bOptions,.planHint{display:flex;align-items:center;gap:10px}.seconds>*{min-width:0;flex:1}#bOptions{grid-column:1/-1;flex-wrap:wrap;gap:10px 24px}.editPlan input[type=checkbox]{width:auto;margin:0;vertical-align:middle}.editPlan #bAlsoWrap{margin-top:7px}.planHint button{padding:5px 10px;white-space:nowrap}#bInvalid{color:var(--danger)}.editPlan small{display:block;margin-top:4px}.editPlan .planHint{grid-column:1/-1;margin:0;font-size:12px;color:var(--muted)}
 @container(max-width:760px){.editPlan{grid-template-columns:1fr 1fr}}
 @container(max-width:500px){.editPlan{grid-template-columns:1fr}}
 .partSwitch{display:flex;justify-content:flex-end;margin:-36px 0 7px}
@@ -343,7 +343,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.5</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.6</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -594,7 +594,7 @@ function loadPlatform(s){
 const defaults=()=>({
  settings:{platform:'Seedance2.5',...platformPresets['Seedance2.5'],preferences:{},ratio:'16:9',style:'3D国漫电影质感',slowMin:4,slowMax:5,normalMin:5,normalMax:6,fastMin:7,fastMax:8,music:'无背景音乐',letter:'无画面文字、字幕、标题',limit:'',folder:''},
  gen:{ep:'1',sc:'',target:'',note:'',folder:'',source:'',script:'',assets:'',space:'',state:'',fixed:'',safety:'',pre:''},
-board:{raw:'',prompt:'',note:'',folder:'',rows:[['S001','','','','']],mode:'prompt',output:'independent',durationMode:'ai',duration:'',readFiles:true,format:true,ids:'',part:'',partMode:'script',sourceFolder:'',assetNotes:''},
+board:{raw:'',prompt:'',note:'',folder:'',rows:[['S001','','','','']],mode:'prompt',output:'independent',durationMode:'ai',duration:'',readFiles:true,format:false,alsoPrompt:false,bookName:'',edited:false,ids:'',part:'',partMode:'script',sourceFolder:'',assetNotes:''},
 repair:{modify:false,readFiles:true,issue:'',folder:'',script:'',duration:'',format:true},
  sweep:{board:'',assets:'',prompt:'',script:'',confirm:''},
  library:{version:LIBVER,path:'',md:defaultMd},
@@ -613,6 +613,18 @@ if(!state.navVersion){
  if(typeof r.readFiles==='boolean')b.readFiles=r.readFiles; if(typeof r.format==='boolean')b.format=r.format; if(r.modify)b.mode='board'; state.navVersion=2;
 }
 state.board.mode=state.board.mode==='board'?'board':'prompt'; state.board.output=state.board.output==='source'?'source':'independent'; state.board.durationMode=state.board.durationMode==='manual'?'manual':'ai';
+if(!state.repairMigrated){
+ const b=state.board,r=state.repair;
+ if(b.mode==='board')b.alsoPrompt=true;
+ if(r.folder&&!b.sourceFolder)b.sourceFolder=r.folder;
+ if(r.duration&&(!b.duration||String(b.duration)===String(r.duration))){
+  b.duration=String(r.duration).trim().replace(/\s*秒$/,'');
+  b.durationMode='manual';
+ }
+ if(!(r.issue||r.folder||r.script||r.duration||r.modify))b.format=false;
+ state.repairMigrated=true;
+ persist();
+}
 loadPlatform(state.settings);
 state.upgrade={...base.upgrade,...state.upgrade};
 if(!state.library||typeof state.library.md!=='string')state.library={...base.library};
@@ -884,13 +896,12 @@ window.addEventListener('resize',()=>{fitWidth();moveMark();queueMeters()});
 
 // 折叠时保留本轮的关键设置，避免隐藏平台和资料状态。
 function foldedCaption(i){
- const s=state.settings,g=state.gen,r=state.repair,q=sweepImport||state.sweep;
+ const s=state.settings,g=state.gen,q=sweepImport||state.sweep;
  const platform=()=>document.querySelector('.durationGrid+small.error')?'请检查时长':s.platform+' · '+rangeText(s.hardLow,s.hardHigh)+' 秒';
  const asset=[g.source?.trim()?'资料路径':'',g.script?.trim()?'剧本':'',g.assets?.trim()?'台账':''].filter(Boolean).join(' · ');
  const titles=[
   [['第'+(g.ep.trim().replace(/^E/i,'')||1)+'回',g.sc.trim()?'第'+g.sc.trim()+'场':'整回',g.target.trim()].filter(Boolean).join(' · '),platform(),asset||'随对话提供',g.note.trim()?'含补充要求':g.folder.trim()?'指定目录':'默认目录'],
   [(state.board.rows?.length||0)+' 行',state.board.prompt.trim()?'沿用原稿':'按表生成'],
-  [r.modify?'同步更新原稿':'仅交返修结果'],
   [sweepImport?sweepImport.groups.length+' 组 · 导入稿':q.prompt.trim()?'已粘贴提示词':'待提供资料',q.confirm.trim()?'已填确认项':'尚未确认'],
   [state.library.path.trim()?'已指定目录':'随对话提供','内置库 '+LIBVER],
   [platform(),s.ratio+' · '+s.style,'普通 '+rangeText(s.normalMin,s.normalMax)+' 字/秒'],
@@ -898,7 +909,7 @@ function foldedCaption(i){
  ];
  return titles[state.tab][i]||'';
 }
-const groupIcons=[['scope','clock','folder','sliders'],['board','doc'],['repair'],['audit','check'],['folder','library'],['clock','sliders','voice'],['upgrade']];
+const groupIcons=[['scope','clock','folder','sliders'],['board','doc'],['audit','check'],['folder','library'],['clock','sliders','voice'],['upgrade']];
 function enhancePanels(){
  const page=$('page'),h1=page.querySelector('h1');
  if(!h1)return;
@@ -923,7 +934,7 @@ function enhancePanels(){
   ui.closed[entry.key]=closed;
  }
  headings.forEach((heading,index)=>{
-  const key=state.tab+'-'+index;
+  const key=(state.tab>=2?'v6-'+state.tab:state.tab)+'-'+index;
   const content=document.createElement('div');content.className='panelBody';content.id='part'+key;
   while(heading.nextSibling)content.append(heading.nextSibling);
   heading.after(content);
@@ -1235,10 +1246,13 @@ function renderBoard(){
  $('page').innerHTML=`
  <div class="compareTop"><h1>分镜修改</h1><label><input id="bSync" type="checkbox">联动滚动</label><button id="bView" class="primary">预览与复制指令</button></div>
  <div class="editPlan" aria-label="修改设置">
-  <label>修改对象<select id="bTarget"><option value="prompt">视频提示词</option><option value="board">分镜表</option></select><small>默认生成提示词，可切换为同步修改分镜</small></label>
-  <label>输出方式<select id="bOutput"><option value="independent">生成独立文件</option><option value="source">修改原文件内容</option></select><small>独立文件会保留原文件</small></label>
-  <label>时长<select id="bDurationMode"><option value="ai">AI 自行判断</option><option value="manual">手动填写秒数</option></select><input id="bDuration" type="number" min="0" step="0.1" placeholder="例如 5.0" hidden><small>根据动作、对白和节奏估算</small></label>
-  <p class="planHint">先选修改对象，再填写下面的镜头、剧本片段和修改要求。精准返修已经合并到这里。</p>
+  <div><label for="bTarget">修改对象</label><select id="bTarget"><option value="prompt">只改视频提示词</option><option value="board">修改分镜表</option></select>
+  <label id="bAlsoWrap" hidden><input type="checkbox" id="bAlso"> 同步修改对应提示词</label></div>
+  <div><label for="bOutput">输出方式</label><select id="bOutput"><option value="independent">生成独立文件</option><option value="source">修改原文件内容</option></select></div>
+  <div><label for="bDurationMode">本次片段总时长</label><div class="seconds"><select id="bDurationMode"><option value="ai">AI 自行判断</option><option value="manual">指定秒数</option></select><input id="bDuration" aria-label="目标秒数" type="text" inputmode="decimal" placeholder="如 6.5 秒" hidden></div>
+  <small id="bInvalid" role="alert"></small></div>
+  <div class="planHint"><button id="bAdvanced" aria-expanded="false" aria-controls="bOptions">高级设置</button> <span id="bHint"></span></div>
+  <div id="bOptions" hidden><label><input id="bRead" type="checkbox"> 允许 AI 读取本地文件</label><label id="bFormatWrap"><input id="bFormat" type="checkbox"> 加入一次生成格式（仅补缺项）</label></div>
  </div>
  <div class="cmpGrid">
   <section class="cmpPane"><div class="cmpHead"><strong>剧本原文</strong><span id="bWordName" class="cmpFile"></span><button id="bUpload">上传剧本</button><input hidden id="bWord" type="file" accept=".docx"></div>
@@ -1248,29 +1262,43 @@ function renderBoard(){
   <div id="bSheet" class="cmpView"><button class="cmpEmpty" id="bStart">${mark('sheet')}<strong>选择 Excel 分镜表</strong><span>导入 .xlsx 后，勾选镜头号填入 ①</span></button><table id="bTable"><colgroup><col style="width:19%"><col style="width:10%"><col style="width:20%"><col style="width:27%"><col style="width:24%"></colgroup><thead><tr>${boardLabels.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody></tbody></table></div>
   <div class="cmpFoot"><select hidden id="bSheets" aria-label="工作表"></select><span id="bCount"></span><span class="grow"></span><button id="bLess">字−</button><button id="bMore">字＋</button><button id="bClear">取消勾选</button></div></section>
  </div>
- <div class="cmpControls"><span>分镜表仅供对照，指令只带镜头号和填写的内容。刷新后需重选 Word。</span><span class="grow"></span><button id="bAdd">新增行</button><button id="bDel">删除当前行</button><button id="bExport">导出 TSV</button></div>
+ <div class="cmpControls"><span>指令不附整张表。刷新后需重选 Word。</span><span class="grow"></span><button id="bAdd">新增行</button><button id="bDel">删除当前行</button><button id="bExport">导出 TSV</button></div>
  <div role="status" id="bError" class="cmpError"></div>
  <div class="cmpInputs">
  <div><label for="bIds"><i>1</i>修改镜头号</label><textarea id="bIds" placeholder="勾选自动填入，也可手动输入，例如 S001、S003"></textarea></div>
  <div><label for="bPart"><i>2</i>剧本片段 / 补加情节</label><div class="partSwitch"><select id="bMode" aria-label="片段类型"><option value="script">剧本原文</option><option value="add">用户补加动作或情节</option></select></div><textarea id="bPart" placeholder="粘贴原文，或切换为补加情节后填写插入位置与动作"></textarea></div>
  <div><label for="bNote"><i>3</i>本次修改 / 返修要求</label><textarea id="bNote" placeholder="写明要改的动作、对白、运镜或节奏"></textarea></div>
- <div><label for="bFolder"><i>4</i>本地提示词所在文件夹地址</label><input id="bFolder" placeholder="粘贴原提示词所在的文件夹路径"><small>交给能读取本地文件的 AI。填写后优先读此目录，不附粘贴稿。</small></div></div>
- <div class="cmpInputs boardRefs"><div><label for="bPrompt">原提示词（可选）</label><textarea id="bPrompt" placeholder="粘贴目标组原文，保留资产锚定和时间轴。填了④可留空。"></textarea><small id="bSourceHint"></small></div>
+ <div><label for="bFolder"><i>4</i>原稿所在文件夹</label><input id="bFolder" placeholder="填写原稿目录，或随指令提供文件"><small><span id="bPathHint"></span></small></div></div>
+ <div class="cmpInputs boardRefs"><div id="bRefBox"><label for="bPrompt">原提示词（可选）</label><textarea id="bPrompt" placeholder="粘贴目标组原文，保留资产锚定和时间轴。填了④可留空。"></textarea><small id="bSourceHint"></small></div>
  <div><label for="bAssets">新增或替换的资产参考（可选）</label><textarea id="bAssets" placeholder="例如 图片3 换为角色雨衣版.png，音频1 沿用。留空沿用原组。"></textarea></div></div>
  <details class="cmpTools"><summary>其他导入方式 · 原保存位置</summary>
  <label for="bRaw">粘贴五列表格</label><textarea id="bRaw"></textarea>
  <div class="bar"><button id="bParse">解析为表格</button><button id="bLegacy">导入 TSV / CSV</button><input id="bText" type="file" hidden accept=".tsv,.csv,.txt"></div>
  <label for="bSave">原保存路径备忘（不随指令复制）</label><input id="bSave" placeholder="留空使用默认保存位置"></details>`;
  const page=$('bView'),alive=()=>page.isConnected;
- const target=$('bTarget'),output=$('bOutput'),durationMode=$('bDurationMode'),duration=$('bDuration');
- target.value=b.mode;output.value=b.output;durationMode.value=b.durationMode;duration.value=b.duration||'';duration.hidden=b.durationMode!=='manual';
- target.onchange=e=>{b.mode=e.target.value;persist();showOut(buildBoard())};
- output.onchange=e=>{b.output=e.target.value;persist();showOut(buildBoard())};
- durationMode.onchange=e=>{b.durationMode=e.target.value;duration.hidden=e.target.value!=='manual';persist();showOut(buildBoard())};
- duration.oninput=e=>{b.duration=e.target.value;persist();showOut(buildBoard())};
- page.onclick=()=>focusReader(true);
  const warn=t=>{$('bError').textContent=t};
- const update=()=>{persist();showOut(buildBoard())};
+ const update=()=>{persist();refreshPlan()};
+ function refreshPlan(){
+  const board=b.mode==='board',prompt=!board||b.alsoPrompt,manual=b.durationMode==='manual';
+  $('bAlsoWrap').hidden=!board;
+  $('bRefBox').hidden=$('bFormatWrap').hidden=!prompt;
+  $('bFolder').disabled=!b.readFiles;
+  $('bPathHint').textContent=!b.readFiles?'已关闭本地读取，目录不会复制。':board?'请提供原分镜表'+(prompt?'和对应提示词':'')+'。':'填写后优先读取目录，不附粘贴稿。';
+  $('bHint').textContent=(b.readFiles?'可读本地资料':'仅用随附资料')+(prompt&&b.format?' · 补全格式':'')+' · 网页只生成指令，'+(b.output==='source'?'原文件由有权限的 AI 修改。':'保留原文件。');
+  $('bDuration').hidden=!manual;
+  const invalid=manual&&(!/^(?:\d+\.?\d*|\.\d+)$/.test(b.duration.trim())||!Number.isFinite(+b.duration)||+b.duration<=0);
+  const error=invalid?'请输入大于 0 的秒数，例如 6.5。':'';
+  $('bInvalid').textContent=error;
+  $('bDuration').setAttribute('aria-invalid',String(invalid));
+  page.disabled=invalid;
+  showOut(invalid?'':buildBoard(),error);
+ }
+ $('bAdvanced').onclick=()=>{const o=$('bOptions');o.hidden=!o.hidden;$('bAdvanced').setAttribute('aria-expanded',String(!o.hidden))};
+ for(const [id,key] of Object.entries({bTarget:'mode',bOutput:'output',bDurationMode:'durationMode',bAlso:'alsoPrompt',bRead:'readFiles',bFormat:'format',bDuration:'duration'})){
+  const el=$(id),prop=el.type==='checkbox'?'checked':'value';
+  el[prop]=b[key];el[id==='bDuration'?'oninput':'onchange']=()=>{b[key]=el[prop];update()};
+ }
+ page.onclick=()=>focusReader(true);
  const split=()=>String(b.ids||'').split(/[\s,，、;；]+/).filter(Boolean);
  const setIds=a=>{b.ids=$('bIds').value=[...new Set(a)].join('、')};
  for(const [id,key] of Object.entries({bIds:'ids',bPart:'part',bNote:'note',bFolder:'sourceFolder',bSave:'folder',bPrompt:'prompt',bAssets:'assetNotes',bRaw:'raw'})){
@@ -1376,7 +1404,7 @@ function renderBoard(){
  $('bDel').onclick=()=>{if(active<0)return warn('先点击表格中的一行，再删除。');const id=b.rows[active][0].trim();b.rows.splice(active,1);setIds(split().filter(x=>x!==id));b.edited=true;draw();update()};
  function size(d){s.table=Math.min(26,Math.max(13,s.table+d));table.style.setProperty('--tableText',s.table+'px')}
  $('bLess').onclick=()=>size(-1);$('bMore').onclick=()=>size(1);
- size(0);options();draw();showOut(buildBoard());
+ size(0);options();draw();refreshPlan();
 }
 function boardReference(raw,ids){
  if(!raw)return '';
@@ -1412,61 +1440,27 @@ function boardReference(raw,ids){
  return groups.filter(g=>chosen.has(g)).join('\n\n');
 }
 function buildBoard(){
- const b=state.board,ids=b.ids?.trim(),part=b.part?.trim(),note=b.note?.trim(),dir=b.sourceFolder?.trim(),assets=b.assetNotes?.trim();
- const pasted=b.prompt?.trim(),ref=dir?'':boardReference(pasted,ids);
- const status=$('bSourceHint');
- if(status)status.textContent=dir?'优先使用④，粘贴稿不随指令复制。':ref?'仅附匹配的原提示词，请在预览中核对。':pasted?'无法唯一匹配，未附原稿。请粘贴目标组或填写④。':'未填④时可粘贴目标组，或随指令附上原稿。';
- const promptMode=b.mode!=='board';
- const outputText=b.output==='source'?'修改并返回原文件中的对应内容，保留原文件其余部分不变。':'生成独立的修改文件或独立提示词，原文件保持不变。';
- const durationText=b.durationMode==='manual'&&String(b.duration||'').trim()?`目标时长为 ${String(b.duration).trim()} 秒。若与动作、对白冲突，先指出冲突，不擅自删改对白。`:'由 AI 根据动作、对白和节奏自行判断时长，保留原有时长约束。';
+ const b=state.board,ids=b.ids.trim(),part=b.part.trim(),note=b.note.trim(),assets=b.assetNotes.trim();
+ const board=b.mode==='board',prompt=!board||b.alsoPrompt,dir=b.readFiles&&b.sourceFolder.trim();
+ const pasted=b.prompt.trim(),ref=prompt&&!dir?boardReference(pasted,ids):'';
+ $('bSourceHint').textContent=dir?'优先用④，不附粘贴稿。':ref?'仅附匹配组，请核对。':pasted?'未唯一匹配，请单独提供目标组。':'可随指令附上原稿。';
+ const selected=new Set(ids.split(/[\s,，、;；]+/).filter(Boolean));
+ const rows=board&&!dir?b.rows.filter(r=>selected.has(r[0].trim())&&r.slice(1).some(Boolean)):[];
+ const source=[board?'分镜表'+(b.bookName?'（'+b.bookName+'）':''):'',prompt?'原提示词':''].filter(Boolean).join('及');
  return [
-  `【任务】${promptMode?'只修改视频提示词，不修改分镜表。':'修改分镜表，并同步生成受影响镜头的视频提示词。'}${ids?'限指定镜头。':'按下述内容定位原稿中的对应段落。'}未指定内容保持原样，保留原对白，除非明确要求改词。`,
-  '【输出方式】'+outputText,
-  '【时长】'+durationText,
+  '【任务】'+(!board?'只修改视频提示词，不修改分镜表。':prompt?'修改分镜表，同步修改对应视频提示词。':'只修改分镜表，不改、不输出提示词。')+(ids?'限指定镜头。':'按剧情定位。')+'保留未指定内容和原对白，除非明确要求改词。',
+  '【输出】'+(b.output==='source'?'仅修改原文件对应内容，无法写入时先说明。':'生成独立文件，原文件保持不变。'),
+  '【时长】'+(b.durationMode==='manual'?'本次片段合计 '+b.duration.trim()+' 秒。':'由 AI 根据动作和对白自行判断。')+'若需增镜、改变全场总时长或删减对白，先确认。',
   ids?'【镜头】'+ids:'',
   part?(b.partMode==='add'?'【用户补加的动作或情节】':'【剧本片段】')+'\n'+b.part:'',
-  note?'【修改 / 返修要求】'+b.note:'',
-  !part&&!note?'未说明修改内容时先询问，不自行改写。':'',
-  dir?'【原稿】读取以下目录中对应的提示词原文，按镜号或剧情定位。\n'+dir:ref?'【原稿】以末尾所附原提示词为准。':'【原稿】读取随附的原提示词。',
-  '【资产】沿用对应组的场景、人物、道具图片及说话人音频，保留文件名、形态和编号对应关系。'+(assets?'本次指定的参考优先。\n'+b.assetNotes:''),
-  promptMode?'【输出格式】仅输出受影响组修改后的完整视频提示词，每组独立代码块。照原稿的总时长、资产锚定、风格、场景、逐镜时间轴和结尾格式排版，不附说明。':'【输出格式】输出修改后的分镜表对应行，并给出受影响镜头的完整视频提示词。沿用原表字段、编号、时长、资产锚定和原稿格式，不附说明。',
-  '原稿不可读、定位不唯一、镜号与片段冲突或缺必要资产时，先问缺项。',
+  note?'【返修要求】'+b.note:'',
+  !part&&!note?'先询问修改要求。':'',
+  '【原稿】'+(dir?'从以下目录读取'+source+'：\n'+dir:(b.readFiles?'':'不读取本地目录。')+'依据下附或随指令提供的'+source+'。'),
+  rows.length?'【所选原分镜】\n'+rows.map(r=>r.join('\t')).join('\n'):'',
+  '【资产】沿用原场景、人物、道具及人声音频的文件名、形态和编号。'+(assets?'优先使用：'+b.assetNotes:''),
+  '【格式】'+(board?'沿用原表五列与镜号，仅修订目标行。':'')+(prompt?'按原稿格式交付受影响组的完整提示词，每组独立代码块，保留总时长字段、资产锚定、风格、场景、逐镜时间轴及结尾。':'')+'缺稿、缺资产或定位冲突先问。',
+  prompt&&b.format?'【一次生成格式】原稿缺项才补。'+limitsText()+groupText()+uploadText():'',
   ref?'【原提示词】\n'+ref:''
- ].filter(Boolean).join('\n\n');
-}
-
-function renderRepair(){
-const r=state.repair;
-$('page').innerHTML='<h1>精准返修</h1><p>补拍镜头或返修单个及组合镜头，不限制数量。</p>'+
-'<div class="panel"><h2>返修范围与要求</h2><div class="grid">'+
-'<div><label><input type="checkbox" id="rModify" style="width:auto"> 修改分镜表和原提示词内容</label><small>默认不修改</small></div>'+
-'<div><label><input type="checkbox" id="rRead" style="width:auto"> 读取本地文件内容</label><small>默认读取</small></div>'+
-'</div><label>返修要求</label><textarea id="rIssue" placeholder="例如：S002 视线应在 0.8 秒转向门口；或补拍一段武松接炊饼的镜头"></textarea>'+
-'<label>文件夹地址 <small>用于读取或保存</small></label><input id="rFolder" placeholder="例如 E:\\桌面文件夹\\工作台\\成片">'+
-'<label>剧本目标段落</label><textarea id="rScript" placeholder="粘贴本镜或本组对应剧本原文"></textarea>'+
-'<label>时长预期 <small>秒，留空由 AI 自行判断</small></label><input id="rDuration" placeholder="如 5.0">'+
-  '<div class="bar"><label><input type="checkbox" id="rFormat" style="width:auto"> 加入一次生成的格式输出要求</label><small>读取原文件已有完整格式时只补缺失项</small></div>'+
-'</div>';
-$('rModify').checked=!!r.modify;$('rRead').checked=!!r.readFiles;$('rIssue').value=r.issue;$('rFolder').value=r.folder||'';$('rScript').value=r.script;$('rDuration').value=r.duration;$('rFormat').checked=!!r.format;
-$('rModify').onchange=e=>{r.modify=e.target.checked;persist();showOut(buildRepair())};
-$('rRead').onchange=e=>{r.readFiles=e.target.checked;persist();showOut(buildRepair())};
-$('rIssue').oninput=e=>{r.issue=e.target.value;persist();showOut(buildRepair())};
-$('rFolder').oninput=e=>{r.folder=e.target.value;persist();showOut(buildRepair())};
-$('rScript').oninput=e=>{r.script=e.target.value;persist();showOut(buildRepair())};
-$('rDuration').oninput=e=>{r.duration=e.target.value;persist();showOut(buildRepair())};
-$('rFormat').onchange=e=>{r.format=e.target.checked;persist();showOut(buildRepair())};
-showOut(buildRepair());
-}
-function buildRepair(){
- const r=state.repair;
- return [
-  '【精准返修】'+(r.modify?'按返修范围同步修改五列分镜表和原提示词。':'只交返修或补拍的提示词，保留原表和原稿。')+
-   (r.readFiles?'读取指定本地资料，沿用原稿中正确的内容。':'仅按随附资料处理，不读取本地文件。'),
-  r.issue.trim()?'【返修要求】'+r.issue.trim():'',
-  '【制作参数】'+(r.format?limitsText()+speechText():settingsText())+(r.duration.trim()?'目标镜头时长 '+r.duration.trim()+' 秒。':'按动作和对白确定镜长。'),
-  ...(r.format?[groupText(),sceneText(),genAssetText(),shotWritingText(),spokenText(),uploadText()]:[]),
-  saveText(r.folder,r.readFiles&&r.folder.trim()),
-  r.script.trim()?'【剧本目标段落】\n'+r.script:''
  ].filter(Boolean).join('\n\n');
 }
 
@@ -1631,9 +1625,9 @@ function renderSweep(){
   const input=e.target,file=input.files[0];if(!file)return;
   input.value='';
   try{
-   const doc=readDelivery(await file.text(),file.name);
+   const source=await file.text(),doc=readDelivery(source,file.name);doc.source=source;
    if(!input.isConnected)return;
-   sweepImport=doc;ui.closed["3-0"]=false;render();
+   sweepImport=doc;ui.closed["v6-2-0"]=false;render();
   }catch(err){alert('未能读取交付内容。'+err.message)}
  };
  if(imported){
@@ -1704,18 +1698,96 @@ function buildLibPrompt(){
  ].join('\n\n');
 }
 
+function projectData(data){
+ const model=defaults();
+ function check(ok){if(!ok)throw Error('备份格式或字段有误。')}
+ function fields(source,schema){
+  check(source&&typeof source==='object'&&!Array.isArray(source));
+  const result={};
+  for(const [key,value] of Object.entries(schema)){
+   if(typeof value==='object')continue;
+   const v=source[key];
+   check(typeof v===typeof value&&(typeof v!=='number'||Number.isFinite(v)));
+   result[key]=v;
+  }
+  return result;
+ }
+ const draft={};
+ for(const key of ['gen','board','sweep','settings','repair'])draft[key]=fields(data[key],model[key]);
+ const {board:b,settings:t}=draft;
+ const rows=data.board.rows;
+ check(Array.isArray(rows)&&rows.every(r=>Array.isArray(r)&&r.length===5&&r.every(v=>typeof v==='string')));
+ b.rows=rows;
+ check(['board','prompt'].includes(b.mode)&&['independent','source'].includes(b.output)&&['manual','ai'].includes(b.durationMode));
+ check(Object.hasOwn(platformPresets,t.platform));
+ t.preferences={};
+ for(const k of Object.keys(platformPresets)){
+  const pref=data.settings.preferences?.[k];
+  if(validPreference(pref,platformPresets[k]))t.preferences[k]={low:pref.low,high:pref.high};
+ }
+ loadPlatform(t);
+ return draft;
+}
+function bindBackup(){
+ const status=$('projectStatus'),input=$('projectFile');
+ $('projectExport').onclick=async()=>{
+  try{
+   const zip=new JSZip(),word=boardSession.word;
+   const meta={format:'CUTRAY-1',date:new Date().toISOString(),draft:projectData(state),wordName:word?boardSession.wordName:'',audit:sweepImport};
+   zip.file('project.json',JSON.stringify(meta));
+   if(word)zip.file('script.docx',word);
+   const bytes=await zip.generateAsync({type:'uint8array'});
+   download('CUTRAY-'+meta.date.replace(/[:.]/g,'-')+'.zip',bytes,'application/zip');
+   status.textContent='已请求下载，请妥善保管含剧本和本地路径的备份。';
+  }catch(e){status.textContent='备份失败。'+e.message}
+ };
+ $('projectRestore').onclick=()=>input.click();
+ input.onchange=async()=>{
+  const file=input.files[0];input.value='';if(!file)return;
+  try{
+   const zip=await JSZip.loadAsync(file,{checkCRC32:true});
+   const meta=JSON.parse(await zip.file('project.json').async('string'));
+   if(meta.format!=='CUTRAY-1'||typeof meta.wordName!=='string')throw Error();
+   const draft=projectData(meta.draft);
+   const word=meta.wordName?await zip.file('script.docx').async('arraybuffer'):null;
+   if(word&&!(await JSZip.loadAsync(word)).file('word/document.xml'))throw Error();
+   let audit=null;
+   if(meta.audit){
+    const a=meta.audit;
+    audit=readDelivery(a.source,a.name);
+    for(const k of ['name','board','script','assets','confirm']){if(typeof a[k]!=='string')throw Error();audit[k]=a[k]}
+    audit.source=a.source;
+    if(!audit.groups[a.index]||!Number.isInteger(a.index))throw Error();
+    audit.index=a.index;
+    audit.groups.forEach((_,i)=>{if(typeof a.samples[i]==='string')audit.samples[i]=a.samples[i]});
+   }
+   if(!input.isConnected)return;
+   if(!confirm('恢复第 '+draft.gen.ep+' 回 · '+(draft.gen.sc||'整回')+'（'+new Date(meta.date).toLocaleString()+'）？\n'+(meta.wordName||'无 Word')+' / '+(draft.board.bookName||'无原表文件名')+'\n将替换当前项目草稿、临时导入和制作参数。未备份的内容将丢失，问题库保留。')){
+    status.textContent='已取消恢复。';return;
+   }
+   const next={...state,...draft};
+   localStorage.setItem(LS,JSON.stringify(next));
+   state=next;sweepImport=audit;
+   Object.assign(boardSession,{book:null,sheet:0,word,wordName:meta.wordName});
+   render();
+   $('projectStatus').textContent='已恢复。Word 和导入的排查稿仅在本次打开期间有效。';
+  }catch{status.textContent='无法恢复，请检查备份文件和浏览器可用空间。'}
+ };
+}
 function renderSettings(){
 const s=state.settings;
 $('page').innerHTML='<h1>设置</h1><p>平台和时长与「一次生成」即时同步。其他参数修改后请点「保存设置」。</p>'+platformPanel('set')+
  '<div class="panel"><h2>画面与交付</h2><div class="grid"><div><label>画幅</label><select id="setRatio"></select></div><div><label>风格</label><select id="setStyle"></select></div></div>'+
  '<div class="grid"><div><label>背景音乐</label><input id="setMusic"></div><div><label>画面文字</label><input id="setLetter"></div></div>'+
-'<label>默认保存文件夹 <small>一次生成和分镜修改留空时使用</small></label><input id="setFolder" placeholder="例如 E:\\桌面文件夹\\工作台\\成片">'+
+'<label>默认保存文件夹 <small>一次生成留空时使用</small></label><input id="setFolder" placeholder="例如 E:\\桌面文件夹\\工作台\\成片">'+
  '<label>每组成片提示词字数上限 <small>留空表示不限制</small></label><input id="setLimit" type="number" min="0" placeholder="留空 = 不限制"></div>'+
  '<div class="panel"><h2>台词语速档位</h2><div class="grid3">'+
  '<div><label>慢台词下限（字/秒）</label><input id="setSlowMin" type="number" min="0.1" step="0.1"></div><div><label>慢台词上限（字/秒）</label><input id="setSlowMax" type="number" min="0.1" step="0.1"></div><div><label>普通叙事下限（字/秒）</label><input id="setNormalMin" type="number" min="0.1" step="0.1"></div>'+
  '<div><label>普通叙事上限（字/秒）</label><input id="setNormalMax" type="number" min="0.1" step="0.1"></div><div><label>急促争执下限（字/秒）</label><input id="setFastMin" type="number" min="0.1" step="0.1"></div><div><label>急促争执上限（字/秒）</label><input id="setFastMax" type="number" min="0.1" step="0.1"></div></div>'+
  '<p>慢台词用于凝重、感慨、告诫、哽咽、内心权衡；普通叙事用于日常对话、汇报、客套寒暄等绝大多数对手戏；急促争执用于急促争执类对白。</p></div>'+
- '<div class="bar"><button class="primary" id="setSave">保存设置</button></div>';
+ '<div class="bar"><button class="primary" id="setSave">保存设置</button></div>'+
+ '<div class="item"><h2>项目备份与恢复</h2><p>包含制作草稿、已保存参数、当前 Word、当前工作表数据及排查稿。不含外部素材、Excel 原文件和问题库。问题库请单独导出。</p><div class="bar"><button id="projectExport">下载项目备份</button><button id="projectRestore">恢复备份</button><input hidden type="file" id="projectFile" accept=".zip"></div><small id="projectStatus" role="status">仅恢复自己信任的 CUTRAY 备份。</small></div>';
+bindBackup();
 bindPlatform('set');
 $('setRatio').innerHTML=['16:9','9:16','1:1','4:3','3:4','2.35:1','2.39:1'].map(r=>'<option'+(r===s.ratio?' selected':'')+'>'+r+'</option>').join('');
 $('setStyle').innerHTML=['3D国漫电影质感','2D国漫手绘','东方水墨动画','写实电影','三维卡通','国风厚涂','沿用项目'].map(x=>'<option'+(x===s.style?' selected':'')+'>'+x+'</option>').join('');
@@ -1851,7 +1923,7 @@ async function copyText(){
  }
 }
 function showOut(text,error=''){
- const title=['制作指令','提示词/分镜修改指令','排查扫尾指令','问题库预览','制作参数','升级指令'];
+ const title=['制作指令',state.board.mode==='board'?(state.board.alsoPrompt?'分镜与提示词修改指令':'分镜修改指令'):'提示词修改指令','排查扫尾指令','问题库预览','制作参数','升级指令'];
  if(state.tab===3&&text.startsWith('【问题库采集】'))title[3]='问题库采集指令';
  if(state.tab===2)title[2]=text.startsWith('【排查扫尾 · 统一修改】')?'确认修改指令':'逐项排查指令';
  const changed=sourceTab!==state.tab||$('outTitle').textContent!==title[state.tab];
