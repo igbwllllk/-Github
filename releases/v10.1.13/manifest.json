@@ -1,0 +1,19 @@
+{
+  "version": "10.1.13",
+  "previous": "10.1.12",
+  "notes": "排查扫尾新增「必须解决全选」「需要确认全选」「建议强化全选」。按当前列表汇总各轮有效回执，支持整类取消、逐条调整和已选计数。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "c39472f08b53c6733ca2b5e7d609a595c1c298bb10c81574990b77887e3a7b97",
+    "VERSION": "456c674b9c4c782a4d32eabfab85bbe0bce9176903a6a4bff6f6f450d0baa635",
+    "site/index.html": "946f59769252eb0ae18ddfe873474e729dfe1937f0be704224d8d20028c00a65",
+    "site/pages-preview.html": "2c15ab7e6174e07e49cf01d2fa64cb010934ddfc9e55661702b6084ef5c7ce56",
+    "site/workbench.html": "04e5226a248b4e91709a267f6e87b1e1004846b48b479a5b2fa5903ac4b5fc06",
+    "src/index.js": "5ad3fe3cea9343de3a15b8561948f051d0cea3ac7b92f785b44b855b4736aacc",
+    "version.mjs": "5831420ca5dc31f69aa9b985d266bafa5595ddb543af1c899ec6c236f1f51d7d",
+    "wrangler.jsonc": "b59bab279e9fe6bcd6ac23c58e3045135e92c912b3b0bce2b16e8f181bc20c5b"
+  }
+}

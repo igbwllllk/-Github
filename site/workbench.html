@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.12</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.13</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -355,6 +355,16 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 .qScope small{flex:1;min-width:145px;margin:0}
 .qLine{font-size:13px;border-top:1px solid var(--line);padding:9px 0}.qLine b,.qLine strong{color:var(--strong)}
 .qLine p{white-space:pre-wrap}.qLine label{font-weight:400;font-size:13px;margin:6px 0}
+.qBulk{border:0;padding:0;margin:8px 0 12px;min-width:0}
+.qBulk legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--sub)}
+.qBulk>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.qBulk label{display:flex;align-items:center;gap:6px;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer}
+.qBulk input{margin:0;width:16px;flex:none;cursor:inherit}
+.qBulk span{margin-left:auto;color:var(--sub);font-size:12px;font-variant-numeric:tabular-nums}
+.qBulk label:has(:disabled){opacity:.55;cursor:not-allowed}
+.qBulk label:has(:checked,:indeterminate){background:var(--tint);color:var(--strong);border-color:var(--stroke)}
+.qBulk label:has(:enabled):hover{border-color:var(--accent)}
+@container(max-width:600px){.qBulk>div{grid-template-columns:1fr;gap:5px}}
 .qTrack{background:var(--line);border-radius:5px;height:5px;margin:7px 0 15px}.qTrack i{display:block;height:100%;background:var(--accent);border-radius:inherit}
 #qProgress,#qFocus,#qStatus{font-size:13px;color:var(--strong);margin:7px 0}
 #qReply,#qPlan{font-size:14px;min-height:70px;height:76px;margin:9px 0}
@@ -375,7 +385,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.12</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.13</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -1815,6 +1825,8 @@ function qualityPanel(){
 
 function bindQuality(s,update){
  const q=s.quality;
+ // 临时勾选跟随同一条有效回执，切换轮次时保留，替换回执时不沿用。
+ const picked=new WeakSet();
  const msg=text=>$('qStatus').textContent=text;
  const counted=rules=>rules.filter(r=>r.items.length).length;
  const summary=r=>r.items.map(it=>it.kind+' · '+it.note).join('\n')||'未检查';
@@ -1833,16 +1845,47 @@ function bindQuality(s,update){
   $('qFocus').textContent=a?a.scope+' · '+qualityGroups[a.i][1]:'当前问题库无可用规则';
   $('qCount').textContent='本轮明细 · '+(a?a.rules.length-counted(a.rules):0)+' 条未登记';
   $('qItems').innerHTML=(a?.rules||[]).map(r=>'<div class="qLine"><b>'+r.id+'</b> '+esc(r.short)+'<p>'+esc(summary(r))+'</p></div>').join('');
-  const findings=all.flatMap(r=>r.items.map(v=>({...v,id:r.id})));
+  const findings=all.flatMap(r=>r.items.map(item=>({item,id:r.id})));
   const labels={问题:'必须解决',待确认:'需要确认',强化:'建议强化',资料不足:'资料不足'};
-  $('qFindings').innerHTML=Object.entries(labels).map(([kind,label])=>{
-   const hits=findings.filter(x=>x.kind===kind);
-   return hits.length?'<div class="qLine"><strong>'+label+' · '+hits.length+'</strong>'+hits.map(it=>'<label>'+(kind==='资料不足'?'':'<input type="checkbox" class="qDecision">')+esc(it.id+' · '+kind+' · '+it.note)+'</label>').join('')+'</div>':'';
-  }).join('');
-  if($('qFindings').querySelector('input')){
+  const list=$('qFindings'),bulk=document.createElement('fieldset');
+  list.replaceChildren();
+  bulk.className='qBulk';
+  bulk.innerHTML='<legend>各轮汇总 · 按分类全选</legend><div></div>';
+  for(const [kind,label] of Object.entries(labels)){
+   const hits=findings.filter(x=>x.item.kind===kind);
+   const group=document.createElement('div');
+   group.className='qLine';
+   group.innerHTML='<strong>'+label+' · '+hits.length+'</strong>'+hits.map(({id,item})=>
+    '<label>'+(kind==='资料不足'?'':'<input type="checkbox" class="qDecision">')+esc(id+' · '+kind+' · '+item.note)+'</label>').join('');
+   if(hits.length)list.append(group);
+   if(kind==='资料不足')continue;
+   const control=document.createElement('label');
+   control.innerHTML='<input type="checkbox" class="qSelectAll" aria-label="'+label+'全选">'+label+'全选<span></span>';
+   bulk.querySelector('div').append(control);
+   const master=control.querySelector('input'),boxes=[...group.querySelectorAll('.qDecision')];
+   master.disabled=!boxes.length;
+   function sync(){
+    const n=boxes.filter(box=>box.checked).length;
+    master.checked=n>0&&n===boxes.length;
+    master.indeterminate=n>0&&n<boxes.length;
+    control.querySelector('span').textContent=n+'/'+boxes.length;
+   }
+   function setChoice(i,checked){
+    boxes[i].checked=checked;
+    if(checked)picked.add(hits[i].item);else picked.delete(hits[i].item);
+   }
+   boxes.forEach((box,i)=>{
+    box.checked=picked.has(hits[i].item);
+    box.onchange=()=>{setChoice(i,box.checked);sync()};
+   });
+   master.onchange=()=>{boxes.forEach((box,i)=>setChoice(i,master.checked));sync()};
+   sync();
+  }
+  if(list.querySelector('.qDecision')){
+   list.prepend(bulk);
    const btn=document.createElement('button');btn.textContent='将勾选项填入确认框';btn.id='qTransfer';
    btn.onclick=()=>{
-    const notes=[...$('qFindings').querySelectorAll('input:checked')].map(x=>x.parentElement.textContent);
+    const notes=[...list.querySelectorAll('.qDecision:checked')].map(x=>x.parentElement.textContent);
     if(!notes.length)return msg('请先选择要处理的项目。');
     const field=$('sConfirm');
     field.value=[...new Set([...field.value.split('\n'),...notes])].filter(Boolean).join('\n');
@@ -1851,7 +1894,7 @@ function bindQuality(s,update){
     if(body?.hidden)body.closest('.panel').querySelector('.foldButton').click();
     field.focus();
    };
-   $('qFindings').append(btn);
+   list.append(btn);
   }
  }
  function change(){paint();update(false)}
