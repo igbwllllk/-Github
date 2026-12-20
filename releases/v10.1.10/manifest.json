@@ -1,0 +1,19 @@
+{
+  "version": "10.1.10",
+  "previous": "10.1.9",
+  "notes": "GitHub Pages P12.1 发布失败后按新编号重新部署，沿用 V10.1.9 的分轮精简和人声引号汇总",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "c39472f08b53c6733ca2b5e7d609a595c1c298bb10c81574990b77887e3a7b97",
+    "VERSION": "b7444ae16b6990624c0649aee1108ac29a92910c4094a9d7d07cb6f54e4b7c77",
+    "site/index.html": "dc6ae0814f040892ce4dfe7df4e57f5d50737f95cf72f4556e1b6db4273f3a26",
+    "site/pages-preview.html": "0b222bc5038f915bafc0f14d7b8ac73e0415c6243ca8565d9933a5879fd49b28",
+    "site/workbench.html": "eccbaffdb508a22f0470e060e8387ee0cc62cac284a80100237da29685e45bc5",
+    "src/index.js": "5ad3fe3cea9343de3a15b8561948f051d0cea3ac7b92f785b44b855b4736aacc",
+    "version.mjs": "609ff8d7f86e6b4f06e4059eef3c7b13c341fea58dca20387149086de0c42c45",
+    "wrangler.jsonc": "b59bab279e9fe6bcd6ac23c58e3045135e92c912b3b0bce2b16e8f181bc20c5b"
+  }
+}
