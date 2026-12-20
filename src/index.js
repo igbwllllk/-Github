@@ -126,7 +126,7 @@ export default {
       return serveAsset(request, env, protectedPath);
     }
 
-    if (url.pathname === "/") return serveAsset(request, env, "/index.html");
+    if (url.pathname === "/") return serveAsset(request, env, "/");
     return Response.redirect(new URL("/", request.url), 302);
   },
 };
