@@ -9,7 +9,7 @@
     :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#2a3550;--muted:#a5b0c5;--text:#f5f7fb;--accent:#91b9ff}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0,#1b2b4a 0,transparent 52%),var(--bg);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--text)}
     main{width:min(100%,440px);padding:36px;border:1px solid var(--line);border-radius:20px;background:rgba(21,29,49,.96);box-shadow:0 24px 80px #0006}
-    .mark{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#243b63;color:var(--accent);font-size:23px;font-weight:700}h1{font-size:23px;line-height:1.35;margin:22px 0 6px}p{color:var(--muted);margin:0 0 26px}.field{display:block;margin:16px 0}.field span{display:block;margin-bottom:7px;font-size:14px;color:#d8dfed}input{width:100%;height:46px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:#0e1526;color:var(--text);font:inherit}input:focus{outline:2px solid #729ce7;outline-offset:1px}button{width:100%;height:46px;margin-top:8px;border:0;border-radius:10px;background:#51627f;color:#d7deea;font:600 15px system-ui,"Microsoft YaHei",sans-serif;cursor:not-allowed}.notice{margin-top:19px;padding:12px 14px;border:1px solid #6e5429;border-radius:10px;background:#2b2418;color:#f3d8a6;font-size:13px}.foot{margin-top:25px;font-size:12px;color:#8793aa;text-align:center}
+    .mark{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#243b63;color:var(--accent);font-size:23px;font-weight:700}h1{font-size:23px;line-height:1.35;margin:22px 0 6px}p{color:var(--muted);margin:0 0 26px}.field{display:block;margin:16px 0}.field span{display:block;margin-bottom:7px;font-size:14px;color:#d8dfed}input{width:100%;height:46px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:#0e1526;color:var(--text);font:inherit}input:focus{outline:2px solid #729ce7;outline-offset:1px}button{width:100%;height:46px;margin-top:8px;border:0;border-radius:10px;background:#91b9ff;color:#0b1020;font:600 15px system-ui,"Microsoft YaHei",sans-serif;cursor:pointer}button:disabled{opacity:.65;cursor:wait}.notice{margin-top:19px;padding:12px 14px;border:1px solid #6e5429;border-radius:10px;background:#2b2418;color:#f3d8a6;font-size:13px}.foot{margin-top:25px;font-size:12px;color:#8793aa;text-align:center}
   </style>
 </head>
 <body>
@@ -17,13 +17,37 @@
     <div class="mark" aria-hidden="true">分</div>
     <h1>国漫电影分镜工作台</h1>
     <p>登录入口界面预览</p>
-    <form>
-      <label class="field"><span>账号</span><input autocomplete="username" placeholder="账号登录接入后启用" disabled></label>
-      <label class="field"><span>密码</span><input type="password" autocomplete="current-password" placeholder="账号登录接入后启用" disabled></label>
-      <button type="button" disabled>登录功能尚未接入</button>
+    <form id="loginForm">
+      <label class="field"><span>账号</span><input id="email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>密码</span><input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">登录</button>
     </form>
-    <div class="notice">此页面目前仅展示登录界面。尚未接入身份验证，不会校验或保存密码，也不提供访问保护。</div>
+    <div id="message" class="notice" role="status">登录后进入工作台。密码由服务端验证，不保存在此浏览器中。</div>
     <div class="foot">工作台版本发布记录由 GitHub Releases 管理</div>
   </main>
+  <script>
+    const form = document.querySelector('#loginForm');
+    const message = document.querySelector('#message');
+    const button = form.querySelector('button');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      message.textContent = '正在验证…';
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ email: document.querySelector('#email').value, password: document.querySelector('#password').value })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || '登录失败');
+        window.location.assign('/workbench.html');
+      } catch (error) {
+        message.textContent = error.message || '登录失败，请稍后再试。';
+        button.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>

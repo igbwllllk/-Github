@@ -40,7 +40,7 @@ jobs:
             echo "Release $TAG already exists"
             exit 1
           fi
-          gh release create "$TAG" "国漫电影分镜工作台_V10.1.html#工作台_V${VERSION}.html" \
+          gh release create "$TAG" "site/workbench.html#工作台_V${VERSION}.html" \
             --target "$GITHUB_SHA" \
             --title "工作台 V$VERSION" \
             --notes "$NOTES"
