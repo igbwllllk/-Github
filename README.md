@@ -9,11 +9,18 @@
 - Git tags 保留每次发布时的完整仓库状态。
 - GitHub Releases 附带每次发布的工作台 HTML 和版本说明。
 
-## 保存和发布版本
+## 工作总则与留版步骤
 
-在 GitHub 仓库的 Actions 页面运行 `Save workbench version`，填写不重复的版本号和修改说明。工作流会把 `site/workbench.html` 上传为 GitHub Release 资产，并为当前提交创建版本标签。
+先读 AGENTS.md。VERSION 记录当前编号，旧版标题 V10.1.0 对应 releases/v10.1 和提交 e0f665a。每次修改或部署都先递增末位。禁止覆盖旧版，禁止用旧号重发。
 
-更新工作台时，将新 HTML 更新到 `site/workbench.html` 并提交到 `main`。Cloudflare 会部署 Worker，随后运行保存版本工作流生成 GitHub Release。每次只发布已提交到 `main` 的内容。
+1. 先核对原稿，备份升级记录及整站。将上一版复制到新的编号文件，在新文件内更新标题和 data-version 标记，完成本次改动。仅部署也要新建编号。
+2. 在仓库根目录执行下列命令。示例中的 10.1.2 换成本次新编号。
+
+       node version.mjs new "../国漫电影分镜工作台_V10.1.2.html" "本次修改说明"
+       node version.mjs check
+
+3. 核对 releases 下的新快照、清单和 site 发布副本。一个编号对应一次 main 推送，提交说明带编号。Cloudflare 自动构建时检查文件与归档是否一致。GitHub Actions 自动创建同号标签和 Release。Save workbench version 手动入口可补发缺失的归档。
+4. 验证正式网址，记录登录页版号与 Cloudflare ID、Pages 运行编号和发布结果。Release 表示归档完成，部署状态单独核对。控制台直接重试不经过本地编号脚本，必须按总则先建新版。若必须恢复旧版，从对应标签取回业务文件，使用下一编号打包，保留当前版本管理流程。
 
 ## GitHub Pages 预览
 

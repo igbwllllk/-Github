@@ -85,7 +85,16 @@ function withNoStore(response) {
 async function serveAsset(request, env, pathname) {
   const url = new URL(request.url);
   url.pathname = pathname;
-  return withNoStore(await env.ASSETS.fetch(new Request(url, request)));
+  const asset = await env.ASSETS.fetch(new Request(url, request));
+  if (!asset.ok || request.method === "HEAD" || !env.DEPLOYMENT?.id) return withNoStore(asset);
+  const id = env.DEPLOYMENT.id;
+  const page = new HTMLRewriter().on("[data-version]", {
+    element(el) {
+      el.setAttribute("title", "Cloudflare " + id);
+      el.append(" · " + id.slice(0, 8));
+    }
+  }).transform(asset);
+  return withNoStore(page);
 }
 
 export default {
@@ -121,12 +130,12 @@ export default {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD, POST" } });
     }
 
-    if (await hasSession(request, env.SESSION_SECRET ?? "")) {
+    if (secretsReady && await hasSession(request, env.SESSION_SECRET)) {
       const protectedPath = url.pathname === "/" ? "/workbench.html" : url.pathname;
       return serveAsset(request, env, protectedPath);
     }
 
-    if (url.pathname === "/") return serveAsset(request, env, "/");
+    if (url.pathname === "/") return serveAsset(request, env, "/index.html");
     return Response.redirect(new URL("/", request.url), 302);
   },
 };

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>国漫电影分镜工作台 · V10.1.0</title>
+<title>国漫电影分镜工作台 · V10.1.1</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -273,7 +273,7 @@ body.focus #readTools,body.focus .outHead,body.focus #outFoot,body.focus #reader
 <aside id="rail">
  <div class="brand">
   <svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><g fill="var(--mint)"><path d="M3 18h34v13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><path d="M2.9 15 2 11a3.5 3.5 0 0 1 2.7-4.1L30 1.4a3.5 3.5 0 0 1 4.2 2.7l.9 4.1z"/></g><path d="m9 6 6 7m5-10 6 7M9 17l5 7m7-7 5 7M3 23h34" stroke="var(--nav)" stroke-width="2.3"/><path d="m17 25.5 7 4-7 4Z" fill="var(--nav)"/></svg>
-  <div><strong>国漫电影分镜</strong><span>工作台 <b>V10.1</b></span></div>
+  <div><strong>国漫电影分镜</strong><span>工作台 <b data-version>V10.1.1</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -1418,11 +1418,11 @@ showOut(settingsText());
 }
 function buildUpgradePrompt(){
 const request=state.upgrade.request.trim();
-return '【工作台增量升级】阅读《工作台持续升级入口.md》，梳理本次需求影响的流程。在《国漫电影分镜工作台_V10.1.html》原位修改已确认范围，保留其他功能与本地草稿，不另建版本。正式问题库的改动先确认，确认后同步内置库和《问题库v2.md》，核对两种导出。用原样例和边界情况验证，不改样例文件。将结果和限制写入入口文档的变更记录。\n\n【本次需求】\n'+(request||'请在左侧填写本次优化需求。');
+return '【工作台增量升级】阅读《工作台持续升级入口.md》，梳理本次需求影响的流程。遵照《工作总则.md》，每次修改和部署都递增版本号。先保留原版，在新编号副本中只修改已确认范围，保留其他功能与本地草稿。同步界面版本、归档和变更记录。正式问题库的改动先确认，确认后同步内置库和《问题库v2.md》，核对两种导出。用原样例和边界情况验证，不改样例文件。将结果和限制写入入口文档的变更记录。\n\n【本次需求】\n'+(request||'请在左侧填写本次优化需求。');
 }
 function renderUpgrade(){
 const u=state.upgrade;
-$('page').innerHTML='<h1>持续升级</h1><p>把下一项优化需求记在这里。内容自动保存在当前浏览器，不需要重新生成或替换整套工作台。</p>'+ 
+$('page').innerHTML='<h1>持续升级</h1><p>把下一项优化需求记在这里。内容自动保存在当前浏览器，每次修改和部署都要保留原版、另存新版本并递增编号。</p>'+
 '<div class="hint"><b>使用方式</b>　填写入口、当前问题和预期结果。把右侧指令、现有 HTML 和升级入口文档交给 AI。涉及正式规则时一并附上《问题库v2.md》，确认后两份库同步更新。</div>'+
 '<div class="panel"><h2>下一项优化需求</h2><label for="upgradeRequest">要解决的问题和期望结果</label><textarea class="big" id="upgradeRequest" placeholder="例如：在哪个页面或步骤遇到什么问题，希望工作台改成什么结果。也可以说明必须保留的格式或操作。"></textarea><small>输入会自动保存在本机浏览器。左侧导航中的「持续升级」可随时回来继续编辑。</small></div>';
 const field=$('upgradeRequest');

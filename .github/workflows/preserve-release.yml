@@ -1,46 +1,38 @@
 name: Save workbench version
-
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      version:
-        description: "Version number, for example 10.2.0"
-        required: true
-        type: string
-      notes:
-        description: "Short release notes"
-        required: true
-        type: string
-
 permissions:
   contents: write
-
 jobs:
-  release:
+  archive:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate version and create release
+        with:
+          fetch-depth: 0
+      - name: Verify and archive
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
-          NOTES: ${{ inputs.notes }}
-          REF_NAME: ${{ github.ref_name }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          if [[ "$REF_NAME" != "main" ]]; then
-            echo "Run this workflow from main"
-            exit 1
+          set -euo pipefail
+          V=$(cat VERSION)
+          if [[ -n "$BEFORE" ]]; then
+            OLD=$(git show "$BEFORE:VERSION" 2>/dev/null || echo 10.1.0)
+            node version.mjs check "$OLD"
+            test "$V" != "$OLD"
+            git diff --exit-code --diff-filter=MD "$BEFORE" HEAD -- releases/
+          else
+            node version.mjs check
           fi
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
-            echo "Use a version such as 10.2 or 10.2.0"
-            exit 1
+          TAG="v$V"
+          if git rev-parse --verify --quiet "refs/tags/$TAG" >/dev/null; then
+            test "$(git rev-list -n1 "$TAG")" = "$GITHUB_SHA"
+            if gh release view "$TAG" >/dev/null 2>&1; then exit 0; fi
           fi
-          TAG="v$VERSION"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists"
-            exit 1
-          fi
-          gh release create "$TAG" "site/workbench.html#工作台_V${VERSION}.html" \
-            --target "$GITHUB_SHA" \
-            --title "工作台 V$VERSION" \
-            --notes "$NOTES"
+          cp site/workbench.html "workbench-V$V.html"
+          node -p "require('./releases/$TAG/manifest.json').notes" > notes.txt
+          gh release create "$TAG" "workbench-V$V.html" "releases/$TAG/manifest.json" --target "$GITHUB_SHA" --title "工作台 V$V" --notes-file notes.txt

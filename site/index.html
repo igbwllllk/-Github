@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111827">
-  <title>国漫电影分镜工作台 · 登录</title>
+  <title>国漫电影分镜工作台 · 登录 V10.1.1</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#2a3550;--muted:#a5b0c5;--text:#f5f7fb;--accent:#91b9ff}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0,#1b2b4a 0,transparent 52%),var(--bg);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--text)}
@@ -16,14 +16,14 @@
   <main>
     <div class="mark" aria-hidden="true">分</div>
     <h1>国漫电影分镜工作台</h1>
-    <p>登录入口界面预览</p>
+    <p>请登录你的工作台</p>
     <form id="loginForm">
       <label class="field"><span>账号</span><input id="email" type="email" autocomplete="username" required></label>
       <label class="field"><span>密码</span><input id="password" type="password" autocomplete="current-password" required></label>
       <button type="submit">登录</button>
     </form>
     <div id="message" class="notice" role="status">登录后进入工作台。密码由服务端验证，不保存在此浏览器中。</div>
-    <div class="foot">工作台版本发布记录由 GitHub Releases 管理</div>
+    <div class="foot"><span data-version>V10.1.1</span></div>
   </main>
   <script>
     const form = document.querySelector('#loginForm');

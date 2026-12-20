@@ -1,0 +1,19 @@
+{
+  "version": "10.1.1",
+  "previous": "10.1.0",
+  "notes": "启用逐次编号、自动归档和发布检查，修正登录路由与静态资源的访问顺序",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "c39472f08b53c6733ca2b5e7d609a595c1c298bb10c81574990b77887e3a7b97",
+    "VERSION": "0bc23630256f9d80581f933b0b538600a6c156033cfb644f0982d026d7116045",
+    "site/index.html": "fdcbf1bb649445276615fbb19c76645b071431517792f86efe03b621a22708dc",
+    "site/pages-preview.html": "8bd54b52a48d37a10314910770248be9381bc3bdf6334bcfe0ae332cf32e9dba",
+    "site/workbench.html": "bad20d98d9022a73f64aabbfae6f2f4b71a106f93a9e8fad75d1739792fa0a0d",
+    "src/index.js": "5ad3fe3cea9343de3a15b8561948f051d0cea3ac7b92f785b44b855b4736aacc",
+    "version.mjs": "609ff8d7f86e6b4f06e4059eef3c7b13c341fea58dca20387149086de0c42c45",
+    "wrangler.jsonc": "b59bab279e9fe6bcd6ac23c58e3045135e92c912b3b0bce2b16e8f181bc20c5b"
+  }
+}
