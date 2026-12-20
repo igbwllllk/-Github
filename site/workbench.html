@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>国漫电影分镜工作台 · V10.1.3</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.4</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -322,12 +323,24 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 .partSwitch{display:flex;justify-content:flex-end;margin:-36px 0 7px}
 .partSwitch select{width:auto;max-width:49%;font-size:13px;height:29px;padding:2px 6px}
 @container(max-width:975px){.partSwitch{margin:0 0 6px;justify-content:flex-start}.partSwitch select{max-width:100%}}
+.brand>svg{width:42px;height:42px}
+.brand>div{flex:1;min-width:0}
+.brand>div>svg{display:block;width:94%;max-width:120px}
+.brand span{gap:6px;font-size:12px;letter-spacing:1px}
+.brand b{letter-spacing:0;font-size:10px;white-space:normal}
+@media(min-width:901px) and (max-width:1140px){.brand>svg{width:36px}.brand span{letter-spacing:0;gap:4px}}
 </style>
 <body>
 <aside id="rail">
- <div class="brand">
-  <svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><g fill="var(--mint)"><path d="M3 18h34v13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><path d="M2.9 15 2 11a3.5 3.5 0 0 1 2.7-4.1L30 1.4a3.5 3.5 0 0 1 4.2 2.7l.9 4.1z"/></g><path d="m9 6 6 7m5-10 6 7M9 17l5 7m7-7 5 7M3 23h34" stroke="var(--nav)" stroke-width="2.3"/><path d="m17 25.5 7 4-7 4Z" fill="var(--nav)"/></svg>
-  <div><strong>国漫电影分镜</strong><span>工作台 <b data-version>V10.1.3</b></span></div>
+ <div class="brand" title="CUTRAY 斩光 · 分镜工作台">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="CUTRAY 斩光"><path fill="#64ffda" d="M2 55 24 17Q30 7 42 7H99L76 28H40L25 54Z"/><path fill="#19ccb8" d="M2 62H25L32 74H70L96 57 77 88Q73 94 64 94H25Q19 94 15 86Z"/><path fill="#f3fffb" d="M45 35 75 50 38 67Z"/></svg>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 51" role="img" aria-label="CUTRAY 斩光"><g transform="translate(10 0) skewX(-11)" fill="#f5fffc" fill-rule="evenodd">
+<path d="M50 0H12L0 12V50H39L50 38H14V12H40Z"/>
+<path d="M55 0H69V38H87V0H101V39L90 50H55Z"/>
+<path d="M106 0H155V12H138V50H123V12H106Z"/>
+<path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
+<path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.4</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
