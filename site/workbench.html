@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.17</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.19</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -56,13 +56,14 @@ nav [aria-current=true]:after{content:"";width:5px;height:5px;border-radius:50%;
 header{display:flex;gap:14px;align-items:center;background:var(--paper);border-bottom:1px solid var(--line);padding:0 clamp(15px,2vw,32px);min-width:0}
 #railToggle{margin-left:-7px}
 #railToggle .ico{width:21px;height:21px}
-#crumb,.saveInfo,#swatches{display:flex;align-items:center;white-space:nowrap}
+#crumb,.saveInfo,#swatches,.onlineStatus{display:flex;align-items:center;white-space:nowrap}
 #crumb{gap:11px;color:var(--muted);font-size:13px}
 #crumb b{font-weight:600;color:var(--text)}
 #crumb i{font-style:normal;opacity:.55}
 #crumb i:before{content:"/"}
 .saveInfo{font-size:12px;color:var(--muted);gap:7px}
 .saveInfo .ico{color:var(--accent);width:17px}
+.onlineStatus{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:13px;border-left:1px solid var(--line)}
 #swatches{gap:7px;padding:0 5px 0 20px;border-left:1px solid var(--line);height:23px}
 #swatches button{background:var(--chip);border:3px solid var(--paper);border-radius:50%;width:22px;height:22px;padding:0}
 #swatches button:is([aria-pressed=true],:hover){box-shadow:0 0 0 1.5px var(--chip)}
@@ -269,13 +270,13 @@ body.focus #readTools,body.focus .outHead,body.focus #outFoot,body.focus #reader
 }
 @media(max-width:610px){
  #crumbGroup,#crumb i{display:none}
- .saveInfo{font-size:11px}
- .saveInfo svg{display:none}
+ .saveInfo{display:none}
+ .onlineStatus{font-size:11px;padding-left:0;border-left:0}
  #swatches{gap:4px;padding-inline:10px 0}
  #swatches button{width:19px;height:19px}
  #outGlyph{display:none}
 }
-@media(max-width:380px){#crumb{display:none}.platforms button{padding:10px 6px}.tag{font-size:11px}}
+@media(max-width:380px){#crumb{display:none}.onlineStatus{font-size:10px}.platforms button{padding:10px 6px}.tag{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 .comparing #splitter,.comparing:not(.focus) #out,.comparing #mobilePreview{display:none}
@@ -395,7 +396,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.17</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.19</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -407,6 +408,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
  <div class="grow"></div>
  <div class="saveInfo"><span id="saveState" role="status">本地草稿</span></div>
  <div id="swatches" role="group" aria-label="切换主题色"></div>
+ <div class="onlineStatus" id="onlineCount" role="status" aria-live="polite">在线人数：--人</div>
  <button class="iconBtn" id="modeButton" aria-label="深色模式"></button>
 </header>
 <main id="workspace">
@@ -2765,5 +2767,145 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 -->
+<script>
+(function () {
+  'use strict';
+  if (!/^https?:$/.test(location.protocol)) return;
+  const LOGIN_URL = '/?expired=1';
+  let leaseStart = 0;
+  let leaseLength = 0;
+  let wallDeadline = 0;
+  let timer = 0;
+  let lastCheck = 0;
+  let checking = false;
+  let active = false;
+  let redirecting = false;
+
+  function elapsedExpired() {
+    return active && (performance.now() - leaseStart >= leaseLength || Date.now() >= wallDeadline);
+  }
+
+  function redirectToLogin() {
+    if (redirecting) return;
+    redirecting = true;
+    clearTimeout(timer);
+    location.replace(LOGIN_URL);
+  }
+
+  function schedule(delay) {
+    clearTimeout(timer);
+    timer = setTimeout(() => check(true), Math.max(250, delay + 100));
+  }
+
+  function accept(data) {
+    const remainingSeconds = Number(data.expiresAt) - Number(data.serverNow);
+    if (!Number.isFinite(remainingSeconds) || remainingSeconds <= 0) {
+      redirectToLogin();
+      return;
+    }
+    active = true;
+    checking = false;
+    leaseStart = performance.now();
+    leaseLength = remainingSeconds * 1000;
+    wallDeadline = Date.now() + leaseLength;
+    schedule(leaseLength);
+  }
+
+  async function check(force) {
+    if (redirecting) return;
+    if (elapsedExpired()) {
+      redirectToLogin();
+      return;
+    }
+    if (checking) return;
+    const now = Date.now();
+    if (!force && lastCheck && now - lastCheck < 10000) return;
+    checking = true;
+    lastCheck = now;
+    try {
+      const response = await fetch('/api/session', {
+        cache: 'no-store',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      });
+      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+      if (!contentType.includes('application/json')) {
+        checking = false;
+        return;
+      }
+      const data = await response.json();
+      if (response.status === 401 || data.authenticated === false) {
+        checking = false;
+        redirectToLogin();
+        return;
+      }
+      if (response.ok && data.authenticated === true) {
+        accept(data);
+        return;
+      }
+      checking = false;
+    } catch (error) {
+      checking = false;
+      if (elapsedExpired()) redirectToLogin();
+      else if (active) schedule(Math.max(1000, leaseStart + leaseLength - performance.now()));
+    }
+  }
+
+  function recheck() {
+    if (elapsedExpired()) redirectToLogin();
+    else check(true);
+  }
+
+  window.addEventListener('pageshow', recheck);
+  window.addEventListener('focus', recheck);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) recheck();
+  });
+  setInterval(() => {
+    if (elapsedExpired()) redirectToLogin();
+  }, 30000);
+  check(true);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  if (!/^https?:$/.test(location.protocol)) return;
+  const target = document.getElementById('onlineCount');
+  if (!target) return;
+  let busy = false;
+
+  async function refreshOnline() {
+    if (busy) return;
+    busy = true;
+    try {
+      const response = await fetch('/api/presence', {
+        cache: 'no-store',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      });
+      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+      if (!contentType.includes('application/json') || response.status === 401 || !response.ok) return;
+      const data = await response.json();
+      if (Number.isFinite(data.count) && data.count >= 0) {
+        target.textContent = `在线人数：${data.count}人`;
+        target.dataset.ready = 'true';
+      }
+    } catch (error) {
+      // Keep the last confirmed count while a transient request is unavailable.
+    } finally {
+      busy = false;
+    }
+  }
+
+  window.addEventListener('pageshow', refreshOnline);
+  window.addEventListener('focus', refreshOnline);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshOnline();
+  });
+  refreshOnline();
+  setInterval(refreshOnline, 60000);
+})();
+</script>
 </body>
 </html>

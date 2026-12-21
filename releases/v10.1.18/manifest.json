@@ -1,0 +1,19 @@
+{
+  "version": "10.1.18",
+  "previous": "10.1.17",
+  "notes": "登录会话改为自登录起固定 7 天，到期强制重新输入账号和密码，覆盖已打开标签页与恢复场景。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "d6844235fd3018bbaa63c066aca5230c61cad7e4f1070a09cce73128efd95098",
+    "VERSION": "a95d917db37df57ecd32204f7bcdbe24c8491daad5bef0aa9a2d878c47c2ff26",
+    "site/index.html": "6ea4d376a48bea7be2f0cebe0fc42bdac8cb71b31a58b58d18f8b417d256ce51",
+    "site/pages-preview.html": "af86de40c68a422ea2f58e94c02fc505fea6afa9d5e0f65a8899f9f230b4edf1",
+    "site/workbench.html": "6902fc08b6c99c65409cb01c33a42a47e3554345f638a39d1ea6588981055023",
+    "src/index.js": "2c4a755cddb101dec4d9e463643812249f21bb3a417f217c46bf0440312b0552",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "b59bab279e9fe6bcd6ac23c58e3045135e92c912b3b0bce2b16e8f181bc20c5b"
+  }
+}

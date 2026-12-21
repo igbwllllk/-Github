@@ -44,7 +44,9 @@
 
 首次部署后，在 Worker Settings → Variables and Secrets 中添加三个 Secret：`LOGIN_EMAIL`、`LOGIN_PASSWORD`、`SESSION_SECRET`。使用专门的新密码。`SESSION_SECRET` 使用随机长字符串。配置好 Secrets 后重新部署一次。之后每次推送 `main`，Cloudflare 会按 Wrangler 配置部署。
 
-Worker 使用签名的 HttpOnly、Secure 会话 Cookie，默认有效期 8 小时。工作台内容仍保存在浏览器本地。GitHub 仓库公开，所以源代码和历史版本可被查看和下载。
+Worker 使用签名的 HttpOnly、Secure 会话 Cookie。每次登录从成功时刻起固定有效 7 天（604800 秒），查看页面或调用会话接口不会续期。到期后服务端 `/api/session` 返回 401，Cookie 失效；工作台已打开的标签页也会在到期、休眠恢复、重新聚焦或从浏览器返回缓存恢复时跳回登录页，必须重新输入账号和密码。工作台内容仍保存在浏览器本地。GitHub 仓库公开，所以源代码和历史版本可被查看和下载。
+
+在线人数由 `wrangler.jsonc` 绑定的 Durable Object `ONLINE_PRESENCE` 统计。Worker 按 `CF-Connecting-IP` 提取 IP，只把 SHA-256 指纹和最近交互时间写入单一 `global` 实例；每次记录先删除一小时前的数据，再返回当前去重数量。登录页、工作台、登录与会话接口以及 `/api/presence` 都算一次交互。工作台右上角显示“在线人数：X人”，打开期间每 60 秒请求一次 `/api/presence`，并在恢复、聚焦或重新可见时刷新。该功能使用 Workers 自带的 Durable Object 迁移，不需要新增 Secret。
 
 ## 仓库保护
 

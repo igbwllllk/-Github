@@ -6,6 +6,14 @@
   "workers_dev": true,
   "preview_urls": false,
   "version_metadata": { "binding": "DEPLOYMENT" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ONLINE_PRESENCE", "class_name": "OnlinePresence" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["OnlinePresence"] }
+  ],
   "build": { "command": "node version.mjs check" },
   "assets": {
     "directory": "./site",
