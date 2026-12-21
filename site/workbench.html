@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.23</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.24</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -416,9 +416,12 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 .manualScopeBox{display:grid;gap:6px;margin:9px 0 11px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
 .manualScopeRow{display:flex;align-items:flex-start;gap:7px;font-size:12px}.manualScopeRow>b{flex:none;min-width:56px;color:var(--sub)}
 .manualScopeChips{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
-.scopeChip{display:inline-flex;align-items:center;padding:2px 6px;border-radius:5px;border:1px solid var(--line);background:var(--paper);color:var(--sub);font-size:11px;line-height:1.5}
+.scopeChip{display:inline-flex;align-items:center;height:auto;margin:0;cursor:pointer;padding:2px 6px;border-radius:5px;border:1px solid var(--line);background:var(--paper);color:var(--sub);font:11px/1.5 inherit;text-align:left}
+.scopeChip:hover{border-color:var(--accent);color:var(--strong)}
 .scopeChip.allow{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:var(--tint);color:var(--strong)}
-.scopeChip.deny{color:var(--muted);text-decoration:line-through;opacity:.82}
+.scopeChip.deny{color:var(--muted);border-style:dashed}
+.manualScopeFoot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.manualScopeFoot button{padding:3px 7px;font-size:11px;margin-left:auto}
 .manualReply{min-height:108px;height:120px;font-size:14px}
 .manualItem{border-top:1px solid var(--line);padding:10px 0}.manualItem label{display:flex;align-items:flex-start;gap:8px;margin:0 0 5px;font-weight:600;color:var(--strong)}
 .manualItem input[type=checkbox]{width:17px;height:17px;margin:2px 0 0;flex:none}
@@ -440,7 +443,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.23</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.24</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -763,7 +766,7 @@ const defaults=()=>({
 board:{raw:'',prompt:'',note:'',folder:'',rows:[['S001','','','','']],mode:'prompt',scope:'auto',output:'independent',durationMode:'ai',duration:'',readFiles:true,format:false,alsoPrompt:false,bookName:'',edited:false,ids:'',part:'',partMode:'script',sourceFolder:'',assetNotes:''},
 repair:{modify:false,readFiles:true,issue:'',folder:'',script:'',duration:'',format:true},
  sweep:{board:'',assets:'',prompt:'',script:'',confirm:''},
- manuals:{selectedId:'movie-camera',sourceMode:'library',path:'',prompt:'',promptName:'',runs:{},local:[],linkVersion:2},
+ manuals:{selectedId:'movie-camera',sourceMode:'library',path:'',prompt:'',promptName:'',runs:{},local:[],linkVersion:2,scopeOverrides:{}},
  library:{version:LIBVER,path:'',md:defaultMd},
  upgrade:{request:''},
 tab:0
@@ -814,6 +817,7 @@ if(legacyManualState){state.manuals.runs={};state.manuals.prompt='';state.manual
 state.manuals.linkVersion=2;
 if(!state.manuals.runs||typeof state.manuals.runs!=='object'||Array.isArray(state.manuals.runs))state.manuals.runs={};
 if(!Array.isArray(state.manuals.local))state.manuals.local=[];
+if(!state.manuals.scopeOverrides||typeof state.manuals.scopeOverrides!=='object'||Array.isArray(state.manuals.scopeOverrides))state.manuals.scopeOverrides={};
 if(!state.library||typeof state.library.md!=='string')state.library={...base.library};
 if(state.library.version!==LIBVER){
  if(state.library.md.trim()){
@@ -2042,12 +2046,19 @@ const MANUAL_SCOPE_DEFS=[
  ['grouping','修改分组、镜号或交付结构']
 ];
 const MANUAL_SCOPE_LABELS=Object.fromEntries(MANUAL_SCOPE_DEFS);
+function normalizeManualScopes(codes){
+ return Array.isArray(codes)?codes.filter((code,index,list)=>MANUAL_SCOPE_LABELS[code]&&list.indexOf(code)===index):[];
+}
 function manualScopes(m){
- const valid=Array.isArray(m?.allowedScopes)?m.allowedScopes.filter((code,index,list)=>MANUAL_SCOPE_LABELS[code]&&list.indexOf(code)===index):[];
- return valid;
+ return normalizeManualScopes(m?.allowedScopes);
+}
+function manualEffectiveScopes(m){
+ if(!m)return [];
+ const key=manualKey(m);
+ return Object.prototype.hasOwnProperty.call(state.manuals.scopeOverrides||{},key)?normalizeManualScopes(state.manuals.scopeOverrides[key]):manualScopes(m);
 }
 function manualScopeText(m,allowed=true){
- const codes=manualScopes(m),list=allowed?codes:MANUAL_SCOPE_DEFS.map(([code])=>code).filter(code=>!codes.includes(code));
+ const codes=manualEffectiveScopes(m),list=allowed?codes:MANUAL_SCOPE_DEFS.map(([code])=>code).filter(code=>!codes.includes(code));
  return list.length?list.map(code=>MANUAL_SCOPE_LABELS[code]).join('；'):'无';
 }
 function manualKey(m){return m.id+'@'+m.version}
@@ -2072,12 +2083,12 @@ function currentManual(){
 }
 function manualStamp(m){return m.content?reviewStamp(m.content):'path-'+reviewStamp(m.path||m.webPath||'')}
 function manualRun(m){return m?state.manuals.runs[manualKey(m)]:null}
-function manualInputStamp(){
- return reviewStamp(JSON.stringify([state.manuals.prompt,libraryVars(),state.settings.limit,state.settings.style,state.settings.ratio]));
+function manualInputStamp(m){
+ return reviewStamp(JSON.stringify([state.manuals.prompt,libraryVars(),state.settings.limit,state.settings.style,state.settings.ratio,manualEffectiveScopes(m)]));
 }
 function manualStatus(m){
  const r=manualRun(m);if(!r)return {label:'未运行',state:'idle',run:null};
- const stale=r.stamp!==manualInputStamp()||((m.content||m.source==='path')&&r.manualStamp!==manualStamp(m));
+ const stale=r.stamp!==manualInputStamp(m)||((m.content||m.source==='path')&&r.manualStamp!==manualStamp(m));
  if(stale)return {label:'待重新运行',state:'stale',run:r};
  if(r.confirmed){const n=(r.items||[]).filter(it=>r.accepted?.[it.key]).length;return {label:'已确认 · '+(n?n+' 条采用':'无优化方案'),state:'ready',run:r}}
  if((r.items&&r.items.length)||r.emptyConfirmed)return {label:'方案待确认',state:'pending',run:r};
@@ -2200,7 +2211,7 @@ function buildManualPrompt(m,full){
  const prompt=state.manuals.prompt.trim(),data=full&&prompt?'【待优化提示词】\n'+prompt:'';
  return [
   '【手册优化 · '+m.name+(m.version&&m.version!=='path'?' '+m.version:'')+'】',
-  '【目标范围】当前 '+state.settings.platform+'，每组硬范围 '+rangeText(state.settings.hardLow,state.settings.hardHigh)+' 秒，优先 '+rangeText(state.settings.low,state.settings.high)+' 秒。提示词快照 '+manualInputStamp()+'。',
+  '【目标范围】当前 '+state.settings.platform+'，每组硬范围 '+rangeText(state.settings.hardLow,state.settings.hardHigh)+' 秒，优先 '+rangeText(state.settings.low,state.settings.high)+' 秒。提示词快照 '+manualInputStamp(m)+'。',
   '【允许修改范围】'+manualScopeText(m,true)+'。只允许在这些范围内提出方案。',
   '【禁止修改范围】未列入允许范围的能力一律不允许：'+manualScopeText(m,false)+'。台词、旁白和原声原文默认不允许新增或修改；任何越权需求只能写“超出范围，需单独授权”，不得给出越权改写。',
   '【分析要求】按手册逐项寻找确实存在、可定位、能给出最小改写的优化机会。不要凑数；没有依据时输出“无优化方案”。优点明确保留，固定机位和克制表达不是缺点。建议改写必须留在允许修改范围内。',
@@ -2217,7 +2228,7 @@ function buildManualExecutionPrompt(m,full){
  return [
   '【手册优化 · 按方案执行】只执行下列用户已确认并采用的方案，按每项“保留项”和边界修改当前提示词。未列出的内容、镜号、镜长、总时长、分组、对白、旁白、原声和已确认事实保持不变。',
   '【执行原则】逐项对照现状原文定位；同一处存在多个方案时保留更小、更符合手册且不改变事实的改法。任何超出本手册允许修改范围的项目直接跳过并说明，不得扩大修改。缺少同版提示词原文时先索取，不凭摘要重写。只返回修改后的受影响组完整正文与必要说明，不修改文件，除非用户另行明确授权。',
-  '【手册】'+m.name+(m.version&&m.version!=='path'?' '+m.version:'')+'　提示词快照 '+manualInputStamp(),
+  '【手册】'+m.name+(m.version&&m.version!=='path'?' '+m.version:'')+'　提示词快照 '+manualInputStamp(m),
   '【允许修改范围】'+manualScopeText(m,true)+'。',
   '【禁止修改范围】'+manualScopeText(m,false)+'。未列出能力一律不得执行，台词、旁白和原声原文默认禁止修改。',
   '【用户确认并采用的方案】\n'+items.map((it,i)=>String(i+1)+'. '+manualItemText(it)).join('\n'),
@@ -2449,7 +2460,7 @@ function renderManualsClean(){
   const entries=Object.entries(state.manuals.runs||{});
   if(!entries.length)return '<small class="manualHint">还没有手册运行记录。</small>';
   return entries.map(([key,r])=>{
-   const m=manualByKey(key),stale=r.stamp!==manualInputStamp()||(m&&(m.content||m.source==='path')&&r.manualStamp!==manualStamp(m));
+   const m=manualByKey(key),stale=r.stamp!==manualInputStamp(m)||(m&&(m.content||m.source==='path')&&r.manualStamp!==manualStamp(m));
    const accepted=(r.items||[]).filter(it=>r.accepted?.[it.key]).length;
    const label=stale?'待重新运行':r.confirmed?'已确认 · 采用 '+accepted+' 条':r.reply?'方案待确认':'待返回方案';
    return '<div class="qLine"><b>'+esc(r.name||key)+'</b> <small>'+esc(r.version||'')+'</small><span class="manualStatus" data-state="'+(stale?'stale':r.confirmed?'ready':'')+'">'+esc(label)+'</span><p>'+esc(r.reply?r.reply.split(/\r?\n/)[0].slice(0,130):'尚未粘贴 AI 返回')+'</p></div>';
@@ -2465,10 +2476,11 @@ function renderManualsClean(){
   $('manualPickStatus').textContent=m?st.label:'';$('manualPickStatus').dataset.state=st.state;
   $('manualMetaLine').textContent=m?(m.category||'未分类')+' · '+(m.version&&m.version!=='path'?'版本 '+m.version:'路径引用')+' · '+(m.content?'正文已载入':'使用文件地址'):'';
   if(m){
-   const allow=manualScopes(m),chip=(code,allowed)=>'<span class="scopeChip '+(allowed?'allow':'deny')+'">'+esc(MANUAL_SCOPE_LABELS[code])+'</span>';
-   const allowedHtml=allow.length?allow.map(code=>chip(code,true)).join(''):'<span class="scopeChip deny">未声明（全部禁止）</span>';
-   const deniedHtml=MANUAL_SCOPE_DEFS.map(([code])=>code).filter(code=>!allow.includes(code)).map(code=>chip(code,false)).join('');
-   $('manualScopes').innerHTML='<div class="manualScopeRow"><b>默认允许</b><div class="manualScopeChips">'+allowedHtml+'</div></div><div class="manualScopeRow"><b>默认禁止</b><div class="manualScopeChips">'+deniedHtml+'</div></div>';
+   const allow=manualEffectiveScopes(m),defaults=manualScopes(m),changed=[...allow].sort().join('|')!==[...defaults].sort().join('|');
+   const chip=code=>'<button type="button" class="scopeChip scopeToggle '+(allow.includes(code)?'allow':'deny')+'" data-scope="'+esc(code)+'">'+esc(MANUAL_SCOPE_LABELS[code])+'</button>';
+   const allowedHtml=allow.length?allow.map(chip).join(''):'<span class="manualHint">暂无允许项，点击下方禁止项可移入</span>';
+   const deniedHtml=MANUAL_SCOPE_DEFS.map(([code])=>code).filter(code=>!allow.includes(code)).map(chip).join('');
+   $('manualScopes').innerHTML='<div class="manualScopeRow"><b>允许项</b><div class="manualScopeChips">'+allowedHtml+'</div></div><div class="manualScopeRow"><b>禁止项</b><div class="manualScopeChips">'+deniedHtml+'</div></div><div class="manualScopeFoot"><span>初始选择来自手册默认'+(changed?'，当前已手动调整':'，当前与手册默认一致')+'；点击条目可切换。</span><button type="button" id="manualScopeReset"'+(!changed?' disabled':'')+'>恢复手册默认</button></div>';
   }else $('manualScopes').innerHTML='';
   $('manualDownloadManual').disabled=!m?.content;
   $('manualPreview').disabled=!m;$('manualExecute').disabled=!m||st.state!=='ready'||!manualSelectedItems(m).length;
@@ -2498,6 +2510,18 @@ function renderManualsClean(){
   state.manuals.selectedId=b.dataset.manual;state.manuals.sourceMode='library';persist();render();
  };
  $('manualPath').oninput=e=>{state.manuals.path=e.target.value;persist();paint()};
+ $('manualScopes').onclick=e=>{
+  const m=currentManual();if(!m)return;
+  const key=manualKey(m);
+  if(e.target.closest('#manualScopeReset')){
+   delete state.manuals.scopeOverrides[key];manualOutputMode='analysis';persist();paint();msg('已恢复为《'+m.name+'》的手册默认范围。');return;
+  }
+  const button=e.target.closest('.scopeToggle');if(!button)return;
+  const set=new Set(manualEffectiveScopes(m)),code=button.dataset.scope;
+  if(set.has(code))set.delete(code);else set.add(code);
+  state.manuals.scopeOverrides[key]=MANUAL_SCOPE_DEFS.map(([item])=>item).filter(item=>set.has(item));
+  manualOutputMode='analysis';persist();paint();msg('允许项已更新。手册默认未改动；旧方案如与新范围不一致，请重新登记并确认。');
+ };
  $('manualFull').onchange=paint;
  $('manualTemplate').onclick=()=>download('手册模板.md',MANUAL_TEMPLATE_TEXT,'text/markdown;charset=utf-8');
  $('manualDownloadManual').onclick=()=>{const m=currentManual();if(m?.content)download(m.name.replace(/[\\/:*?"<>|]/g,'_')+'_V'+m.version+'.md',m.content,'text/markdown;charset=utf-8')};
@@ -2520,7 +2544,7 @@ function renderManualsClean(){
   const m=currentManual();if(!m)return;
   const parsed=parseManualReply($('manualReply').value);
   if(!parsed.items.length&&!parsed.emptyConfirmed)return msg('未登记。请检查八字段格式，或是否为“无优化方案”行。',true);
-  const old=manualRun(m),stamp=manualInputStamp(),mStamp=manualStamp(m);
+  const old=manualRun(m),stamp=manualInputStamp(m),mStamp=manualStamp(m);
   if(old?.confirmed&&(old.stamp!==stamp||old.manualStamp!==mStamp)&&!confirm('提示词或手册已变化。用本次方案替换该手册的旧记录？'))return;
   state.manuals.runs[manualKey(m)]={reply:$('manualReply').value,items:parsed.items,emptyConfirmed:parsed.emptyConfirmed,skipped:parsed.skipped,accepted:{},confirmed:false,stamp,manualStamp:mStamp,name:m.name,version:m.version,updatedAt:new Date().toISOString()};
   manualOutputMode='analysis';persist();paint();msg('已登记 '+(parsed.items.length||'无优化')+' 项'+(parsed.skipped?'，另有 '+parsed.skipped+' 行未识别。':'。请逐条勾选采用项，再确认本次手册已运行。'));
@@ -2536,7 +2560,7 @@ function renderManualsClean(){
  $('manualConfirm').onclick=()=>{
   const m=currentManual(),r=manualRun(m);if(!m||!r||!r.reply.trim())return msg('请先粘贴 AI 返回并登记方案。',true);
   if(!(r.items?.length||r.emptyConfirmed))return msg('请先点击“登记方案”。',true);
-  if(r.stamp!==manualInputStamp()||r.manualStamp!==manualStamp(m))return msg('提示词或手册已变化，请重新登记方案。',true);
+  if(r.stamp!==manualInputStamp(m)||r.manualStamp!==manualStamp(m))return msg('提示词或手册已变化，请重新登记方案。',true);
   r.confirmed=true;manualOutputMode=manualSelectedItems(m).length?'execute':'analysis';r.updatedAt=new Date().toISOString();persist();paint();
   const n=manualSelectedItems(m).length;msg(manualOutputMode==='execute'?'已确认《'+m.name+'》并采用 '+n+' 条。右侧已切换为按方案执行指令。':'已确认《'+m.name+'》本次无优化方案，保持原提示词。');
  };

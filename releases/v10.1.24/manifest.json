@@ -1,0 +1,21 @@
+{
+  "version": "10.1.24",
+  "previous": "10.1.23",
+  "notes": "手册范围改为可手动切换的允许项与禁止项，默认值仅作初始选择，支持恢复手册默认并更新范围快照。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "d78257826cbe840928fe3aec0cb1ee5d8751bd89a1723775ad759ea97ad30a99",
+    "VERSION": "2091843776c72067db47769f083df2dbc37d0ab26705e1c88b32091c91dd9a21",
+    "site/index.html": "36e46b091c774c53e7923ec07202bce7220e3444c6a6be07a09c9a4f15b886c2",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "72ed6560cb50d273262f653400e158686e7c1418f0d3c656a939df56384fc64f",
+    "site/workbench.html": "2fe316acb98ac8dad554e49bbc9eff2cf77f96e57706b486cafd5f0b4909e171",
+    "src/index.js": "161f108b2b00d91b8b798bdb01e7dc2e10340f164df482eb4e65578d6a0caa14",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "9e626bac66ba11f5f24adafd671e5fcf2603a09443c87a0fdeb3139a8ed1f438"
+  }
+}
