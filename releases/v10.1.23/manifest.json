@@ -1,0 +1,21 @@
+{
+  "version": "10.1.23",
+  "previous": "10.1.22",
+  "notes": "手册新增必填默认允许修改范围与台词默认禁止校验，运镜手册确认范围，移除独立任务说明，并把 Skill 转手册规则写入工作总则。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "ebdf9a2447ec7d4c945e27322690002f8ce2f511063e620733b75aa022b5896e",
+    "VERSION": "59dbff9d696de44877a77f43c60174b155016cef247437f3f932547d0cc170de",
+    "site/index.html": "d2bc8dfce8d1ded95981219d6d3ed1debc92170cc3c2d530136fccb6f0eb7b2b",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "17d75e57e95e832f3fe484fe7b692ae1df79e53a1c495885f8eb4041ad8562df",
+    "site/workbench.html": "68e7763cfde16db43523d20b5a484f9a149afa1a948fd84f5693a631da9cad71",
+    "src/index.js": "161f108b2b00d91b8b798bdb01e7dc2e10340f164df482eb4e65578d6a0caa14",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "9e626bac66ba11f5f24adafd671e5fcf2603a09443c87a0fdeb3139a8ed1f438"
+  }
+}

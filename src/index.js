@@ -11,6 +11,20 @@ const MANUAL_PREFIX = "manual:";
 const MANUAL_ID_PATTERN = /^[a-z0-9][a-z0-9-]{1,47}$/u;
 const MANUAL_VERSION_PATTERN = /^\d+\.\d+\.\d+$/u;
 const MANUAL_MAX_BYTES = 96 * 1024;
+const MANUAL_SCOPE_CODES = new Set([
+  "shot_duration",
+  "total_duration",
+  "shot_count",
+  "shot_order",
+  "action",
+  "dialogue",
+  "camera",
+  "lighting",
+  "sound",
+  "props_character",
+  "effect",
+  "grouping",
+]);
 
 function expiredCookie() {
   return `${COOKIE_NAME}=; ${COOKIE_ATTRIBUTES}; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT`;
@@ -225,8 +239,17 @@ function cleanManual(input) {
   if (meta.id !== id || meta.name !== name || meta.version !== version) {
     throw new Error("手册正文头信息与提交的 id、name 或 version 不一致。");
   }
+  const allowedScopes = [...new Set(String(meta.allowed_scopes ?? "").split(",").map((value) => value.trim()).filter(Boolean))];
+  if (!allowedScopes.length || allowedScopes.includes("待确认")) {
+    throw new Error("手册上架前必须在 allowed_scopes 中确认默认允许修改范围。");
+  }
+  const unknownScope = allowedScopes.find((value) => !MANUAL_SCOPE_CODES.has(value));
+  if (unknownScope) throw new Error("未知的允许修改范围代码：" + unknownScope);
+  if (allowedScopes.includes("dialogue") && meta.dialogue_override !== "confirmed") {
+    throw new Error("台词相关范围默认不允许；如用户明确确认开启，请写 dialogue_override: confirmed。");
+  }
   if (encoder.encode(content).length > MANUAL_MAX_BYTES) throw new Error("手册正文不能超过 96 KB。");
-  return { id, name, version, category, summary, content };
+  return { id, name, version, category, summary, content, allowedScopes };
 }
 
 export class ManualLibrary {
