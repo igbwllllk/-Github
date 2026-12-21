@@ -48,6 +48,8 @@ Worker 使用签名的 HttpOnly、Secure 会话 Cookie。每次登录从成功�
 
 在线人数由 `wrangler.jsonc` 绑定的 Durable Object `ONLINE_PRESENCE` 统计。Worker 按 `CF-Connecting-IP` 提取 IP，只把 SHA-256 指纹和最近交互时间写入单一 `global` 实例；每次记录先删除一小时前的数据，再返回当前去重数量。登录页、工作台、登录与会话接口以及 `/api/presence` 都算一次交互。工作台右上角显示“在线人数：X人”，打开期间每 60 秒请求一次 `/api/presence`，并在恢复、聚焦或重新可见时刷新。该功能使用 Workers 自带的 Durable Object 迁移，不需要新增 Secret。
 
+专业手册库由 `site/manuals/` 的内置手册和 Durable Object `MANUAL_LIBRARY` 保存的用户上传手册组成。`GET /api/manuals` 列出当前云端手册，`POST /api/manuals` 保存符合统一模板的新版本；相同 `id + version` 返回 409，不覆盖旧记录。手册正文要求 YAML 头信息、优化规则章节和方案输出格式，单个文件最大 96 KB。工作台「手册优化」页与排查扫尾共用同一冻结原稿，可输入手册文件地址、选择云端手册或上传标准 Markdown；每本手册单独运行一次，方案经用户勾选并确认后自动并入排查扫尾的统一修改指令。该功能沿用登录 Cookie 鉴权，不需要新增 Secret。
+
 ## 仓库保护
 
 在 Settings → Rules → Rulesets 中为 `main` 添加规则，要求通过 Pull Request 更新，并禁止强制推送和删除分支。将写入权限仅给维护者，给 GitHub 账号开启双重验证。公开仓库中的源文件和历史记录始终可被任何人查看和下载。

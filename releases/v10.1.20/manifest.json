@@ -1,0 +1,21 @@
+{
+  "version": "10.1.20",
+  "previous": "10.1.19",
+  "notes": "新增手册优化并行入口、云端手册库、手册上传与运行确认，标准化电影运镜手册并并入统一修改。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "8ba3dfad61629326df10c147cc209159a79d54fdc6d54ff8dbb8f52ff2ecfdad",
+    "VERSION": "24f12e8d25bc1772c4a4d005384e453a922fb61f9cecd314ec5b2ecb6828ebdc",
+    "site/index.html": "9a6415e7291647d8d45dcf50e14c4ed50bfc7e192eef4cb8a343f17ce7a03cb9",
+    "site/manuals/index.json": "673f249ddea9b2d34fb5d25d8e9fead02ec9dcee76e913f1d44c498db5f56d97",
+    "site/manuals/movie-camera.md": "fa7da674bde95fb4e78475a1b5dcd435d367e9c34d34c1c65a73a6264d838f90",
+    "site/pages-preview.html": "1d74a9fb625a424db3508dfbe4ffa82d82d59a112f9b23ee87d0a94f32c5fff5",
+    "site/workbench.html": "be33d0fb80a304dcf58f7bd07865d432e05c9b5a01b4c332dba8d784760a2e78",
+    "src/index.js": "2f2f32393f0e21009221aae6c1a3b4e404ef07cdc944532072baf6112475d83d",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "9e626bac66ba11f5f24adafd671e5fcf2603a09443c87a0fdeb3139a8ed1f438"
+  }
+}

@@ -7,6 +7,10 @@ const PRESENCE_PREFIX = "seen:";
 const PRESENCE_WINDOW_MS = 60 * 60 * 1000;
 const PRESENCE_WINDOW_SECONDS = PRESENCE_WINDOW_MS / 1000;
 const PRESENCE_DELETE_BATCH = 128;
+const MANUAL_PREFIX = "manual:";
+const MANUAL_ID_PATTERN = /^[a-z0-9][a-z0-9-]{1,47}$/u;
+const MANUAL_VERSION_PATTERN = /^\d+\.\d+\.\d+$/u;
+const MANUAL_MAX_BYTES = 96 * 1024;
 
 function expiredCookie() {
   return `${COOKIE_NAME}=; ${COOKIE_ATTRIBUTES}; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT`;
@@ -187,6 +191,102 @@ export class OnlinePresence {
   }
 }
 
+function compareVersions(left, right) {
+  const a = String(left).split(".").map(Number);
+  const b = String(right).split(".").map(Number);
+  for (let index = 0; index < 3; index += 1) {
+    if ((a[index] ?? 0) !== (b[index] ?? 0)) return (a[index] ?? 0) - (b[index] ?? 0);
+  }
+  return 0;
+}
+
+function cleanManual(input) {
+  const id = String(input?.id ?? "").trim().toLowerCase();
+  const name = String(input?.name ?? "").trim();
+  const version = String(input?.version ?? "").trim();
+  const category = String(input?.category ?? "").trim();
+  const summary = String(input?.summary ?? "").trim();
+  const content = String(input?.content ?? "").replaceAll("\r\n", "\n");
+  if (!MANUAL_ID_PATTERN.test(id)) throw new Error("手册 id 只能使用小写字母、数字和连字符，长度 2 至 48。");
+  if (!name || name.length > 80) throw new Error("手册名称长度应为 1 至 80 个字符。");
+  if (!MANUAL_VERSION_PATTERN.test(version)) throw new Error("手册版本号应为 x.y.z。");
+  if (category.length > 40) throw new Error("手册分类不能超过 40 个字符。");
+  if (summary.length > 240) throw new Error("手册摘要不能超过 240 个字符。");
+  if (!content.includes("# ") || !content.includes("## 5. 优化规则") || !content.includes("## 6. ")) {
+    throw new Error("手册正文不符合统一格式，请使用手册模板编写。");
+  }
+  const header = content.match(/^---\n([\s\S]*?)\n---\n/u);
+  if (!header) throw new Error("手册正文缺少 YAML 头信息。");
+  const meta = {};
+  for (const line of header[1].split("\n")) {
+    const separator = line.indexOf(":");
+    if (separator > 0) meta[line.slice(0, separator).trim()] = line.slice(separator + 1).trim().replace(/^["']|["']$/gu, "");
+  }
+  if (meta.id !== id || meta.name !== name || meta.version !== version) {
+    throw new Error("手册正文头信息与提交的 id、name 或 version 不一致。");
+  }
+  if (encoder.encode(content).length > MANUAL_MAX_BYTES) throw new Error("手册正文不能超过 96 KB。");
+  return { id, name, version, category, summary, content };
+}
+
+export class ManualLibrary {
+  constructor(ctx) {
+    this.ctx = ctx;
+    this.queue = Promise.resolve();
+  }
+
+  async fetch(request) {
+    const pathname = new URL(request.url).pathname;
+    if (request.method === "GET" && pathname === "/list") {
+      return json({ manuals: await this.list() });
+    }
+    if (request.method === "POST" && pathname === "/save") {
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: "请求格式错误。" }, 400);
+      }
+      let manual;
+      try {
+        manual = cleanManual(body);
+      } catch (error) {
+        return json({ error: error.message }, 400);
+      }
+      const work = this.queue.then(() => this.save(manual));
+      this.queue = work.catch(() => {});
+      try {
+        const saved = await work;
+        return saved.conflict
+          ? json({ error: "相同手册 id 和版本号已存在，请递增版本号。" }, 409)
+          : json({ manual: saved.manual }, 201);
+      } catch {
+        return json({ error: "云端手册库暂不可用。" }, 503);
+      }
+    }
+    return json({ error: "Not found" }, 404);
+  }
+
+  async list() {
+    const records = await this.ctx.storage.list({ prefix: MANUAL_PREFIX });
+    const latest = new Map();
+    for (const record of records.values()) {
+      if (!record || typeof record.id !== "string") continue;
+      const current = latest.get(record.id);
+      if (!current || compareVersions(record.version, current.version) > 0) latest.set(record.id, record);
+    }
+    return [...latest.values()].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
+  }
+
+  async save(input) {
+    const key = MANUAL_PREFIX + input.id + "@" + input.version;
+    if (await this.ctx.storage.get(key)) return { conflict: true };
+    const manual = { ...input, source: "cloud", updatedAt: new Date().toISOString() };
+    await this.ctx.storage.put(key, manual);
+    return { manual };
+  }
+}
+
 function withNoStore(response) {
   const headers = new Headers(response.headers);
   headers.set("Cache-Control", "private, no-store");
@@ -214,12 +314,14 @@ export default {
     const url = new URL(request.url);
     const secretsReady = Boolean(env.LOGIN_EMAIL && env.LOGIN_PASSWORD && env.SESSION_SECRET);
     const tracksPresence =
-      (request.method === "POST" && (url.pathname === "/api/login" || url.pathname === "/api/logout")) ||
+      (request.method === "POST" &&
+        (url.pathname === "/api/login" || url.pathname === "/api/logout" || url.pathname === "/api/manuals")) ||
       ((request.method === "GET" || request.method === "HEAD") &&
         (url.pathname === "/" ||
           url.pathname === "/workbench.html" ||
           url.pathname === "/api/session" ||
-          url.pathname === "/api/presence"));
+          url.pathname === "/api/presence" ||
+          url.pathname === "/api/manuals"));
     const onlineCount = tracksPresence ? await touchPresence(request, env) : null;
 
     if (request.method === "POST" && url.pathname === "/api/login") {
@@ -277,6 +379,31 @@ export default {
         count: onlineCount,
         windowSeconds: PRESENCE_WINDOW_SECONDS,
         serverNow: Math.floor(Date.now() / 1000),
+      });
+    }
+
+    if (url.pathname === "/api/manuals" && (request.method === "GET" || request.method === "POST")) {
+      if (!secretsReady) return json({ error: "登录服务尚未完成配置，请联系管理员。" }, 503);
+      const session = await readSession(request, env.SESSION_SECRET);
+      if (!session) {
+        return json({ error: "登录已过期，请重新输入账号和密码。" }, 401, {
+          "Set-Cookie": expiredCookie(),
+        });
+      }
+      if (!env.MANUAL_LIBRARY) return json({ error: "云端手册库尚未配置。" }, 503);
+      const stub = env.MANUAL_LIBRARY.get(env.MANUAL_LIBRARY.idFromName("global"));
+      const body = request.method === "POST" ? await request.text() : undefined;
+      const response = await stub.fetch("https://manuals.internal/" + (request.method === "GET" ? "list" : "save"), {
+        method: request.method,
+        headers: request.method === "POST" ? { "Content-Type": "application/json" } : undefined,
+        body,
+      });
+      return new Response(response.body, {
+        status: response.status,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "no-store",
+        },
       });
     }
 

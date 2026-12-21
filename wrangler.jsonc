@@ -8,11 +8,13 @@
   "version_metadata": { "binding": "DEPLOYMENT" },
   "durable_objects": {
     "bindings": [
-      { "name": "ONLINE_PRESENCE", "class_name": "OnlinePresence" }
+      { "name": "ONLINE_PRESENCE", "class_name": "OnlinePresence" },
+      { "name": "MANUAL_LIBRARY", "class_name": "ManualLibrary" }
     ]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["OnlinePresence"] }
+    { "tag": "v1", "new_sqlite_classes": ["OnlinePresence"] },
+    { "tag": "v2", "new_sqlite_classes": ["ManualLibrary"] }
   ],
   "build": { "command": "node version.mjs check" },
   "assets": {
