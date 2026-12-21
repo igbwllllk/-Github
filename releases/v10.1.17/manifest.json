@@ -1,0 +1,19 @@
+{
+  "version": "10.1.17",
+  "previous": "10.1.16",
+  "notes": "四轮通用检查与七项专项。正式库 2.0.12 共 78 条，同步一次生成的连续性、表演、声音与摄影要求，保留人工分镜修改。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "31440658692e3cc2f6840b81096f3b05d556234678c8c8d95f0ad04c9091959f",
+    "VERSION": "bc4d311aadc87a9e93eb9d8313dfee84eec790ac670d84d8629c33fe2d3e1afb",
+    "site/index.html": "e947a8f8021766c3ea9493ef148771bf3d972d5180c677dd72dd437f203050d5",
+    "site/pages-preview.html": "572c01919da369cbaeac934832162e87ad5129f6158cab2724d3946de853cb38",
+    "site/workbench.html": "6213610cd4f68c5f0fe01127f6c84ff24034ab15c0bd46880e9aac87da0d439b",
+    "src/index.js": "5ad3fe3cea9343de3a15b8561948f051d0cea3ac7b92f785b44b855b4736aacc",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "b59bab279e9fe6bcd6ac23c58e3045135e92c912b3b0bce2b16e8f181bc20c5b"
+  }
+}
