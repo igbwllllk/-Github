@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.14</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.15</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -333,6 +333,16 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 .editPlan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);margin-bottom:14px}.editPlan label{margin:0;font-size:13px;color:var(--sub)}.editPlan select,.editPlan input{width:100%;margin-top:5px}.seconds,#bOptions,.planHint{display:flex;align-items:center;gap:10px}.seconds>*{min-width:0;flex:1}#bOptions{grid-column:1/-1;flex-wrap:wrap;gap:10px 24px}.editPlan input[type=checkbox]{width:auto;margin:0;vertical-align:middle}.editPlan #bAlsoWrap{margin-top:7px}.planHint button{padding:5px 10px;white-space:nowrap}#bInvalid{color:var(--danger)}.editPlan small{display:block;margin-top:4px}.editPlan .planHint{grid-column:1/-1;margin:0;font-size:12px;color:var(--muted)}
 @container(max-width:760px){.editPlan{grid-template-columns:1fr 1fr}}
 @container(max-width:500px){.editPlan{grid-template-columns:1fr}}
+#bScopes{grid-column:1/-1;min-width:0;border:0;padding:0;margin:0}
+#bScopes legend{padding:0;font-weight:550;font-size:13px;color:var(--sub)}
+.scopeChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:5px}
+.scopeChoices label{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--text);cursor:pointer}
+.scopeChoices input[type=radio]{margin:0;width:16px;height:16px;padding:0;flex:none;accent-color:var(--accent);cursor:pointer}
+.scopeChoices label:has(:checked){background:var(--tint);color:var(--strong);border-color:var(--stroke);font-weight:650}
+.scopeChoices label:hover{border-color:var(--accent)}
+#bOutput:has([value=source]:checked){color:var(--warn);background-color:var(--warnBg)}
+#bScopeHint{color:var(--strong);margin-top:6px}
+@container(max-width:670px){.scopeChoices{grid-template-columns:1fr;gap:5px}}
 .partSwitch{display:flex;justify-content:flex-end;margin:-36px 0 7px}
 .partSwitch select{width:auto;max-width:49%;font-size:13px;height:29px;padding:2px 6px}
 @container(max-width:975px){.partSwitch{margin:0 0 6px;justify-content:flex-start}.partSwitch select{max-width:100%}}
@@ -385,7 +395,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.14</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.15</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -659,7 +669,7 @@ function loadPlatform(s){
 const defaults=()=>({
  settings:{platform:'Seedance2.5',...platformPresets['Seedance2.5'],preferences:{},ratio:'16:9',style:'3D国漫电影质感',slowMin:4,slowMax:5,normalMin:5,normalMax:6,fastMin:7,fastMax:8,music:'无背景音乐',letter:'无画面文字、字幕、标题',limit:'',folder:''},
  gen:{ep:'1',sc:'',target:'',note:'',folder:'',source:'',script:'',assets:'',space:'',state:'',fixed:'',safety:'',pre:''},
-board:{raw:'',prompt:'',note:'',folder:'',rows:[['S001','','','','']],mode:'prompt',output:'independent',durationMode:'ai',duration:'',readFiles:true,format:false,alsoPrompt:false,bookName:'',edited:false,ids:'',part:'',partMode:'script',sourceFolder:'',assetNotes:''},
+board:{raw:'',prompt:'',note:'',folder:'',rows:[['S001','','','','']],mode:'prompt',scope:'auto',output:'independent',durationMode:'ai',duration:'',readFiles:true,format:false,alsoPrompt:false,bookName:'',edited:false,ids:'',part:'',partMode:'script',sourceFolder:'',assetNotes:''},
 repair:{modify:false,readFiles:true,issue:'',folder:'',script:'',duration:'',format:true},
  sweep:{board:'',assets:'',prompt:'',script:'',confirm:''},
  library:{version:LIBVER,path:'',md:defaultMd},
@@ -677,7 +687,12 @@ if(!state.navVersion){
  if(!b.note&&r.issue)b.note=r.issue; if(!b.duration&&r.duration)b.duration=r.duration; if(r.folder&&!b.folder)b.folder=r.folder; if(r.script&&!b.part)b.part=r.script;
  if(typeof r.readFiles==='boolean')b.readFiles=r.readFiles; if(typeof r.format==='boolean')b.format=r.format; if(r.modify)b.mode='board'; state.navVersion=2;
 }
-state.board.mode=state.board.mode==='board'?'board':'prompt'; state.board.output=state.board.output==='source'?'source':'independent'; state.board.durationMode=state.board.durationMode==='manual'?'manual':'ai';
+state.board.mode=state.board.mode==='board'?'board':'prompt';
+state.board.durationMode=state.board.durationMode==='manual'?'manual':'ai';
+// 写回原件只在本次打开期间有效，旧草稿与恢复的项目都从独立文件开始。
+state.board.output='independent';
+const boardScopes=['auto','shots','script','group'];
+if(!boardScopes.includes(state.board.scope))state.board.scope='auto';
 if(!state.repairMigrated){
  const b=state.board,r=state.repair;
  if(b.mode==='board')b.alsoPrompt=true;
@@ -1304,6 +1319,19 @@ function parseRaw(value){
  return mapBoard(rows.filter(r=>r.some(Boolean)));
 }
 function serialRows(){return state.board.rows.map(r=>r.map(c=>/["\t\n]/.test(c)?'"'+c.replaceAll('"','""')+'"':c).join('\t')).join('\n')}
+function boardPlan(b){
+ const board=b.mode==='board',prompt=!board||b.alsoPrompt;
+ let scope=prompt?b.scope:'table';
+ if(scope==='auto')scope=!b.ids.trim()&&b.part.trim()?'script':'shots';
+ const ids=scope==='script'?'':b.ids.trim(),part=scope==='shots'?'':b.part.trim();
+ let missing='';
+ if(prompt&&!ids&&!part){
+  if(scope==='group')missing='请在①选择镜头号，或在②填入需要修改的剧本片段。';
+  else if(scope==='script')missing='请先在②填入剧本片段或补加情节。';
+  else missing=b.scope==='auto'?'在①选择镜头号，或在②填入剧本片段，自动按对应内容单独出一段。':'请先在①勾选或填写镜头号。';
+ }
+ return {board,prompt,scope,ids,part,missing,write:b.output==='source'};
+}
 function renderBoard(){
  const b=state.board,s=boardSession;
  // 旧草稿的默认空行不算表格内容，也不应出现在粘贴框里。
@@ -1315,9 +1343,17 @@ function renderBoard(){
  <div class="editPlan" aria-label="修改设置">
   <div><label for="bTarget">修改对象</label><select id="bTarget"><option value="prompt">只改视频提示词</option><option value="board">修改分镜表</option></select>
   <label id="bAlsoWrap" hidden><input type="checkbox" id="bAlso"> 同步修改对应提示词</label></div>
-  <div><label for="bOutput">输出方式</label><select id="bOutput"><option value="independent">生成独立文件</option><option value="source">修改原文件内容</option></select></div>
+  <div><label for="bOutput">文件处理</label><select id="bOutput"><option value="independent">生成独立文件（保留原稿）</option><option value="source">修改原文件（局部写回）</option></select></div>
   <div><label for="bDurationMode">本次片段总时长</label><div class="seconds"><select id="bDurationMode"><option value="ai">AI 自行判断</option><option value="manual">指定秒数</option></select><input id="bDuration" aria-label="目标秒数" type="text" inputmode="decimal" placeholder="如 6.5 秒" hidden></div>
   <small id="bInvalid" role="alert"></small></div>
+  <fieldset id="bScopes" aria-describedby="bScopeHint"><legend>提示词范围</legend>
+   <div class="scopeChoices">
+    <label><input type="radio" name="bScope" value="shots">按所选镜号单独出一段</label>
+    <label><input type="radio" name="bScope" value="script">按剧本片段单独出一段</label>
+    <label><input type="radio" name="bScope" value="group">局部修改，输出所在整组</label>
+   </div>
+   <small id="bScopeHint" role="status"></small>
+  </fieldset>
   <div class="planHint"><button id="bAdvanced" aria-expanded="false" aria-controls="bOptions">高级设置</button> <span id="bHint"></span></div>
   <div id="bOptions" hidden><label><input id="bRead" type="checkbox"> 允许 AI 读取本地文件</label><label id="bFormatWrap"><input id="bFormat" type="checkbox"> 加入一次生成格式（仅补缺项）</label></div>
  </div>
@@ -1343,23 +1379,31 @@ function renderBoard(){
  <div class="bar"><button id="bParse">解析为表格</button><button id="bLegacy">导入 TSV / CSV</button><input id="bText" type="file" hidden accept=".tsv,.csv,.txt"></div>
  <label for="bSave">原保存路径备忘（不随指令复制）</label><input id="bSave" placeholder="留空使用默认保存位置"></details>`;
  const page=$('bView'),alive=()=>page.isConnected;
+ const choices=document.querySelectorAll('#bScopes input');
  const warn=t=>{$('bError').textContent=t};
  const update=()=>{persist();refreshPlan()};
  function refreshPlan(){
-  const board=b.mode==='board',prompt=!board||b.alsoPrompt,manual=b.durationMode==='manual';
+  const plan=boardPlan(b),{board,prompt,scope,missing,write}=plan,manual=b.durationMode==='manual';
   $('bAlsoWrap').hidden=!board;
-  $('bRefBox').hidden=$('bFormatWrap').hidden=!prompt;
+  $('bRefBox').hidden=$('bFormatWrap').hidden=$('bScopes').hidden=!prompt;
+  for(const choice of choices)choice.checked=choice.value===scope;
+  $('bScopeHint').textContent=missing||(scope==='shots'?'仅用①的镜号，合成一段独立提示词。②的内容保留，不随指令发送。':
+   scope==='script'?'仅用②的片段生成一段独立提示词。①的镜号保留，不随指令发送。':
+   '按①或②定位，只改选中部分。跨组时，每个受影响组分别输出完整提示词。');
   $('bFolder').disabled=!b.readFiles;
-  $('bPathHint').textContent=!b.readFiles?'已关闭本地读取，目录不会复制。':board?'请提供原分镜表'+(prompt?'和对应提示词':'')+'。':'填写后优先读取目录，不附粘贴稿。';
-  $('bHint').textContent=(b.readFiles?'可读本地资料':'仅用随附资料')+(prompt&&b.format?' · 补全格式':'')+' · 网页只生成指令，'+(b.output==='source'?'原文件由有权限的 AI 修改。':'保留原文件。');
+  $('bPathHint').textContent=!b.readFiles?'已关闭本地读取，目录不会复制。':write?'请指定可写的原稿，无法唯一定位时先确认。':'填写后只读原稿，不附粘贴稿。';
+  $('bHint').textContent=(b.readFiles?'可读本地资料':'仅用随附资料')+(prompt&&b.format?' · 补全格式':'')+' · 网页只生成指令。'+(write?'由有权限的 AI 局部写回，不另建文件。刷新或恢复项目后默认另存。':'由 AI 另存新文件，原件不变。');
   $('bDuration').hidden=!manual;
   const invalid=manual&&(!/^(?:\d+\.?\d*|\.\d+)$/.test(b.duration.trim())||!Number.isFinite(+b.duration)||+b.duration<=0);
   const error=invalid?'请输入大于 0 的秒数，例如 6.5。':'';
   $('bInvalid').textContent=error;
   $('bDuration').setAttribute('aria-invalid',String(invalid));
-  page.disabled=invalid;
-  showOut(invalid?'':buildBoard(),error);
+  const issue=error||missing;
+  page.disabled=!!issue;
+  if(issue)$('bSourceHint').textContent='';
+  showOut(issue?'':buildBoard(plan),issue);
  }
+ for(const choice of choices)choice.onchange=()=>{if(choice.checked){b.scope=choice.value;update()}};
  $('bAdvanced').onclick=()=>{const o=$('bOptions');o.hidden=!o.hidden;$('bAdvanced').setAttribute('aria-expanded',String(!o.hidden))};
  for(const [id,key] of Object.entries({bTarget:'mode',bOutput:'output',bDurationMode:'durationMode',bAlso:'alsoPrompt',bRead:'readFiles',bFormat:'format',bDuration:'duration'})){
   const el=$(id),prop=el.type==='checkbox'?'checked':'value';
@@ -1502,12 +1546,24 @@ function renderBoard(){
  $('bLess').onclick=()=>size(-1);$('bMore').onclick=()=>size(1);
  size(0);options();draw();refreshPlan();
 }
-function boardReference(raw,ids){
+// 标准时间轴能逐镜定位时，独立段只附组首参考和选中的镜头。
+function boardShotMatch(code,id){
+ code=code.toUpperCase();id=id.toUpperCase();
+ return code===id||code.endsWith('-'+id)||id.endsWith('-'+code);
+}
+function boardExcerpt(group,wanted){
+ const shots=[...group.matchAll(/^[ \t　]*((?:E\d+-C\d+-)?S\d+)[　 \t：:（(]*(?=\d+(?:\.\d+)?\s*[-~～—–至]\s*\d+(?:\.\d+)?\s*秒)/gmi)];
+ const hits=shots.flatMap((m,i)=>wanted.some(id=>boardShotMatch(m[1],id))?[group.slice(m.index,shots[i+1]?.index).trim()]:[]);
+ if(!hits.length)return group;
+ const header=group.slice(0,shots[0].index).replace(/^[ \t　]*总时长[^\n]*\n?/m,'').trim();
+ return [header,...hits].filter(Boolean).join('\n\n');
+}
+function boardReference(raw,{ids,part,scope}){
  if(!raw)return '';
- // 查找提示词正文，忽略交付 HTML 中的分镜表和 Markdown 代码块外的说明。
+ // 仅取提示词正文，排除 HTML、Markdown 中的表格和说明。
  let groups=[];
  if(/<pre\b/i.test(raw)){
-  try{groups=readDelivery(raw,'').groups.map(g=>[g.heading||g.id,g.uploads,g.body].filter(Boolean).join('\n'))}
+  try{groups=readDelivery(raw,'').groups.map(g=>scope==='group'?[g.heading||g.id,g.uploads,g.body].filter(Boolean).join('\n'):g.body)}
   catch{return ''}
  }else{
   const blocks=[...raw.matchAll(/^```[^\n]*\n([\s\S]*?)^```[ \t]*$/gm)].map(m=>m[1].trim()).filter(x=>/总时长/.test(x));
@@ -1519,44 +1575,64 @@ function boardReference(raw,ids){
    groups=starts.length>1?starts.map((n,i)=>raw.slice(n,starts[i+1]).trim()):[raw];
   }
  }
- if(!ids)return groups.length===1?groups[0]:'';
- const wanted=ids.toUpperCase().split(/[\s,，、;；]+/).filter(Boolean);
+ if(!ids){
+  if(groups.length===1)return groups[0];
+  const normalize=t=>t.replace(/[\s“”"'‘’]/g,'');
+  const text=normalize(part);
+  const hits=text?groups.filter(g=>normalize(g).includes(text)):[];
+  return hits.length===1?hits[0]:'';
+ }
+ const wanted=ids.split(/[\s,，、;；]+/).filter(Boolean);
+ const codes=groups.map(g=>[...g.matchAll(/(?:^|[^a-z0-9-])((?:E\d+-C\d+-)?S\d+)(?![a-z0-9])/ig)].map(m=>m[1]));
+ if(groups.length===1&&!codes[0].length)return groups[0];
  const chosen=new Set();
  for(const id of wanted){
-  const matched=groups.filter(g=>[...g.matchAll(/(?:^|[^a-z0-9-])((?:E\d+-C\d+-)?S\d+)(?![a-z0-9])/ig)].some(m=>{
-   const code=m[1].toUpperCase();
-   return code===id||code.endsWith('-'+id)||(groups.length===1&&id.endsWith('-'+code));
-  }));
-  if(matched.length!==1){
-   if(groups.length===1&&!/\bS\d+\b/i.test(groups[0]))return groups[0];
-   return '';
-  }
-  chosen.add(matched[0]);
+  const hits=codes.flatMap((list,i)=>list.some(code=>boardShotMatch(code,id))?[i]:[]);
+  if(hits.length!==1)return '';
+  chosen.add(hits[0]);
  }
- return groups.filter(g=>chosen.has(g)).join('\n\n');
+ return groups.filter((g,i)=>chosen.has(i)).map(g=>scope==='shots'?boardExcerpt(g,wanted):g).join('\n\n');
 }
-function buildBoard(){
- const b=state.board,ids=b.ids.trim(),part=b.part.trim(),note=b.note.trim(),assets=b.assetNotes.trim();
- const board=b.mode==='board',prompt=!board||b.alsoPrompt,dir=b.readFiles&&b.sourceFolder.trim();
- const pasted=b.prompt.trim(),ref=prompt&&!dir?boardReference(pasted,ids):'';
- $('bSourceHint').textContent=dir?'优先用④，不附粘贴稿。':ref?'仅附匹配组，请核对。':pasted?'未唯一匹配，请单独提供目标组。':'可随指令附上原稿。';
+function boardFileInstruction({board,prompt,write,scope}){
+ if(!write)return '【文件处理】生成独立文件。原稿只读，结果另存为新文件，文件名注明本次范围，重名另取名，不覆盖任何已有文件。无法落盘时提供可下载文件或完整文件正文，说明未保存。';
+ const target=board?(prompt?'原分镜表及对应提示词文件':'原分镜表'):'原提示词文件';
+ return '【文件处理】修改原文件。只在'+target+'的对应位置局部写回，不另建文件。'+
+  (prompt&&scope!=='group'?'写回按原组时间轴和资产编号逐处修改，不用独立段替换整组。下述从零计时和重新编号只用于单独返回的提示词。':'')+
+  '未唯一定位原件或无写入权限时，停止并说明，不能声称已修改。';
+}
+function boardPromptInstruction({scope,ids,part}){
+ if(scope==='table')return '';
+ if(scope==='group')return '【提示词范围】按'+(ids&&part?'镜号和剧本片段共同定位，二者冲突先确认':ids?'所选镜头号定位':'剧本片段定位')+
+  '。只改选中部分及必要的关联时间和锚定，组内其余镜头保留原文、顺序和镜号。逐组输出受影响组的完整提示词，每组一个代码块，不合并、不输出无关组。';
+ return '【提示词范围】'+(scope==='shots'?'仅取所选镜号，按原片顺序合成一段，即使跨组也不拆分。':'只为下方指定片段编排一段，不扩展前后剧情。')+
+  '视频提示词只输出一段，一个代码块，不输出所在整组或其他镜头。时间轴从 0 秒起算，按本段重算总时长，补齐开场状态，确保可独立使用。';
+}
+function buildBoard(plan=boardPlan(state.board)){
+ const b=state.board,{board,prompt,scope,ids,part,missing}=plan;
+ if(missing)return '';
+ const note=b.note.trim(),assets=b.assetNotes.trim(),solo=scope==='shots'||scope==='script';
+ const dir=b.readFiles&&b.sourceFolder.trim(),pasted=b.prompt.trim(),ref=prompt&&!dir?boardReference(pasted,plan):'';
+ $('bSourceHint').textContent=dir?'优先用④，不附粘贴稿。':ref?'已附原稿参考，请核对范围。':pasted?'未唯一匹配，未附粘贴稿。请单独提供目标组。':'可随指令附上原稿。';
  const selected=new Set(ids.split(/[\s,，、;；]+/).filter(Boolean));
- const rows=board&&!dir?b.rows.filter(r=>selected.has(r[0].trim())&&r.slice(1).some(Boolean)):[];
+ const rows=!dir&&(board||scope==='shots'&&!ref)?b.rows.filter(r=>selected.has(r[0].trim())&&r.slice(1).some(Boolean)):[];
  const source=[board?'分镜表'+(b.bookName?'（'+b.bookName+'）':''):'',prompt?'原提示词':''].filter(Boolean).join('及');
+ const fromSelection=solo&&!board&&!plan.write&&!dir&&!ref&&(part||rows.length);
+ const reference=fromSelection?'按所选内容与随附资料编写，有原提示词时参考原稿。':'依据下附或随指令提供的'+source+'。';
+ const duration=b.durationMode==='manual'?'本次选中片段合计 '+b.duration.trim()+' 秒'+(scope==='group'?'，只约束选中部分，不作为整组总时长':'')+'。':'由 AI 根据动作和对白判断片段时长。';
  return [
-  '【任务】'+(!board?'只修改视频提示词，不修改分镜表。':prompt?'修改分镜表，同步修改对应视频提示词。':'只修改分镜表，不改、不输出提示词。')+(ids?'限指定镜头。':'按剧情定位。')+'保留未指定内容和原对白，除非明确要求改词。',
-  '【输出】'+(b.output==='source'?'仅修改原文件对应内容，无法写入时先说明。':'生成独立文件，原文件保持不变。'),
-  '【时长】'+(b.durationMode==='manual'?'本次片段合计 '+b.duration.trim()+' 秒。':'由 AI 根据动作和对白自行判断。')+'若需增镜、改变全场总时长或删减对白，先确认。',
+  '【任务】'+(!board?'只处理视频提示词，不修改分镜表。':prompt?'修改分镜表，同步修改对应视频提示词。':'只修改分镜表，不改、不输出提示词。')+'保留原对白，除非明确要求改词。',
+  boardFileInstruction(plan),
+  boardPromptInstruction(plan),
   ids?'【镜头】'+ids:'',
-  part?(b.partMode==='add'?'【用户补加的动作或情节】':'【剧本片段】')+'\n'+b.part:'',
+  part?(b.partMode==='add'?'【用户补加的动作或情节】':'【剧本片段】')+'\n'+part:'',
   note?'【返修要求】'+b.note:'',
-  !part&&!note?'先询问修改要求。':'',
-  '【原稿】'+(dir?'从以下目录读取'+source+'：\n'+dir:(b.readFiles?'':'不读取本地目录。')+'依据下附或随指令提供的'+source+'。'),
+  '【时长】'+duration+'涉及原稿增镜、改变全场总时长或删减对白，先确认。',
+  '【原稿】'+(dir?'从以下目录读取'+source+'：\n'+dir:(b.readFiles?'':'不读取本地目录。')+reference),
   rows.length?'【所选原分镜】\n'+rows.map(r=>r.join('\t')).join('\n'):'',
-  '【资产】沿用原场景、人物、道具及人声音频的文件名、形态和编号。'+(assets?'优先使用：'+b.assetNotes:''),
-  '【格式】'+(board?'沿用原表五列与镜号，仅修订目标行。':'')+(prompt?'按原稿格式交付受影响组的完整提示词，每组独立代码块，保留总时长字段、资产锚定、风格、场景、逐镜时间轴及结尾。':'')+'缺稿、缺资产或定位冲突先问。',
-  prompt&&b.format?'【一次生成格式】原稿缺项才补。'+limitsText()+groupText()+uploadText():'',
-  ref?'【原提示词】\n'+ref:''
+  '【资产】'+(solo?'仅引用本段实际入画或发声的资产，沿用原文件名，图片和音频分别从 1 编号，正文与锚定一致。':'沿用原场景、人物、道具和人声音频的文件名、形态与编号。')+(assets?'优先使用：'+b.assetNotes:''),
+  '【格式】'+(board?'沿用原表五列与镜号，只修订目标行。':'')+(prompt?'沿用原稿格式，写明总时长、资产锚定、风格、场景、逐镜时间轴及结尾。':'')+'缺必要资料或定位冲突先问。',
+  prompt&&b.format?'【一次生成格式】只补缺项，不扩大范围。'+limitsText()+(solo?'首行写本段实算总时长。'+styleLine()+endLine()+'逐镜写镜号、起止秒点、画面和同期人声。':groupText()+uploadText()):'',
+  ref?'【原提示词参考】仅作定位和格式参考，按上方指定范围交付。\n'+ref:''
  ].filter(Boolean).join('\n\n');
 }
 
@@ -1738,7 +1814,9 @@ function qualityRequest(){
 }
 const linesOf=md=>md.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.startsWith('- 条件：'));
 function qualityCatalog(){
- const original=linesOf(defaultMd);
+ // 规则按章节展示，新增的资产冲突规则固定为 Q063，旧编号不随插入位置移动。
+ const original=linesOf(defaultMd).filter(line=>line!==ASSET_CONFLICT_RULE);
+ original.push(ASSET_CONFLICT_RULE);
  const topic=line=>line.split('；修改：')[0];
  const ids=new Map(original.map((line,i)=>[topic(line),i+1]));
  const used=new Set(),buckets=qualityGroups.map(()=>[]);
@@ -1818,6 +1896,7 @@ function reviewInstruction({active:a}){
   '【本轮重点】'+qualityGroups[a.i][1]+'。'+(a.i<3?'核对基础问题。':'先核对错误，再单列有剧情依据的可选强化，不能把风格偏好判错。')+'若可能影响镜数、分组、原声或总时长，标待确认并说明牵连范围。',
   '【检查清单】\n'+a.rules.map(r=>r.id+' '+r.short).join('\n'),
   ...(a.rules.some(r=>r.id==='Q005')?['同类人声引号问题合并为一条回执，列出涉及的组号与镜号并举一例。其他问题分开写。']:[]),
+  ...(a.rules.some(r=>r.id==='Q063')?['Q063 对照可读资产原图。明确冲突登记为“问题”（必须解决），附镜号、原句、文件名和图中反证。缺图、不可读或对应不明时登记“资料不足”，不能凭台账推断。']:[]),
   '【逐项回执】每个编号至少一行，格式为 编号｜状态｜镜号或位置及证据。状态仅用“'+qKinds.join('、')+'”之一。问题和强化各自一行，附原文、原因、最小改法。通过写核对依据，不适用写原因，资料不足写缺项，继续其余检查。无证据不报通过，区分静态核对和实际按钮测试。只返回回执，不用表格或代码围栏。'
  ].join('\n\n');
 }
@@ -2122,13 +2201,16 @@ function projectData(data){
   return result;
  }
  const draft={};
- for(const key of ['gen','board','sweep','settings','repair'])draft[key]=fields(data[key],model[key]);
+ for(const key of ['gen','board','sweep','settings','repair']){
+  const source=key==='board'?{scope:'auto',...data.board}:data[key];
+  draft[key]=fields(source,model[key]);
+ }
  draft.sweep.quality=reviewState(data.sweep.quality);
  const {board:b,settings:t}=draft;
  const rows=data.board.rows;
  check(Array.isArray(rows)&&rows.every(r=>Array.isArray(r)&&r.length===5&&r.every(v=>typeof v==='string')));
  b.rows=rows;
- check(['board','prompt'].includes(b.mode)&&['independent','source'].includes(b.output)&&['manual','ai'].includes(b.durationMode));
+ check(['board','prompt'].includes(b.mode)&&boardScopes.includes(b.scope)&&['independent','source'].includes(b.output)&&['manual','ai'].includes(b.durationMode));
  check(Object.hasOwn(platformPresets,t.platform));
  t.preferences={};
  for(const k of Object.keys(platformPresets)){
@@ -2159,6 +2241,7 @@ function bindBackup(){
    const meta=JSON.parse(await zip.file('project.json').async('string'));
    if(meta.format!=='CUTRAY-1'||typeof meta.wordName!=='string')throw Error();
    const draft=projectData(meta.draft);
+   draft.board.output='independent';
    const word=meta.wordName?await zip.file('script.docx').async('arraybuffer'):null;
    if(word&&!(await JSZip.loadAsync(word)).file('word/document.xml'))throw Error();
    let audit=null;
@@ -2343,7 +2426,7 @@ function showOut(text,error=''){
  $('copyState').textContent='';
  rawOut.value=text||'';rawOut.placeholder=error;
  $('outCopy').disabled=!!error||!rawOut.value;
- const count=error?'请检查时长':Array.from(rawOut.value).length.toLocaleString('zh-CN')+' 字';
+ const count=error?(state.tab===1&&!$('bInvalid').textContent?'请选择范围':'请检查时长'):Array.from(rawOut.value).length.toLocaleString('zh-CN')+' 字';
  $('outCount').textContent=count;
  $('mobilePreview').innerHTML=icon('read')+'预览与复制 <small>'+count+'</small>';
  richPreview(rawOut.value,error);chooseView();reader.scrollTop=top;rawOut.scrollTop=rawTop;

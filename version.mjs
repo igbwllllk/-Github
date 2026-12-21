@@ -20,6 +20,15 @@ function hashes(){
   return Object.fromEntries(paths.sort().map(p=>[p,createHash("sha256").update(read(p)).digest("hex")]));
 }
 if(mode==="new"){
+  // 合并尚未推送的本地版时，CI 的前版校验仍以线上 main 的版本为准。
+  const includeLocal=message[0]==="--include-local";
+  let previous=current;
+  if(includeLocal){
+    message.shift();
+    const local=JSON.parse(read("releases/v"+current+"/manifest.json"));
+    assert.equal(local.version,current);
+    previous=local.previous;
+  }
   const notes=message.join(" ").trim();
   assert(notes && source.endsWith("_V"+next+".html"),"需要下一版本 HTML 和修改说明");
   const html=read(source);
@@ -31,7 +40,7 @@ if(mode==="new"){
   for(const p of ["site/index.html","site/pages-preview.html"])
     write(p,read(p).replaceAll("V"+current,"V"+next));
   write("VERSION",next+"\n");
-  write(dir+"/manifest.json",JSON.stringify({version:next,previous:current,notes,files:hashes()},null,2)+"\n");
+  write(dir+"/manifest.json",JSON.stringify({version:next,previous,basedOn:includeLocal?current:undefined,notes,files:hashes()},null,2)+"\n");
   console.log("已归档 V"+next);
 }else{
   assert.equal(mode,"check");

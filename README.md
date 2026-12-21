@@ -19,6 +19,8 @@
        node version.mjs new "../国漫电影分镜工作台_V10.1.2.html" "本次修改说明"
        node version.mjs check
 
+   若上一版仅在本地归档，并且已确认与本次合并发布，在 HTML 路径之后、说明之前加 `--include-local`。新清单的 `basedOn` 记录本地基线，`previous` 沿用该基线清单中的上一发布版。推送前用 `node version.mjs check 上一发布版号` 核对远程 main 的 VERSION。已推送的版本仍用常规命令。
+
 3. 核对 releases 下的新快照、清单和 site 发布副本。一个编号对应一次 main 推送，提交说明带编号。Cloudflare 自动构建时检查文件与归档是否一致。GitHub Actions 自动创建同号标签和 Release。Save workbench version 手动入口可补发缺失的归档。
 4. 验证正式网址，记录登录页版号与 Cloudflare ID、Pages 运行编号和发布结果。Release 表示归档完成，部署状态单独核对。控制台直接重试不经过本地编号脚本，必须按总则先建新版。若必须恢复旧版，从对应标签取回业务文件，使用下一编号打包，保留当前版本管理流程。
 
