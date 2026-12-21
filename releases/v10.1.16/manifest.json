@@ -1,0 +1,19 @@
+{
+  "version": "10.1.16",
+  "previous": "10.1.15",
+  "notes": "问题库 2.0.11 新增 Q064。一次生成规避字面误读，排查扫尾通用第三轮逐镜复核。分镜修改保持人工操作，不加入自动排查。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "31440658692e3cc2f6840b81096f3b05d556234678c8c8d95f0ad04c9091959f",
+    "VERSION": "0d17eafce2c737dfe4b52a1d86d4b8ad99e5760b18cdc52a59824629837d0ac0",
+    "site/index.html": "b34a3f4084ec5c9e8a9791e362f005b222fce32f1244d860bb6480a9ffae5d94",
+    "site/pages-preview.html": "c7722b33d28c2e8f90832476927cfe5073ec1ec2d358f12cdf6d85d9c21f6ae6",
+    "site/workbench.html": "70d63f46c23042d1a7b1c70a7d04e62c257f7399197d5ddce2e48beb38becae9",
+    "src/index.js": "5ad3fe3cea9343de3a15b8561948f051d0cea3ac7b92f785b44b855b4736aacc",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "b59bab279e9fe6bcd6ac23c58e3045135e92c912b3b0bce2b16e8f181bc20c5b"
+  }
+}

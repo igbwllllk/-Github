@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.15</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.16</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -395,7 +395,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.15</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.16</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -437,7 +437,7 @@ const TYPES=['排查项','前置需求'];
 const SCOPES=['通用','项目'];
 const defaultMd=`# 问题库
 
-> 正式库版本：2.0.10
+> 正式库版本：2.0.11
 
 > 动态变量：{{hardRange}}、{{preferRange}}、{{slowRate}}、{{normalRate}}、{{fastRate}}、{{music}}、{{letter}}、{{platform}}，由工作台按当前设置替换。
 
@@ -548,6 +548,7 @@ const defaultMd=`# 问题库
 - 条件：可复制的提示词正文；问题：夹带待补场景信息、缺图说明、文件路径、制作指令、检查记录、无依据的设定、无关禁令或没有画面信息的声明；修改：可见设定先看对应资产图，图上缺失的细节查资产台账，仍无依据就省略。仅保留可用参考、必要参数、画面与声音，保留指定片尾设置和原声。；验收：正文只保留可生成信息、必要参考和原声；需要确认：否
 - 条件：组首参数与单镜标注；问题：整场陈设或后段事件挤入开场，未入画区域、通用参数、光线或声音在单镜反复照抄；修改：每组只保留实际出镜区域。稳定内容在其生效段首次出现时交代，后面只写变化及跨组独立生成必需的初始状态。；验收：组首只写稳定有效内容，单镜只写变化；需要确认：否
 - 条件：输出语言；问题：英文术语堆叠或内部缩写；修改：除必须逐字保留的原台词和平台固定参数外，使用清晰中文提示词。；验收：提示词使用清晰中文，必要英文参数除外；需要确认：否
+- 条件：分镜动作列、组首和逐镜提示词描述画面、表情、动作、光影、色彩、氛围、声音或特效时；问题：比喻、夸张、拟人、抽象或含混描述被按字面理解时，可能凭空增加光束、发光、烟雾、粒子、实体、变色、变形或运动；修改：逐句设想按字面生成的画面，核对剧本、资产和创作意图。对有明确误读风险的措辞，用有依据的受光面和明暗关系、可见表演、动作过程、空间变化或实际声音正向改写。删除无画面价值的修饰，不堆叠否定词，不增编动作。保留有依据的真实光效、法术和刻意设计的特效，不改台词、旁白原文。意图不明或涉及设定变更时先确认；验收：按字面呈现仍符合原意，不引入无依据的视觉元素，已指定效果和原声完整保留；需要确认：是
 
 ## 交付格式与版本
 
@@ -555,7 +556,8 @@ const defaultMd=`# 问题库
 - 条件：同版交付包；问题：组标题、清单或表格混入复制正文，漏镜串组，或分镜表、分组正文、HTML 与 Markdown 版本不一致；修改：逐组核对起止镜号、秒点、原声、资产与复制范围。复制只含本组正文。能操作页面时实测按钮与正文逐字一致，无法实测时只报告静态核查范围。；验收：组标题、清单、正文和版本来源相互对应；需要确认：是
 - 条件：逻辑与穿帮；问题：单次检查无法覆盖因果、时间、空间、道具、声音和能力规则的互相影响；修改：执行正向核验、反向追溯、根因修正和受影响场次回归。；验收：已完成正向、反向、根因和受影响范围回查；需要确认：是
 `;
-const LIBVER='2.0.10';
+const LIBVER='2.0.11';
+const LITERAL_RISK_RULE=defaultMd.split('\n').find(line=>line.startsWith('- 条件：分镜动作列、组首和逐镜提示词'));
 // 只替换旧版中仍为原文的条目。用户改写过的条目和项目补充都保留。
 const previousFormatLines=[
  ["- 条件：分镜台词列或逐镜正文出现人物对白、画外台词或旁白时；问题：原话缺成对中文双引号，声源、语气、动作或切点混入引语，声源缺失或语序颠倒；修改：每段人声单独写，标明说话人、画内或画外，中文双引号内只放原词和原标点。时间、语气、动作和切点放在引号外。跨镜按原序接读，避免漏句或重念。","- 条件：分镜台词列或逐镜正文出现人物对白、画外台词或旁白时；问题："],
@@ -617,29 +619,22 @@ function upgradeLibraryFormat(markdown){
 }
 const ACTION_CHAIN_RULE='- 条件：关键动作导致明显结果，或描述从起始动作直接跳到结果时；问题：动作过程、可见触发原因或中间状态被省略，使动作与结果像同时发生；修改：按时间顺序交代动作主体与对象、执行过程、能解释结果的可见触发条件、结果形成和最终状态，并把关键步骤写入动作列和对应镜头提示词。只补足解释既定结果所需的步骤，依据剧本、资产及场景物理关系，不擅加剧情或人物意图；原因无法确定且会改变剧情时列为待确认。';
 const ASSET_CONFLICT_RULE='- 条件：分镜或视频提示词写出人物、服饰、道具、场景形态或外观特征时；问题：提示词与可读的对应资产原图明确矛盾，例如写人物穿戴某服饰而原图未穿，或道具形态、颜色、持有者与原图不符；修改：逐项对照相关镜号和对应原图，记录镜号、提示词原句、资产文件名及图中可核实的相反证据；确认存在矛盾时立即列为“必须解决”，给出最小修正建议，修正内容不得超出资产可证实信息。图片不可读、缺失或无法确认对应资产时标“资料不足”，说明缺少的文件或对应关系，不得推断为矛盾；台账名称不能替代实图证据。；验收：所有明确冲突均在本轮标为“必须解决”并有镜号、原句和可读原图证据；不确定项单列为“资料不足”；需要确认：是';
-function addAssetConflictRule(markdown){
- const text=String(markdown||'');
- if(text.includes('提示词与可读的对应资产原图明确矛盾'))return text;
- const lines=text.split(/\\r?\\n/);
- const start=lines.lastIndexOf('## 资产与参考');
- if(start<0)return text.trimEnd()+String.fromCharCode(10,10)+'## 资产与参考'+String.fromCharCode(10,10)+ASSET_CONFLICT_RULE+String.fromCharCode(10);
+function ensureLibraryRule(text,section,marker,rule){
+ if(text.includes(marker))return text;
+ const lines=text.split(/\r?\n/);
+ const start=lines.lastIndexOf(section);
+ if(start<0)return text.trimEnd()+'\n\n'+section+'\n\n'+rule+'\n';
  let end=lines.findIndex((line,index)=>index>start&&line.startsWith('## '));
  if(end<0)end=lines.length;
  while(end>start+1&&!lines[end-1].trim())end--;
- lines.splice(end,0,ASSET_CONFLICT_RULE);
- return lines.join(String.fromCharCode(10));
+ lines.splice(end,0,rule);
+ return lines.join('\n');
 }
-function addActionChainRule(markdown){
-const text=String(markdown||'');
-if(text.includes('动作过程、可见触发原因或中间状态被省略'))return text;
-const lines=text.split(/\r?\n/);
-const start=lines.lastIndexOf('## 动作接触与物理');
-if(start<0)return text.trimEnd()+'\n\n## 动作接触与物理\n\n'+ACTION_CHAIN_RULE+'\n';
-let end=lines.findIndex((line,index)=>index>start&&line.startsWith('## '));
-if(end<0)end=lines.length;
-while(end>start+1&&!lines[end-1].trim())end--;
-lines.splice(end,0,ACTION_CHAIN_RULE);
-return lines.join('\n');
+function requiredLibraryRules(markdown){
+ let text=ensureLibraryRule(String(markdown||''),'## 动作接触与物理','动作过程、可见触发原因或中间状态被省略',ACTION_CHAIN_RULE);
+ text=ensureLibraryRule(text,'## 资产与参考','提示词与可读的对应资产原图明确矛盾',ASSET_CONFLICT_RULE);
+ text=ensureLibraryRule(text,'## 提示词表达与精简','分镜动作列、组首和逐镜提示词描述',LITERAL_RISK_RULE);
+ return text.replace(/^> 正式库版本：2\.0\.(?:[0-9]|10)$/m,'> 正式库版本：'+LIBVER);
 }
 const platformPresets={
  'Seedance2.5':{hardLow:4,hardHigh:30,low:25,high:30},
@@ -710,13 +705,13 @@ state.upgrade={...base.upgrade,...state.upgrade};
 if(!state.library||typeof state.library.md!=='string')state.library={...base.library};
 if(state.library.version!==LIBVER){
  if(state.library.md.trim()){
-  state.library.md=addAssetConflictRule(upgradeLibraryFormat(addActionChainRule(state.library.md)));
+  state.library.md=requiredLibraryRules(upgradeLibraryFormat(state.library.md));
  }
   else state.library.md=defaultMd;
  state.library.version=LIBVER;
  persist();
 }
-state.library.md=addAssetConflictRule(addActionChainRule(state.library.md));
+state.library.md=requiredLibraryRules(state.library.md);
 function persist(){try{localStorage.setItem(LS,JSON.stringify(state));$('saveState').textContent='已自动保存'}catch{$('saveState').textContent='无法保存到浏览器'}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function rangeText(min,max){return min+'–'+max}
@@ -735,7 +730,7 @@ function libraryVars(){
 }
 function resolveLibrary(text){
  const v=libraryVars();
- return addAssetConflictRule(addActionChainRule(text)).replace(/\{\{(\w+)\}\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(v,k)?v[k]:m);
+ return requiredLibraryRules(text).replace(/\{\{(\w+)\}\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(v,k)?v[k]:m);
 }
 function auditLibrary(text){
  const v=libraryVars();
@@ -1209,7 +1204,8 @@ function renderGen(){
  '<div class="panel"><h2>交付要求</h2>'+
  '<label for="gFolder">本地保存文件夹 <small>仅用于输出，留空使用默认文件夹</small></label><input id="gFolder" placeholder="例如 E:\\桌面文件夹\\工作台\\成片">'+
  '<label for="gNote">本轮补充要求 <small>可选</small></label><textarea id="gNote" placeholder="可填写前镜状态、固定参数或已批准的调整"></textarea></div>'+
- '<div class="item"><b>前置优化项 · 动作因果链</b><p>先写过程和触发条件，再写结果。比如酒面升至碗沿后仍继续注酒，酒才溢到桌面。</p></div>';
+ '<div class="item"><b>前置优化项 · 动作因果链</b><p>先写过程和触发条件，再写结果。比如酒面升至碗沿后仍继续注酒，酒才溢到桌面。</p></div>'+
+ '<div class="item"><b>前置优化项 · 避免字面误读</b><p>普通窗光可写成“靠窗一侧面部略亮，明暗过渡自然”。保留有意设计的特效与原声。</p></div>';
  for(const k of ['ep','sc','target','source','folder','script','assets','note']){
   const input=$('g'+k[0].toUpperCase()+k.slice(1));
   input.value=g[k]||'';
@@ -1227,6 +1223,7 @@ function buildGen(){
   '【镜长与分组】'+limitsText()+speechText()+'\n先排动作、原声及必要反应，先后累加，并行取较长耗时。沿动作或语义停点分组，超限先调相邻组边界，不为凑时长改词或空等。与锁定设置冲突时在正文外提请确认。',
 
   actionChainText(),
+  '【避免字面误读】写分镜动作列、组首和逐镜提示词时，设想每句话按字面会生成什么。修辞或含混表述若会引入无依据的视觉效果，按原意正向写受光面和明暗、可见表演、动作过程、空间变化或实际声音。普通窗光可写“靠窗一侧面部略亮，明暗过渡自然”。删去无用修饰，不堆否定词，不增编动作。保留真实光效、明确要求的法术和特效，台词与旁白逐字保留。意图不明时在正文外询问。',
   '【五列分镜表】列名依次为分镜号、时长、运镜、动作、台词。一镜一行，秒数保留一位小数。运镜列写景别、机位和必要的运动落点。不加注释或合计行。优先 .xlsx，无法生成时用 TSV 或 CSV。',
   uploadText(),groupText(),genAssetText(),sceneText(),shotWritingText(),spokenText(),
   deliveryText(),genChecks(),qualityRequest(),saveText(g.folder)
@@ -1798,7 +1795,7 @@ function compareSample(s,i){
 const qualityGroups=[
  ["结构与对白","剧本覆盖、对白估时、动作因果和时间轴",[1,2,3,4,5,6,7,8,9,10,11,12,13,26,63]],
  ["画面与衔接","人物、道具、空间方向、资产与镜头连续性",[16,17,18,21,22,23,25,27,32,35,40,42,44,48,52,53]],
- ["交付与复核","上传清单、正文精简、文件一致性与跨组复核",[31,46,47,50,54,56,57,58,59,60,61,62]],
+ ["交付与复核","上传清单、正文精简、字面误读、文件一致性与跨组复核",[31,46,47,50,54,56,57,58,59,60,61,62,64]],
  ["多人戏","核对站位、遮挡、视线与调度后的相对位置，突出群体反应层次",[19,36,37,38]],
  ["文戏","核对对白节拍、声线和听者反应，优化停顿、语气与可见微表情",[14,24,49]],
  ["打斗","追踪攻防、受力与接触落点，强化变速、运镜和声画冲击",[15,29,33]],
@@ -1814,14 +1811,14 @@ function qualityRequest(){
 }
 const linesOf=md=>md.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.startsWith('- 条件：'));
 function qualityCatalog(){
- // 规则按章节展示，新增的资产冲突规则固定为 Q063，旧编号不随插入位置移动。
- const original=linesOf(defaultMd).filter(line=>line!==ASSET_CONFLICT_RULE);
- original.push(ASSET_CONFLICT_RULE);
+ // 新规则按章节展示，按追加顺序编号，保留既有回执的 Q001 至 Q063。
+ const appended=[ASSET_CONFLICT_RULE,LITERAL_RISK_RULE];
+ const original=linesOf(defaultMd).filter(line=>!appended.includes(line)).concat(appended);
  const topic=line=>line.split('；修改：')[0];
  const ids=new Map(original.map((line,i)=>[topic(line),i+1]));
  const used=new Set(),buckets=qualityGroups.map(()=>[]);
  let extra=0;
- for(const line of linesOf(addActionChainRule(state.library.md))){
+ for(const line of linesOf(requiredLibraryRules(state.library.md))){
   const num=ids.get(topic(line)),known=num&&!used.has(num);
   const index=known?qualityGroups.findIndex(g=>g[2].includes(num)):0;
   if(known)used.add(num);
@@ -1897,6 +1894,7 @@ function reviewInstruction({active:a}){
   '【检查清单】\n'+a.rules.map(r=>r.id+' '+r.short).join('\n'),
   ...(a.rules.some(r=>r.id==='Q005')?['同类人声引号问题合并为一条回执，列出涉及的组号与镜号并举一例。其他问题分开写。']:[]),
   ...(a.rules.some(r=>r.id==='Q063')?['Q063 对照可读资产原图。明确冲突登记为“问题”（必须解决），附镜号、原句、文件名和图中反证。缺图、不可读或对应不明时登记“资料不足”，不能凭台账推断。']:[]),
+  ...(a.rules.some(r=>r.id==='Q064')?['Q064 逐镜按字面设想画面，对照原意。有具体依据的字面误读风险登记为“问题”（必须解决），写明镜号、原句、可能误生成的画面和最小正向改写。意图不明或涉及设定变更记“待确认”。保留真实光效、有意特效和台词旁白原文，不凭关键词判错，不把风险说成已发生。']:[]),
   '【逐项回执】每个编号至少一行，格式为 编号｜状态｜镜号或位置及证据。状态仅用“'+qKinds.join('、')+'”之一。问题和强化各自一行，附原文、原因、最小改法。通过写核对依据，不适用写原因，资料不足写缺项，继续其余检查。无证据不报通过，区分静态核对和实际按钮测试。只返回回执，不用表格或代码围栏。'
  ].join('\n\n');
 }
@@ -2173,7 +2171,7 @@ $('libMake').onclick=()=>showOut(buildLibPrompt());
  $('libExport').onclick=()=>download('国漫问题库_完整版_'+lib.version.replace(/[^\w.\-]+/g,'_')+'.md',resolveLibrary(lib.md),'text/markdown;charset=utf-8');
  $('libExportAudit').onclick=()=>download('国漫问题库_排查版_'+lib.version.replace(/[^\w.\-]+/g,'_')+'.md',auditLibrary(lib.md),'text/markdown;charset=utf-8');
 $('libImport').onclick=()=>$('libFile').click();
- $('libFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{lib.md=addAssetConflictRule(upgradeLibraryFormat(addActionChainRule(t)));persist();$('libMd').value=lib.md;showCatalog();showOut(resolveLibrary(lib.md))});e.target.value=''};
+ $('libFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{lib.md=requiredLibraryRules(upgradeLibraryFormat(t));persist();$('libMd').value=lib.md;showCatalog();showOut(resolveLibrary(lib.md))});e.target.value=''};
  showOut(resolveLibrary(lib.md));
 }
 function buildLibPrompt(){
