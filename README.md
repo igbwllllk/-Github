@@ -48,7 +48,7 @@ Worker 使用签名的 HttpOnly、Secure 会话 Cookie。每次登录从成功�
 
 在线人数由 `wrangler.jsonc` 绑定的 Durable Object `ONLINE_PRESENCE` 统计。Worker 按 `CF-Connecting-IP` 提取 IP，只把 SHA-256 指纹和最近交互时间写入单一 `global` 实例；每次记录先删除一小时前的数据，再返回当前去重数量。登录页、工作台、登录与会话接口以及 `/api/presence` 都算一次交互。工作台右上角显示“在线人数：X人”，打开期间每 60 秒请求一次 `/api/presence`，并在恢复、聚焦或重新可见时刷新。该功能使用 Workers 自带的 Durable Object 迁移，不需要新增 Secret。
 
-专业手册库由 `site/manuals/` 的内置手册和 Durable Object `MANUAL_LIBRARY` 保存的用户上传手册组成。`GET /api/manuals` 列出当前云端手册，`POST /api/manuals` 保存符合统一模板的新版本；相同 `id + version` 返回 409，不覆盖旧记录。手册正文要求 YAML 头信息、优化规则章节和方案输出格式，单个文件最大 96 KB。工作台「手册优化」页与排查扫尾共用同一冻结原稿，可输入手册文件地址、选择云端手册或上传标准 Markdown；每本手册单独运行一次，方案经用户勾选并确认后自动并入排查扫尾的统一修改指令。该功能沿用登录 Cookie 鉴权，不需要新增 Secret。
+专业手册库由 `site/manuals/` 的内置手册和 Durable Object `MANUAL_LIBRARY` 保存的用户上传手册组成。`GET /api/manuals` 列出当前云端手册，`POST /api/manuals` 保存符合统一模板的新版本；相同 `id + version` 返回 409，不覆盖旧记录。手册正文要求 YAML 头信息、优化规则章节和方案输出格式，单个文件最大 96 KB。工作台「手册优化」页独立于排查扫尾：拥有自己的提示词输入、搜索式手册列表、名称与一句话功能预览、文件地址/上传入口和手册运行记录，不读取排查扫尾的原稿与确认项，也不向排查扫尾统一修改注入方案。用户确认方案后，本页单独生成按方案执行指令。页面顶部仅保留“不要在排查扫尾进入修改阶段时做手册优化”的非拦截提醒。该功能沿用登录 Cookie 鉴权，不需要新增 Secret。
 
 ## 仓库保护
 

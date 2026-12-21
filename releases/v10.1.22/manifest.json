@@ -1,0 +1,21 @@
+{
+  "version": "10.1.22",
+  "previous": "10.1.21",
+  "notes": "手册优化改为独立流程，新增非拦截提醒、独立提示词与执行指令，重构可搜索手册库与名称功能预览。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "9c4acb63a2cd2c0d09316f22aa0c52907a2fd61bd418326c6684f716aefbffe1",
+    "VERSION": "088924be0046a29d11816f9ff6ea19c67ba606636b405138582004550dcdf8b5",
+    "site/index.html": "04e4fec2523c1e501f12f875bb08be47181bfff4a5278c4fb7563a9d85ba6cbe",
+    "site/manuals/index.json": "802eb10aea3a1c73920937bf0612a62845b9db220c4dcb3ac855022c73191573",
+    "site/manuals/movie-camera.md": "52d4f3673acb38d2f2378386e70b13d07a8f6299afe79f9b230cc13a4d66d95b",
+    "site/pages-preview.html": "2abf8447c4fa7adb5937e0535898c922ab5b762bddc34a2d447cf81ebfbe6e0c",
+    "site/workbench.html": "1e306b8fe23e849690d0fa079aefc582d5483351e23634a4e90f6d30cf206d31",
+    "src/index.js": "2f2f32393f0e21009221aae6c1a3b4e404ef07cdc944532072baf6112475d83d",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "9e626bac66ba11f5f24adafd671e5fcf2603a09443c87a0fdeb3139a8ed1f438"
+  }
+}
