@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.25</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.26</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -441,17 +441,21 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 .toolCats button{height:auto;padding:5px 9px;font-size:12px;border-radius:7px;margin:0}
 .toolCats button[aria-pressed=true]{background:var(--tint);border-color:var(--stroke);color:var(--strong);font-weight:600}
 .toolGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px;margin-top:6px}
-.toolCard{position:relative;display:flex;flex-direction:column;min-height:132px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:var(--shadow);margin:0}
+.toolCard{position:relative;display:flex;flex-direction:column;min-height:188px;padding:12px 13px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:var(--shadow);margin:0;overflow:hidden}
 .toolCard[draggable=true]{cursor:grab}.toolCard.dragging{opacity:.45;border-style:dashed}
 .toolCard.hiddenCard{opacity:.58;background:var(--soft)}
-.toolCardHead{display:flex;align-items:flex-start;gap:7px;min-width:0}
-.toolDrag{flex:none;width:20px;text-align:center;color:var(--muted);cursor:grab;font-size:18px;line-height:1}
-.toolTitle{flex:1;min-width:0;font-size:14px;font-weight:650;color:var(--text);overflow:hidden}
+.toolCardTools{position:absolute;top:7px;right:8px;display:flex;gap:2px;z-index:1}
+.toolCardTools .iconBtn{width:28px;height:28px;padding:5px;border-radius:7px;margin:0}
+.toolCardTools .iconBtn:disabled{opacity:.35;cursor:not-allowed}
+.toolTitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:20px;max-height:41px;padding-right:116px;font-size:14px;font-weight:650;line-height:1.45;color:var(--text)}
 .toolCatBadge{font-size:11px;color:var(--muted);margin:6px 0 0}
-.toolPreview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px;margin-top:8px;font-size:12px;line-height:1.55;color:var(--sub);white-space:pre-wrap}
-.toolActions{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:9px}
-.toolActions button{flex:none;padding:5px 7px;font-size:11px;margin:0}
-.toolCopy{margin-right:auto}
+.toolPreview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:37px;max-height:37px;margin-top:7px;font-size:12px;line-height:1.55;color:var(--sub);white-space:pre-wrap}
+.toolCardFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.toolCardFoot button{flex:none;margin:0}
+.toolCardFoot .toolDelete{padding:7px 9px;font-size:12px;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 38%,var(--line))}
+.toolCardFoot .toolDelete:hover{background:color-mix(in srgb,var(--danger) 10%,var(--paper));border-color:var(--danger)}
+.toolCardFoot .toolCopy{min-width:112px;padding:10px 16px;font-size:13px;font-weight:650}
+.toolCardFoot .ico{width:15px;height:15px}
 .toolEmpty{padding:34px 18px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted);font-size:13px}
 .toolCount{margin:9px 2px;font-size:12px;color:var(--muted)}
 .toolSentinel{height:1px;margin:0}
@@ -476,7 +480,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.25</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.26</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -921,6 +925,11 @@ const shapes={
  audit:'M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15M16 16l5 5M7.5 10.5l2 2 4-4',
  manual:'M5 3h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2Zm2 2v10h9M9 8h6M9 12h6M18 8l2 2-2 2',
  tool:'M5 3h5v4H5zM14 3h5v4h-5zM5 11h5v4H5zM14 11h5v4h-5zM5 19h5v4H5zM14 19h5v4h-5zM3 5h2m-2 8h2m-2 8h2M17 5h2m-2 8h2m-2 8h2',
+ up:'M12 19V5m-6 6 6-6 6 6',
+ eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm10 2.8a2.8 2.8 0 1 0 0-6 2.8 2.8 0 0 0 0 6Z',
+ eyeOff:'M3 3l18 18M10.6 6.2c.5-.1.9-.2 1.4-.2 6.5 0 10 6 10 6a17 17 0 0 1-3.1 3.8M6.2 7.2C3.5 8.9 2 12 2 12s3.5 6 10 6c1.5 0 2.8-.3 4-.8M9.9 9.9a3 3 0 0 0 4.2 4.2',
+ pencil:'M4 20h4L19 9l-4-4L4 16Zm11-13 2-2 4 4-2 2',
+ trash:'M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5',
  library:'M4 4h4v16H4zM10 4h3v16h-3zM15 5l3-.8 3.5 15-3 .8z',
  gear:'M9.5 2h5l.5 2.7 2.2 1.2 2.5-.9 2.3 4-2.2 1.9v2.2L22 15l-2.3 4-2.5-.9-2.2 1.2-.5 2.7h-5L9 19.3l-2.2-1.2-2.5.9L2 15l2.2-1.9v-2.2L2 9l2.3-4 2.5.9L9 4.7zM15.5 12a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0',
  upgrade:'M4 16a9 9 0 1 1 3 3M4 21v-5h5M12 17V7m-4 4 4-4 4 4',
@@ -2767,10 +2776,11 @@ function toolCategoryName(id){
 function toolCardHTML(tool,dragEnabled){
  const preview=(tool.content||'').replace(/\s+/g,' ').trim();
  return '<article class="toolCard'+(tool.hidden?' hiddenCard':'')+'" data-id="'+esc(tool.id)+'" draggable="'+String(dragEnabled)+'">'+
-  '<div class="toolCardHead">'+(dragEnabled?'<span class="toolDrag" title="拖动排序">⠿</span>':'')+'<strong class="toolTitle">'+esc(tool.title)+'</strong></div>'+
+  '<div class="toolCardTools"><button class="iconBtn toolUp" data-up="'+esc(tool.id)+'" title="上移" aria-label="上移"'+(dragEnabled?'':' disabled')+'>'+icon('up')+'</button><button class="iconBtn toolDown" data-down="'+esc(tool.id)+'" title="下移" aria-label="下移"'+(dragEnabled?'':' disabled')+'>'+icon('down')+'</button><button class="iconBtn toolHide" data-hide="'+esc(tool.id)+'" title="'+(tool.hidden?'显示':'隐藏')+'" aria-label="'+(tool.hidden?'显示':'隐藏')+'">'+icon(tool.hidden?'eyeOff':'eye')+'</button><button class="iconBtn toolEdit" data-edit="'+esc(tool.id)+'" title="编辑" aria-label="编辑">'+icon('pencil')+'</button></div>'+
+  '<strong class="toolTitle">'+esc(tool.title)+'</strong>'+
   '<div class="toolCatBadge">'+esc(toolCategoryName(tool.category))+'</div>'+
   '<p class="toolPreview">'+esc(preview)+'</p>'+
-  '<div class="toolActions"><button class="toolCopy" data-copy="'+esc(tool.id)+'">一键复制</button><button class="toolUp" data-up="'+esc(tool.id)+'"'+(dragEnabled?'':' hidden')+'>上移</button><button class="toolDown" data-down="'+esc(tool.id)+'"'+(dragEnabled?'':' hidden')+'>下移</button><button class="toolHide" data-hide="'+esc(tool.id)+'">'+(tool.hidden?'显示':'隐藏')+'</button><button class="toolEdit" data-edit="'+esc(tool.id)+'">编辑</button><button class="toolDelete" data-delete="'+esc(tool.id)+'">删除</button></div></article>';
+  '<div class="toolCardFoot"><button class="toolDelete" data-delete="'+esc(tool.id)+'">'+icon('trash')+'<span>删除</span></button><button class="primary toolCopy" data-copy="'+esc(tool.id)+'">'+icon('copy')+'<span>一键复制</span></button></div></article>';
 }
 function renderTools(){
  const online=/^https?:$/.test(location.protocol);
@@ -2849,7 +2859,7 @@ function renderTools(){
  $('toolGrid').onclick=e=>{
   const card=e.target.closest('.toolCard');if(!card)return;
   const id=card.dataset.id,tool=toolData.items.find(item=>item.id===id);if(!tool)return;
-  if(e.target.closest('.toolCopy')){copyTool(tool);const button=e.target.closest('.toolCopy');button.textContent='已复制';setTimeout(()=>button.textContent='一键复制',1400);return}
+  if(e.target.closest('.toolCopy')){copyTool(tool);const button=e.target.closest('.toolCopy'),label=button?.querySelector('span');if(label){label.textContent='已复制';setTimeout(()=>label.textContent='一键复制',1400)};return}
   if(e.target.closest('.toolEdit')){
    editingId=id;$('toolModalTitle').textContent='编辑工具';$('toolCategory').innerHTML=toolData.categories.map(category=>'<option value="'+esc(category.id)+'"'+(category.id===tool.category?' selected':'')+'>'+esc(category.name)+'</option>').join('');$('toolTitle').value=tool.title;$('toolContent').value=tool.content;$('toolModalError').textContent='';$('toolModal').hidden=false;return;
   }

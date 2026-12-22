@@ -1,0 +1,21 @@
+{
+  "version": "10.1.26",
+  "previous": "10.1.25",
+  "notes": "调整工具卡片按钮分区，右上管理按钮、左下删除、右下放大复制，并修复文字溢出。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "16208e43288afb3ed67c4a3d15b1102318e5542e4e28e2b6dc6f421ef29b4ad5",
+    "VERSION": "d4799d3c7d996a7e8bdf5f04bd88069fe138ed33682c900d68fb4fce57194a1d",
+    "site/index.html": "d2480b4eb3b863cfa532546ebd4ae830b7607c4e5ea8fcb1ea8fe37481edf31a",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "7c0d12fd60af0aae132984636fea02c8a0b9724f82908ac03e399c8c78209dca",
+    "site/workbench.html": "2d295df62da218ead5a9a72ff4a18fd9613c1dbf49dea99657b0805629c0cd39",
+    "src/index.js": "cb87e27594737b59a7b07a7a2641075593fe7fd0128dbd4c6c5d8775fc835e7d",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "1223fe616b51a782de72c4320ae9b1aa46772043698ed139f50432b5204abb5c"
+  }
+}
