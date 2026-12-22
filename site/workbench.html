@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.26</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.27</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -480,7 +480,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.26</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.27</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -2041,9 +2041,10 @@ function readPlan(text){
  return plan;
 }
 function reviewState(raw){
- const q={rounds:commonCount,plan:'',selected:{},stage:'0',results:{}};
+ const q={rounds:commonCount,plan:'',selected:{},stage:'0',results:{},mode:'single'};
  if(!raw)return q;
  if(typeof raw.plan==='string')q.plan=raw.plan;
+ if(raw.mode==='package')q.mode='package';
  // 三轮版的交付轮及七项专项依次后移，防止旧草稿、备份错选专项。
  const legacy=!raw.rounds;
  if(typeof raw.stage==='string')q.stage=legacy?raw.stage.replace(/^\d+/,n=>+n>=2?String(+n+1):n):raw.stage;
@@ -2306,12 +2307,32 @@ function reviewPlan(s){
    stages.push({id,i,title,scope,rules:batch});
   }
  });
- const active=stages.find(a=>a.id===q.stage)||stages[0];
+ const specialStages=stages.filter(a=>a.i>=commonCount);
+ const packageStage={
+  id:'package',packaged:true,title:'一键打包专项 · '+specialStages.length+' 项',
+  scope:specialStages.map(a=>qNames[a.i]+'：'+a.scope).join('；')||'未选择专项',
+  rules:specialStages.flatMap(a=>a.rules),
+  groups:specialStages.map(a=>({i:a.i,title:qNames[a.i],scope:a.scope,rules:a.rules}))
+ };
+ const active=q.mode==='package'?packageStage:(stages.find(a=>a.id===q.stage)||stages[0]);
  const all=stages.flatMap(a=>a.rules);
- return {stages,active,all,stamp};
+ return {stages,active,all,stamp,packageStage,specialStages};
 }
 function reviewInstruction({active:a}){
  if(!a)return '【无法排查】没有可识别条目，请检查问题库格式。';
+ if(a.packaged){
+  if(!a.rules.length)return '【无法打包专项】请至少选择一项专项检查，或切回“单个轮次”。';
+  return [
+   '【专项打包排查】已合并 '+a.groups.length+' 项专项、'+a.rules.length+' 条规则。只核对下列编号和范围，不改稿、不写文件。',
+   '【排查范围】'+a.groups.map(g=>g.title+'：'+g.scope).join('；'),
+   '【本轮重点】先核对错误，再单列有剧情依据的可选强化，不能把风格偏好判错。若可能影响镜数、分组、原声或总时长，标待确认并说明牵连范围。',
+   '【检查清单】\n'+a.groups.map(g=>'【'+g.title+'｜'+g.scope+'】\n'+g.rules.map(r=>{
+    const criteria=/^Q00[1-3]$/.test(r.id)?'':r.text.split('；修改：')[1]?.split('；验收：')[0];
+    return r.id+' '+r.short+(criteria?'。核对要点　'+criteria:'');
+   }).join('\n')).join('\n\n'),
+   '【逐项回执】每个编号至少一行，格式为 编号｜状态｜镜号或位置及证据。状态仅用“'+qKinds.join('、')+'”之一。问题和强化各自一行，附原文、原因、最小改法。通过写核对依据，不适用写原因，资料不足写缺项，继续其余检查。无证据不报通过，区分静态核对和实际按钮测试。只返回回执，不用表格或代码围栏。'
+  ].join('\n\n');
+ }
  return [
   '【分阶段排查】'+a.title+' · '+a.scope+'。只核对本轮编号和范围，邻镜、前后组只作衔接依据。下列处理方法仅作判据，不改稿，不写文件。',
   '【本轮重点】'+qualityGroups[a.i][1]+'。'+(a.i<commonCount?'核对基础问题。':'先核对错误，再单列有剧情依据的可选强化，不能把风格偏好判错。')+'若可能影响镜数、分组、原声或总时长，标待确认并说明牵连范围。',
@@ -2333,7 +2354,7 @@ function qualityPanel(){
  '<div id="qProgress"></div><div class="qTrack"><i id="qMeter"></i></div>'+
  '<strong>专项检查</strong><small>　通用四轮必查，可叠加专项</small><div class="qPills" id="qPills"></div><div id="qScopes"></div>'+
  '<details id="qRecommend"><summary>本场质量建议 · 查看或粘贴 AI 推荐</summary><textarea id="qPlan" aria-label="本场质量建议" placeholder="文戏｜S003-S010｜高｜台词密集｜加强听者反应"></textarea><button id="qApply">应用推荐</button></details>'+
- '<div class="qBar"><label for="qStage">当前轮次</label><select id="qStage"></select><button id="qNext">下一轮</button></div>'+
+ '<div class="qBar"><label for="qModeSelect">排查方式</label><select id="qModeSelect"><option value="single">单个轮次</option><option value="package">一键打包专项</option></select><label for="qStage">当前轮次</label><select id="qStage"></select><button id="qNext">下一轮</button></div>'+
  '<p id="qFocus"></p><div class="qMaterials"><div class="qBar"><label class="qBrief"><input type="checkbox" id="qFull">本轮附全文</label><button id="qDownload">下载核对资料</button></div>'+
  '<small id="qMode" role="status"></small></div>'+
  '<small>复制预览给 AI，再把逐项回执粘回下方。切换轮次不会标记完成。</small>'+
@@ -2351,7 +2372,7 @@ function bindQuality(s,update){
  const counted=rules=>rules.filter(r=>r.items.length).length;
  const summary=r=>r.items.map(it=>it.kind+' · '+it.note).join('\n')||'未检查';
  function paint(){
-  const {all,stages,active:a}=reviewPlan(s);
+  const {all,stages,active:a,packageStage,specialStages}=reviewPlan(s);
   const stale=all.filter(r=>q.results[r.id]&&!r.items.length).length;
   const done=counted(all),common=stages.filter(x=>x.i<commonCount).flatMap(x=>x.rules);
   const missing=all.filter(r=>r.items.some(it=>it.kind==='资料不足')).length;
@@ -2359,11 +2380,17 @@ function bindQuality(s,update){
   const pendingText=common.length>counted(common)?'通用必查还有 '+(common.length-counted(common))+' 条未登记，当前仅能确认局部修改。':missing?'仍有资料不足项，不能判定全场通过。':all.length===done?'本次选定条目已全部登记，请逐项核对结论。':'仍有专项未登记。';
   $('qPending').textContent=pendingText;
   $('qMeter').style.width=100*done/(all.length||1)+'%';
-  $('qStage').innerHTML=stages.map(t=>'<option value="'+t.id+'">'+t.title+'　'+counted(t.rules)+'/'+t.rules.length+'</option>').join('');
-  if(a){q.stage=a.id;$('qStage').value=a.id}
-  $('qNext').disabled=stages.length<2;
+  $('qModeSelect').value=q.mode;
+  if(q.mode==='package'){
+   $('qStage').innerHTML='<option value="package">一键打包专项　'+counted(packageStage.rules)+'/'+packageStage.rules.length+'</option>';
+   $('qStage').value='package';$('qStage').disabled=true;$('qNext').disabled=true;
+  }else{
+   $('qStage').innerHTML=stages.map(t=>'<option value="'+t.id+'">'+t.title+'　'+counted(t.rules)+'/'+t.rules.length+'</option>').join('');
+   if(a){q.stage=a.id;$('qStage').value=a.id}
+   $('qStage').disabled=false;$('qNext').disabled=stages.length<2;
+  }
   $('qRecommend').querySelector('summary').textContent=q.plan?'本场质量建议 · 查看或调整推荐':'本场质量建议 · 粘贴 AI 推荐';
-  $('qFocus').textContent=a?a.scope+' · '+qualityGroups[a.i][1]:'当前问题库无可用规则';
+  $('qFocus').textContent=a?.packaged?(specialStages.length?'已打包 '+specialStages.length+' 项专项：'+specialStages.map(t=>t.title).join('、'):'尚未选择专项'):(a?a.scope+' · '+qualityGroups[a.i][1]:'当前问题库无可用规则');
   $('qCount').textContent='本轮明细 · '+(a?a.rules.length-counted(a.rules):0)+' 条未登记';
   $('qItems').innerHTML=(a?.rules||[]).map(r=>'<div class="qLine"><b>'+r.id+'</b> '+esc(r.short)+'<p>'+esc(summary(r))+'</p></div>').join('');
   const findings=all.flatMap(r=>r.items.map(item=>({item,id:r.id})));
@@ -2426,7 +2453,9 @@ function bindQuality(s,update){
  }
  $('qPills').onclick=e=>{
   const i=e.target.dataset.q;if(!i)return;
+  if(q.mode==='package'&&q.selected[i]&&Object.keys(q.selected).length===1)return msg('一键打包至少保留一项专项；也可切回“单个轮次”。');
   if(q.selected[i])delete q.selected[i];else q.selected[i]={scope:'',reason:''};
+  if(q.mode==='package')q.stage='package';
   picks();change();
  };
  $('qPlan').value=q.plan;
@@ -2434,12 +2463,21 @@ function bindQuality(s,update){
  $('qApply').onclick=()=>{
   const next=readPlan(q.plan);
   if(!Object.keys(next).length&&q.plan.trim()!=='仅通用')return alert('未识别专项。请按“文戏｜S003-S010｜高｜风险｜建议”填写。');
-  if(Object.keys(q.selected).length&&!confirm('用推荐范围替换当前专项选择？通用库始终保留。'))return;q.selected=next;q.stage='0';picks();change();$('qRecommend').open=false;
+  if(Object.keys(q.selected).length&&!confirm('用推荐范围替换当前专项选择？通用库始终保留。'))return;q.selected=next;q.stage=q.mode==='package'?'package':'0';picks();change();$('qRecommend').open=false;
  };
  $('qFull').onchange=()=>update(false);
  $('qDownload').onclick=()=>download('CUTRAY-核对资料.md',sweepMaterials(s),'text/markdown;charset=utf-8');
- $('qStage').onchange=e=>{q.stage=e.target.value;msg('');change()};
+$('qModeSelect').onchange=e=>{
+ q.mode=e.target.value==='package'?'package':'single';
+ if(q.mode==='package'){
+  if(!Object.keys(q.selected).length)for(let i=commonCount;i<qNames.length;i++)q.selected[i]={scope:'',reason:''};
+  q.stage='package';msg('已打包 '+Object.keys(q.selected).length+' 项专项为一轮排查。');
+ }else{q.stage='0';msg('已切换为单个轮次排查。');}
+ if(!sweepImport)persist();picks();change();
+};
+$('qStage').onchange=e=>{if(q.mode==='package')return;q.stage=e.target.value;msg('');change()};
  $('qNext').onclick=()=>{
+  if(q.mode==='package')return;
   const {stages,active}=reviewPlan(s);
   q.stage=stages[(stages.indexOf(active)+1)%stages.length].id;msg('');change();
  };
@@ -2462,7 +2500,7 @@ function bindQuality(s,update){
   if(!skipped)$('qReply').value='';
   if(e.currentTarget.id==='qAdvance'&&!skipped){
    const now=reviewPlan(s);
-   if(counted(now.active.rules)===now.active.rules.length){
+   if(!now.active?.packaged&&counted(now.active.rules)===now.active.rules.length){
     const next=now.stages.find(t=>counted(t.rules)<t.rules.length);
     if(next)q.stage=next.id;
    }
@@ -2471,7 +2509,7 @@ function bindQuality(s,update){
  };
  $('qExport').onclick=()=>{
   const {stages}=reviewPlan(s);
-  const doc=['# 分阶段检查记录',s.name||'粘贴稿',new Date().toLocaleString(),'## 本场质量建议',q.plan||'无'];
+  const doc=['# 分阶段检查记录',s.name||'粘贴稿',new Date().toLocaleString(),'## 排查方式',q.mode==='package'?'一键打包专项':'单个轮次','## 本场质量建议',q.plan||'无'];
   for(const t of stages){
    doc.push('## '+t.title+' · '+t.scope);
    for(const r of t.rules)doc.push('- '+r.id+' '+r.short+'\n  '+summary(r));
@@ -2648,14 +2686,15 @@ function renderSweep(){
  let currentStage;
  const update=(modify=false)=>{
   const plan=reviewPlan(s),first=plan.active===plan.stages[0];
+  const standalone=first||!!plan.active?.packaged;
   const full=$('qFull'),hasData=!!sweepFields(s).length;
   if(currentStage!==plan.active?.id){
    currentStage=plan.active?.id;
-   full.checked=first;
+   full.checked=standalone;
   }
   $('qDownload').disabled=!hasData;
   $('qMode').textContent=(!hasData?'未填核对资料，请在 AI 对话中提供原稿。':full.checked?'本轮包含已填资料全文。':'本轮仅发检查指令。换对话或更新原稿后，请勾选附全文或另附资料。')+
-   (first?'本轮包含平台、语速和素材要求。':'通用要求沿用首轮。');
+   (standalone?'本轮包含平台、语速和素材要求。':'通用要求沿用首轮。');
   if(!imported)persist();
   const confirmOnly=modify&&!!s.confirm.trim();
   showOut(buildSweep(confirmOnly,plan,(confirmOnly?$('qModifyFull'):full).checked));
@@ -2707,7 +2746,8 @@ function buildSweep(confirmOnly,plan,full){
   '【逐镜检查】区分重复套话和剧情所需的重复，保留原声与跨组必要设定。查动作中间变化与触发条件，核对手势、左右手、接触面和持物衔接。按景别、视角、裁切与遮挡判断可见性，区分画外声。主观镜头向下看可见手脚时保留。按台账明确切点的分场换态不判错。核对发声起止与开口、收声，区分预备动作、默演和旁白。'
  ].join('\n\n');
  const first=plan.active===plan.stages[0];
- const checks=sweepImport&&(first||full||confirmOnly)?s.groups.map((g,i)=>s.samples[i]?g.id+' '+compareSample(s,i):'').filter(Boolean):[];
+ const standalone=first||!!plan.active?.packaged;
+ const checks=sweepImport&&(standalone||full||confirmOnly)?s.groups.map((g,i)=>s.samples[i]?g.id+' '+compareSample(s,i):'').filter(Boolean):[];
  const confirmText=s.confirm.trim();
  const task=confirmOnly?[
   '【排查扫尾 · 统一修改】只修改下列用户确认项，按对应规则验收，保留未涉及的原文、镜号、原声和时间轴。只交受影响的完整组正文及上传清单。获准改文件时同步表格、HTML 和 Markdown，能实测时核对复制按钮。',
@@ -2718,7 +2758,7 @@ function buildSweep(confirmOnly,plan,full){
   '【用户确认项与决定】\n'+confirmText
  ]:[
   reviewInstruction(plan),
-  ...(first?[scope,'【检查依据】'+speechText()+'剧本明示优先，缺项再核专属资产、场景图和台账，台账不证明有实图。音频核对名称与绑定，不查文件。']:[])
+  ...(standalone?[scope,'【检查依据】'+speechText()+'剧本明示优先，缺项再核专属资产、场景图和台账，台账不证明有实图。音频核对名称与绑定，不查文件。']:[])
  ];
  const reference='【核对资料 '+plan.stamp+'】';
  const data=full?sweepMaterials(s):'';
