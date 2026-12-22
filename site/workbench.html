@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.24</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.25</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -431,6 +431,39 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 .manualRuns{margin-top:5px}.manualRuns .qLine:first-child{border-top:0}
 @media(max-width:980px){.manualWorkspace{grid-template-columns:1fr}.manualList{max-height:280px}}
 @container(max-width:520px){.manualPaneHead,.manualMainBody,.manualPromptCard{padding-left:13px;padding-right:13px}.manualHero{display:block}.manualHero .manualStatus{margin:5px 0 0}}
+.toolPage #workspace{grid-template-columns:minmax(0,1fr)}
+.toolPage #splitter,.toolPage #out,.toolPage #mobilePreview{display:none}
+.toolPage #page{max-width:none}
+.toolToolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:4px 0 14px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.toolToolbar input[type=search]{flex:1;min-width:170px;height:36px;margin:0;padding:0 11px;font-size:13px}
+.toolToolbar label{margin:0;font-size:12px;white-space:nowrap}
+.toolCats{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.toolCats button{height:auto;padding:5px 9px;font-size:12px;border-radius:7px;margin:0}
+.toolCats button[aria-pressed=true]{background:var(--tint);border-color:var(--stroke);color:var(--strong);font-weight:600}
+.toolGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px;margin-top:6px}
+.toolCard{position:relative;display:flex;flex-direction:column;min-height:132px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:var(--shadow);margin:0}
+.toolCard[draggable=true]{cursor:grab}.toolCard.dragging{opacity:.45;border-style:dashed}
+.toolCard.hiddenCard{opacity:.58;background:var(--soft)}
+.toolCardHead{display:flex;align-items:flex-start;gap:7px;min-width:0}
+.toolDrag{flex:none;width:20px;text-align:center;color:var(--muted);cursor:grab;font-size:18px;line-height:1}
+.toolTitle{flex:1;min-width:0;font-size:14px;font-weight:650;color:var(--text);overflow:hidden}
+.toolCatBadge{font-size:11px;color:var(--muted);margin:6px 0 0}
+.toolPreview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px;margin-top:8px;font-size:12px;line-height:1.55;color:var(--sub);white-space:pre-wrap}
+.toolActions{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:9px}
+.toolActions button{flex:none;padding:5px 7px;font-size:11px;margin:0}
+.toolCopy{margin-right:auto}
+.toolEmpty{padding:34px 18px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted);font-size:13px}
+.toolCount{margin:9px 2px;font-size:12px;color:var(--muted)}
+.toolSentinel{height:1px;margin:0}
+.toolModalBackdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:#0a1e2c8f}
+.toolModalBackdrop[hidden]{display:none}
+.toolModal{width:min(560px,100%);max-height:90vh;overflow:auto;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:0 18px 60px #0008}
+.toolModal h2{margin:0 0 12px;font-size:16px}
+.toolForm{display:grid;gap:11px}.toolForm label{margin:0;font-size:13px}
+.toolForm input,.toolForm select,.toolForm textarea{margin-top:5px}.toolForm textarea{min-height:150px;height:190px}
+.toolForm .bar{margin-top:5px}
+.toolHidden .toolTitle,.toolHidden .toolPreview{color:var(--muted)}
+@media(max-width:640px){.toolGrid{grid-template-columns:1fr}.toolToolbar input[type=search]{min-width:100%}.toolModal{padding:14px}}
 
 </style>
 <body>
@@ -443,7 +476,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.24</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.25</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -767,6 +800,7 @@ board:{raw:'',prompt:'',note:'',folder:'',rows:[['S001','','','','']],mode:'prom
 repair:{modify:false,readFiles:true,issue:'',folder:'',script:'',duration:'',format:true},
  sweep:{board:'',assets:'',prompt:'',script:'',confirm:''},
  manuals:{selectedId:'movie-camera',sourceMode:'library',path:'',prompt:'',promptName:'',runs:{},local:[],linkVersion:2,scopeOverrides:{}},
+ tools:{categories:[{id:'default',name:'未分类',builtin:true,order:0}],items:[]},
  library:{version:LIBVER,path:'',md:defaultMd},
  upgrade:{request:''},
 tab:0
@@ -775,7 +809,7 @@ let state;
 try{state=JSON.parse(localStorage.getItem(LS)||'null')}catch{}
 const base=defaults();
 const legacyManualState=!state||typeof state.manuals?.prompt!=='string';
-if(state){state={...base,...state,settings:{...base.settings,...state.settings},gen:{...base.gen,...state.gen},board:{...base.board,...state.board},repair:{...base.repair,...state.repair},sweep:{...base.sweep,...state.sweep},manuals:{...base.manuals,...state.manuals},library:{...base.library,...state.library}}}
+if(state){state={...base,...state,settings:{...base.settings,...state.settings},gen:{...base.gen,...state.gen},board:{...base.board,...state.board},repair:{...base.repair,...state.repair},sweep:{...base.sweep,...state.sweep},manuals:{...base.manuals,...state.manuals},tools:{...base.tools,...state.tools},library:{...base.library,...state.library}}}
 else state=base;
 if(!state.navVersion){
  if(Number.isInteger(state.tab)&&state.tab>=2)state.tab-=1;
@@ -786,6 +820,11 @@ if(!state.navVersion){
 if((state.navVersion||0)<3){
  if(Number.isInteger(state.tab)&&state.tab>=2)state.tab+=1;
  state.navVersion=3;
+ persist();
+}
+if((state.navVersion||0)<4){
+ if(Number.isInteger(state.tab)&&state.tab>=4)state.tab+=1;
+ state.navVersion=4;
  persist();
 }
 state.board.mode=state.board.mode==='board'?'board':'prompt';
@@ -818,6 +857,9 @@ state.manuals.linkVersion=2;
 if(!state.manuals.runs||typeof state.manuals.runs!=='object'||Array.isArray(state.manuals.runs))state.manuals.runs={};
 if(!Array.isArray(state.manuals.local))state.manuals.local=[];
 if(!state.manuals.scopeOverrides||typeof state.manuals.scopeOverrides!=='object'||Array.isArray(state.manuals.scopeOverrides))state.manuals.scopeOverrides={};
+if(!Array.isArray(state.tools.categories))state.tools.categories=[{id:'default',name:'未分类',builtin:true,order:0}];
+if(!state.tools.categories.some(c=>c.id==='default'))state.tools.categories.unshift({id:'default',name:'未分类',builtin:true,order:0});
+if(!Array.isArray(state.tools.items))state.tools.items=[];
 if(!state.library||typeof state.library.md!=='string')state.library={...base.library};
 if(state.library.version!==LIBVER){
  if(state.library.md.trim()){
@@ -871,13 +913,14 @@ function speechText(){
 }
 
 function download(name,text,type='text/plain;charset=utf-8'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-const navItems=['一次生成','分镜修改','手册优化','排查扫尾','问题库管理','设置','持续升级'];
+const navItems=['一次生成','分镜修改','手册优化','排查扫尾','工具库','问题库管理','设置','持续升级'];
 const shapes={
  gen:'M3 4h18v16H3zM3 9h18M7 4v5M12 4v5M17 4v5M10 12l5 2.5-5 2.5z',
  board:'M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8M3 9h7M9 9v12M3 15h6M18.5 2.5l3 3-7.5 7.4-3.8.9.9-3.8z',
  repair:'M3 21l12-12m-2-4 6 6 3-3-6-6zM7 2v5M4.5 4.5h5M18 14v7M14.5 17.5h7M3 10v3M1.5 11.5h3',
  audit:'M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15M16 16l5 5M7.5 10.5l2 2 4-4',
  manual:'M5 3h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2Zm2 2v10h9M9 8h6M9 12h6M18 8l2 2-2 2',
+ tool:'M5 3h5v4H5zM14 3h5v4h-5zM5 11h5v4H5zM14 11h5v4h-5zM5 19h5v4H5zM14 19h5v4h-5zM3 5h2m-2 8h2m-2 8h2M17 5h2m-2 8h2m-2 8h2',
  library:'M4 4h4v16H4zM10 4h3v16h-3zM15 5l3-.8 3.5 15-3 .8z',
  gear:'M9.5 2h5l.5 2.7 2.2 1.2 2.5-.9 2.3 4-2.2 1.9v2.2L22 15l-2.3 4-2.5-.9-2.2 1.2-.5 2.7h-5L9 19.3l-2.2-1.2-2.5.9L2 15l2.2-1.9v-2.2L2 9l2.3-4 2.5.9L9 4.7zM15.5 12a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0',
  upgrade:'M4 16a9 9 0 1 1 3 3M4 21v-5h5M12 17V7m-4 4 4-4 4 4',
@@ -990,7 +1033,7 @@ let ui={color:'jade',dark:false,compact:false,preview:0,closed:{},groups:{},plai
 try{const value=JSON.parse(localStorage.getItem(uiKey));if(value)Object.assign(ui,value)}catch{}
 if(!Object.hasOwn(palettes,ui.color))ui.color='jade';
 function saveUI(){try{localStorage.setItem(uiKey,JSON.stringify(ui))}catch{$('saveState').textContent='外观未保存'}}
-const navIcons=['gen','board','manual','audit','library','gear','upgrade'];
+const navIcons=['gen','board','manual','audit','tool','library','gear','upgrade'];
 const groups=['创作流程','工作台管理'];
 const groupFor=i=>i<4?0:1;
 nav.innerHTML='<i id="navMark"></i>'+groups.map((label,k)=>
@@ -1037,7 +1080,7 @@ nav.querySelectorAll('.navLabel').forEach((b,i)=>b.onclick=()=>{ui.groups[i]=!ui
 nav.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
  const i=+b.dataset.i;
  drawer(false);
- if(i===state.tab){$('page').scrollTop=0;if(state.tab===4)showOut(resolveLibrary(state.library.md));return}
+ if(i===state.tab){$('page').scrollTop=0;if(state.tab===5)showOut(resolveLibrary(state.library.md));return}
  state.tab=i;ui.groups[groupFor(i)]=false;saveUI();persist();render();
 });
 const work=$('workspace'),grip=$('splitter');
@@ -1092,18 +1135,20 @@ function foldedCaption(i){
  const platform=()=>document.querySelector('.durationGrid+small.error')?'请检查时长':s.platform+' · '+rangeText(s.hardLow,s.hardHigh)+' 秒';
  const asset=[g.source?.trim()?'资料路径':'',g.script?.trim()?'剧本':'',g.assets?.trim()?'台账':''].filter(Boolean).join(' · ');
  const manualCap=manualCaption();
+ const toolCap=toolCaption();
  const titles=[
   [['第'+(g.ep.trim().replace(/^E/i,'')||1)+'回',g.sc.trim()?'第'+g.sc.trim()+'场':'整回',g.target.trim()].filter(Boolean).join(' · '),platform(),asset||'随对话提供',g.note.trim()?'含补充要求':g.folder.trim()?'指定目录':'默认目录'],
   [(state.board.rows?.length||0)+' 行',state.board.prompt.trim()?'沿用原稿':'按表生成'],
   manualCap,
   [sweepImport?sweepImport.groups.length+' 组 · 导入稿':q.prompt.trim()?'已粘贴提示词':'待提供资料',q.confirm.trim()?'已填确认项':'尚未确认'],
+  toolCap,
   [state.library.path.trim()?'已指定目录':'随对话提供','内置库 '+LIBVER],
   [platform(),s.ratio+' · '+s.style,'普通 '+rangeText(s.normalMin,s.normalMax)+' 字/秒'],
   [state.upgrade.request.trim()?'已填需求':'未填写']
  ];
  return titles[state.tab][i]||'';
 }
-const groupIcons=[['scope','clock','folder','sliders'],['board','doc'],['manual','check'],['audit','check'],['folder','library'],['clock','sliders','voice'],['upgrade']];
+const groupIcons=[['scope','clock','folder','sliders'],['board','doc'],['manual','check'],['audit','check'],['tool','folder'],['folder','library'],['clock','sliders','voice'],['upgrade']];
 function enhancePanels(){
  const page=$('page'),h1=page.querySelector('h1');
  if(!h1)return;
@@ -2676,6 +2721,162 @@ function buildSweep(confirmOnly,plan,full){
 }
 
 
+const DEFAULT_TOOL_CATEGORY={id:'default',name:'未分类',builtin:true,order:0};
+let toolData={categories:[{...DEFAULT_TOOL_CATEGORY}],items:[]};
+let toolPageState={visibleCount:20,query:'',category:'all',showHidden:false};
+let toolLoadingPromise=null,toolError='';
+function toolCaption(){
+ return [toolData.categories.length+' 个分类',toolData.items.length+' 个工具'];
+}
+function toolSaveLocal(){
+ state.tools={categories:toolData.categories,items:toolData.items};
+ persist();
+}
+async function loadTools(force=false){
+ if(!/^https?:$/.test(location.protocol)){
+  toolData={categories:state.tools.categories,items:state.tools.items};
+  return toolData;
+ }
+ if(toolLoadingPromise&&!force)return toolLoadingPromise;
+ toolLoadingPromise=(async()=>{
+  try{
+   const response=await fetch('/api/tools',{cache:'no-store',credentials:'same-origin',headers:{Accept:'application/json'}});
+   const type=(response.headers.get('content-type')||'').toLowerCase();
+   if(!type.includes('application/json'))throw new Error('云端工具库返回格式错误。');
+   if(!response.ok){
+    const data=await response.json().catch(()=>({error:'工具库读取失败。'}));
+    throw new Error(data.error||'工具库读取失败。');
+   }
+   const data=await response.json();
+   toolData={categories:Array.isArray(data.categories)?data.categories:[],items:Array.isArray(data.tools)?data.tools:[]};
+   toolError='';
+  }catch(error){toolError=error.message||'云端工具库暂不可用。';}
+  return toolData;
+ })();
+ return toolLoadingPromise;
+}
+async function toolRequest(method,path,body){
+ const response=await fetch(path,{method,cache:'no-store',credentials:'same-origin',headers:body===undefined?{Accept:'application/json'}:{'Content-Type':'application/json',Accept:'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+ const data=await response.json().catch(()=>({error:'云端工具库返回格式错误。'}));
+ if(!response.ok)throw new Error(data.error||'工具库操作失败。');
+ return data;
+}
+function toolCategoryName(id){
+ return toolData.categories.find(category=>category.id===id)?.name||'未分类';
+}
+function toolCardHTML(tool,dragEnabled){
+ const preview=(tool.content||'').replace(/\s+/g,' ').trim();
+ return '<article class="toolCard'+(tool.hidden?' hiddenCard':'')+'" data-id="'+esc(tool.id)+'" draggable="'+String(dragEnabled)+'">'+
+  '<div class="toolCardHead">'+(dragEnabled?'<span class="toolDrag" title="拖动排序">⠿</span>':'')+'<strong class="toolTitle">'+esc(tool.title)+'</strong></div>'+
+  '<div class="toolCatBadge">'+esc(toolCategoryName(tool.category))+'</div>'+
+  '<p class="toolPreview">'+esc(preview)+'</p>'+
+  '<div class="toolActions"><button class="toolCopy" data-copy="'+esc(tool.id)+'">一键复制</button><button class="toolUp" data-up="'+esc(tool.id)+'"'+(dragEnabled?'':' hidden')+'>上移</button><button class="toolDown" data-down="'+esc(tool.id)+'"'+(dragEnabled?'':' hidden')+'>下移</button><button class="toolHide" data-hide="'+esc(tool.id)+'">'+(tool.hidden?'显示':'隐藏')+'</button><button class="toolEdit" data-edit="'+esc(tool.id)+'">编辑</button><button class="toolDelete" data-delete="'+esc(tool.id)+'">删除</button></div></article>';
+}
+function renderTools(){
+ const online=/^https?:$/.test(location.protocol);
+ $('page').innerHTML='<h1>工具库</h1><p>分类展示可复制的常用工具文本。云端保存，桌面与手机均支持搜索、分类、拖动排序、隐藏和编辑。</p>'+
+  '<div class="toolToolbar"><input id="toolSearch" type="search" placeholder="搜索标题或正文中的任意字词"><label><input id="toolShowHidden" type="checkbox">显示已隐藏</label><button id="toolAdd" class="primary">新增工具</button><button id="toolCategories">管理分类</button></div>'+
+  '<div class="toolCats" id="toolCats"></div><div class="toolCount" id="toolCount"></div><div class="toolGrid" id="toolGrid"></div><div class="toolSentinel" id="toolSentinel"></div>'+
+  '<div class="toolModalBackdrop" id="toolModal" hidden><div class="toolModal"><h2 id="toolModalTitle">新增工具</h2><div class="toolForm"><label>分类<select id="toolCategory"></select></label><label>标题<input id="toolTitle" maxlength="80"></label><label>一键复制正文<textarea id="toolContent"></textarea></label><div class="bar"><button id="toolSave" class="primary">保存工具</button><button id="toolCancel">取消</button></div><p id="toolModalError" class="manualHint manualWarn"></p></div></div></div>'+
+  '<div class="toolModalBackdrop" id="toolCategoryModal" hidden><div class="toolModal"><h2>管理分类</h2><div class="toolForm"><div class="bar"><input id="toolNewCategory" maxlength="30" placeholder="新分类名称"><button id="toolNewCategorySave" class="primary">新增分类</button></div><div id="toolCategoryList"></div><div class="bar"><button id="toolCategoryClose">关闭</button></div><p id="toolCategoryError" class="manualHint manualWarn"></p></div></div></div>';
+ let editingId=null,dragId=null,observer=null;
+ const msg=(el,text)=>{el.textContent=text;el.classList.toggle('manualWarn',!!text)};
+ const filteredTools=()=>{
+  const query=(toolPageState.query||'').trim().toLowerCase();
+  return toolData.items.filter(tool=>(toolPageState.showHidden||!tool.hidden)&&(toolPageState.category==='all'||tool.category===toolPageState.category)&&(!query||(tool.title+' '+tool.content).toLowerCase().includes(query)));
+ };
+ function paint(){
+  const filtered=filteredTools(),visible=filtered.slice(0,toolPageState.visibleCount);
+  const catButtons=['<button data-cat="all" aria-pressed="'+String(toolPageState.category==='all')+'">全部 · '+toolData.items.length+'</button>'].concat(toolData.categories.map(category=>'<button data-cat="'+esc(category.id)+'" aria-pressed="'+String(toolPageState.category===category.id)+'">'+esc(category.name)+' · '+toolData.items.filter(tool=>tool.category===category.id).length+'</button>')).join('');
+  $('toolCats').innerHTML=catButtons;
+  $('toolCount').textContent='已显示 '+visible.length+' / 筛选 '+filtered.length+' · 共 '+toolData.items.length+' 个工具'+(toolError?'　'+toolError:'');
+  const dragEnabled=online||true;
+  $('toolGrid').innerHTML=visible.length?visible.map(tool=>toolCardHTML(tool,dragEnabled&&toolPageState.category==='all'&&!toolPageState.query.trim()&&!toolPageState.showHidden)).join(''):'<div class="toolEmpty">暂无工具。点击“新增工具”添加第一个可复制模块。</div>';
+  if($('toolSearch').value!==toolPageState.query)$('toolSearch').value=toolPageState.query;
+  $('toolShowHidden').checked=toolPageState.showHidden;
+  if(observer)observer.disconnect();
+  if(toolPageState.visibleCount<filtered.length){
+   observer=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting){toolPageState.visibleCount=Math.min(toolPageState.visibleCount+20,filtered.length);paint();}},{root:$('page'),rootMargin:'120px'});
+   observer.observe($('toolSentinel'));
+  }
+ }
+ function resetPage(){toolPageState.visibleCount=20;paint()}
+ async function refresh(){await loadTools(true);resetPage()}
+ async function mutate(action){
+  try{
+   if(online){await action();await loadTools(true);}
+   else {await action();toolSaveLocal();}
+   resetPage();
+  }catch(error){msg($('toolModalError'),error.message||'工具库操作失败。');}
+ }
+ async function copyTool(tool){
+  try{await navigator.clipboard.writeText(tool.content||'');}catch{const area=document.createElement('textarea');area.value=tool.content||'';document.body.append(area);area.select();document.execCommand('copy');area.remove();}
+ }
+ $('toolSearch').oninput=e=>{toolPageState.query=e.target.value;resetPage()};
+ $('toolShowHidden').onchange=e=>{toolPageState.showHidden=e.target.checked;resetPage()};
+ $('toolCats').onclick=e=>{const button=e.target.closest('[data-cat]');if(!button)return;toolPageState.category=button.dataset.cat;resetPage()};
+ $('toolAdd').onclick=()=>{editingId=null;$('toolModalTitle').textContent='新增工具';$('toolCategory').innerHTML=toolData.categories.map(category=>'<option value="'+esc(category.id)+'">'+esc(category.name)+'</option>').join('');$('toolTitle').value='';$('toolContent').value='';$('toolModalError').textContent='';$('toolModal').hidden=false;$('toolTitle').focus()};
+ $('toolCancel').onclick=()=>{$('toolModal').hidden=true;editingId=null};
+ $('toolSave').onclick=()=>mutate(async()=>{
+  const body={title:$('toolTitle').value.trim(),category:$('toolCategory').value,content:$('toolContent').value,hidden:false};
+  if(online)await toolRequest(editingId?'PUT':'POST',editingId?'/api/tools/'+encodeURIComponent(editingId):'/api/tools',body);
+  else if(editingId){const tool=toolData.items.find(item=>item.id===editingId);if(!tool)throw new Error('工具不存在。');Object.assign(tool,body,tool.hidden);tool.updatedAt=new Date().toISOString();}
+  else toolData.items.push({id:'local-'+Date.now(),...body,order:toolData.items.length,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+  $('toolModal').hidden=true;editingId=null;
+ });
+ $('toolCategories').onclick=()=>{$('toolNewCategory').value='';$('toolCategoryError').textContent='';renderToolCategoryList();$('toolCategoryModal').hidden=false};
+ function renderToolCategoryList(){
+  $('toolCategoryList').innerHTML=toolData.categories.map(category=>'<div class="qLine" data-cat-id="'+esc(category.id)+'"><input value="'+esc(category.name)+'" maxlength="30"'+(category.builtin?' disabled':'')+'><button data-rename="'+esc(category.id)+'"'+(category.builtin?' disabled':'')+'>改名</button><button data-delete-cat="'+esc(category.id)+'"'+(category.builtin?' disabled':'')+'>删除</button></div>').join('');
+ }
+ $('toolNewCategorySave').onclick=()=>mutate(async()=>{
+  const name=$('toolNewCategory').value.trim();if(!name)throw new Error('请输入分类名称。');
+  if(online){const result=await toolRequest('POST','/api/tool-categories',{name});await loadTools(true);}
+  else toolData.categories.push({id:'local-cat-'+Date.now(),name,order:toolData.categories.length,builtin:false,createdAt:new Date().toISOString()});
+  $('toolNewCategory').value='';renderToolCategoryList();$('toolCategoryError').textContent='';
+ });
+ $('toolCategoryList').onclick=e=>{
+  const id=e.target.dataset.rename||e.target.dataset.deleteCat;if(!id)return;
+  if(e.target.dataset.rename){
+   const input=e.target.closest('.qLine').querySelector('input'),name=input.value.trim();if(!name)return;
+   mutate(async()=>{if(online)await toolRequest('PUT','/api/tool-categories/'+encodeURIComponent(id),{name});else {const category=toolData.categories.find(item=>item.id===id);if(category)category.name=name;}}).then(renderToolCategoryList);
+  }else if(confirm('删除该分类？分类下仍有工具时不能删除。')){
+   mutate(async()=>{if(online)await toolRequest('DELETE','/api/tool-categories/'+encodeURIComponent(id));else {if(toolData.items.some(tool=>tool.category===id))throw new Error('该分类下仍有工具。');toolData.categories=toolData.categories.filter(item=>item.id!==id);}}).then(renderToolCategoryList);
+  }
+ };
+ $('toolCategoryClose').onclick=()=>{$('toolCategoryModal').hidden=true};
+ $('toolModal').addEventListener('click',e=>{if(e.target.id==='toolModal')$('toolModal').hidden=true});
+ $('toolCategoryModal').addEventListener('click',e=>{if(e.target.id==='toolCategoryModal')$('toolCategoryModal').hidden=true});
+ $('toolGrid').onclick=e=>{
+  const card=e.target.closest('.toolCard');if(!card)return;
+  const id=card.dataset.id,tool=toolData.items.find(item=>item.id===id);if(!tool)return;
+  if(e.target.closest('.toolCopy')){copyTool(tool);const button=e.target.closest('.toolCopy');button.textContent='已复制';setTimeout(()=>button.textContent='一键复制',1400);return}
+  if(e.target.closest('.toolEdit')){
+   editingId=id;$('toolModalTitle').textContent='编辑工具';$('toolCategory').innerHTML=toolData.categories.map(category=>'<option value="'+esc(category.id)+'"'+(category.id===tool.category?' selected':'')+'>'+esc(category.name)+'</option>').join('');$('toolTitle').value=tool.title;$('toolContent').value=tool.content;$('toolModalError').textContent='';$('toolModal').hidden=false;return;
+  }
+  if(e.target.closest('.toolHide')){mutate(async()=>{if(online)await toolRequest('PUT','/api/tools/'+encodeURIComponent(id),{title:tool.title,category:tool.category,content:tool.content,hidden:!tool.hidden});else tool.hidden=!tool.hidden;});return}
+  if(e.target.closest('.toolDelete')&&confirm('确定删除《'+tool.title+'》？')){mutate(async()=>{if(online)await toolRequest('DELETE','/api/tools/'+encodeURIComponent(id));else toolData.items=toolData.items.filter(item=>item.id!==id);});return}
+  if(e.target.closest('.toolUp')||e.target.closest('.toolDown')){
+   const all=toolData.items.slice().sort((a,b)=>a.order-b.order),index=all.findIndex(item=>item.id===id);
+   const target=index+(e.target.closest('.toolUp')?-1:1);if(target<0||target>=all.length)return;
+   [all[index],all[target]]=[all[target],all[index]];all.forEach((item,position)=>item.order=position);
+   mutate(async()=>{if(online)await toolRequest('POST','/api/tools/reorder',{ids:all.map(item=>item.id)});});return;
+  }
+ };
+ $('toolGrid').addEventListener('dragstart',e=>{const card=e.target.closest('.toolCard[draggable=true]');if(!card)return;dragId=card.dataset.id;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch{}});
+ $('toolGrid').addEventListener('dragend',e=>{document.querySelectorAll('.toolCard.dragging').forEach(item=>item.classList.remove('dragging'));dragId=null});
+ $('toolGrid').addEventListener('dragover',e=>{const card=e.target.closest('.toolCard[draggable=true]');if(!card)return;e.preventDefault();e.dataTransfer.dropEffect='move'});
+ $('toolGrid').addEventListener('drop',e=>{
+  const target=e.target.closest('.toolCard[draggable=true]');if(!target||!dragId||dragId===target.dataset.id)return;e.preventDefault();
+  const all=toolData.items.slice().sort((a,b)=>a.order-b.order),from=all.findIndex(item=>item.id===dragId),to=all.findIndex(item=>item.id===target.dataset.id);
+  if(from<0||to<0)return;const [moved]=all.splice(from,1);all.splice(to,0,moved);all.forEach((item,position)=>item.order=position);
+  mutate(async()=>{if(online)await toolRequest('POST','/api/tools/reorder',{ids:all.map(item=>item.id)});});dragId=null;
+ });
+ const initiallyLoaded=toolLoadingPromise;
+ paint();
+ loadTools().then(()=>{if(state.tab===4)resetPage()});
+}
+
+
 function renderLibrary(){
 const lib=state.library;
  $('page').innerHTML='<h1>问题库管理</h1><p>在「排查扫尾」分轮调用下方规则。完整版与排查版仍可单独导出。</p><section class="quality" id="qCatalog"></section>'+
@@ -2863,7 +3064,7 @@ function richPreview(text,error){
  const fragment=document.createDocumentFragment();
  jump.replaceChildren();anchors=[];
  // 只分割顶层指令和规则章节。输入和原稿按纯文本处理，原文始终由 outPreview 保存。
- const isLib=state.tab===4&&text.startsWith('# ');
+ const isLib=state.tab===5&&text.startsWith('# ');
  const chunks=isLib?text.split(/\n(?=## )/):text.split(/\n\n(?=【[^】\n]{1,28}】)/);
  let current=null;
  for(const chunk of chunks){
@@ -2933,8 +3134,8 @@ async function copyText(){
  }
 }
 function showOut(text,error=''){
- const title=['制作指令',state.board.mode==='board'?(state.board.alsoPrompt?'分镜与提示词修改指令':'分镜修改指令'):'提示词修改指令','手册优化指令','排查扫尾指令','问题库预览','制作参数','升级指令'];
- if(state.tab===4&&text.startsWith('【问题库采集】'))title[4]='问题库采集指令';
+ const title=['制作指令',state.board.mode==='board'?(state.board.alsoPrompt?'分镜与提示词修改指令':'分镜修改指令'):'提示词修改指令','手册优化指令','排查扫尾指令','工具库','问题库预览','制作参数','升级指令'];
+ if(state.tab===5&&text.startsWith('【问题库采集】'))title[5]='问题库采集指令';
  if(state.tab===2)title[2]=text.startsWith('【手册优化 · 按方案执行】')?'手册执行指令':'手册优化指令';
  if(state.tab===3)title[3]=text.startsWith('【排查扫尾 · 统一修改】')?'确认修改指令':'分阶段排查指令';
  const changed=sourceTab!==state.tab||$('outTitle').textContent!==title[state.tab];
@@ -2951,10 +3152,11 @@ function showOut(text,error=''){
 $('outCopy').onclick=copyText;
 function render(){
  body.classList.toggle("comparing",state.tab===1);
+ body.classList.toggle("toolPage",state.tab===4);
  if(!Number.isInteger(state.tab)||state.tab<0||state.tab>=navItems.length)state.tab=0;
  setNav();
- [renderGen,renderBoard,renderManualsClean,renderSweep,renderLibrary,renderSettings,renderUpgrade][state.tab]();
- if(state.tab!==1)enhancePanels();else queueMeters();
+ [renderGen,renderBoard,renderManualsClean,renderSweep,renderTools,renderLibrary,renderSettings,renderUpgrade][state.tab]();
+ if(state.tab!==1&&state.tab!==4)enhancePanels();else queueMeters();
 }
 tool('expand','expand','全屏预览');
 paintTheme();sizeLayout();drawer(false);render();

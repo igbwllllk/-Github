@@ -9,12 +9,14 @@
   "durable_objects": {
     "bindings": [
       { "name": "ONLINE_PRESENCE", "class_name": "OnlinePresence" },
-      { "name": "MANUAL_LIBRARY", "class_name": "ManualLibrary" }
+      { "name": "MANUAL_LIBRARY", "class_name": "ManualLibrary" },
+      { "name": "TOOL_LIBRARY", "class_name": "ToolLibrary" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["OnlinePresence"] },
-    { "tag": "v2", "new_sqlite_classes": ["ManualLibrary"] }
+    { "tag": "v2", "new_sqlite_classes": ["ManualLibrary"] },
+    { "tag": "v3", "new_sqlite_classes": ["ToolLibrary"] }
   ],
   "build": { "command": "node version.mjs check" },
   "assets": {

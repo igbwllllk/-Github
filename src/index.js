@@ -11,6 +11,10 @@ const MANUAL_PREFIX = "manual:";
 const MANUAL_ID_PATTERN = /^[a-z0-9][a-z0-9-]{1,47}$/u;
 const MANUAL_VERSION_PATTERN = /^\d+\.\d+\.\d+$/u;
 const MANUAL_MAX_BYTES = 96 * 1024;
+const TOOL_PREFIX = "tool:";
+const TOOL_CATEGORY_PREFIX = "category:";
+const TOOL_MAX_BYTES = 100 * 1024;
+const DEFAULT_TOOL_CATEGORY_ID = "default";
 const MANUAL_SCOPE_CODES = new Set([
   "shot_duration",
   "total_duration",
@@ -310,6 +314,168 @@ export class ManualLibrary {
   }
 }
 
+export class ToolLibrary {
+  constructor(ctx) {
+    this.ctx = ctx;
+    this.queue = Promise.resolve();
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    const parts = url.pathname.split("/").filter(Boolean);
+    const method = request.method;
+    const work = this.queue.then(async () => {
+      if (method === "GET" && parts.join("/") === "tools") return this.state();
+      if (method === "POST" && parts.join("/") === "tools") return this.createTool(await request.json());
+      if (method === "PUT" && parts[0] === "tools" && parts[1]) return this.updateTool(parts[1], await request.json());
+      if (method === "DELETE" && parts[0] === "tools" && parts[1]) return this.deleteTool(parts[1]);
+      if (method === "POST" && parts.join("/") === "tools/reorder") return this.reorder(await request.json());
+      if (method === "POST" && parts.join("/") === "tool-categories") return this.createCategory(await request.json());
+      if (method === "PUT" && parts[0] === "tool-categories" && parts[1]) return this.renameCategory(parts[1], await request.json());
+      if (method === "DELETE" && parts[0] === "tool-categories" && parts[1]) return this.deleteCategory(parts[1]);
+      return null;
+    });
+    this.queue = work.catch(() => {});
+    try {
+      const result = await work;
+      return result === null ? json({ error: "Not found" }, 404) : json(result);
+    } catch (error) {
+      return json({ error: error.message || "云端工具库暂不可用。" }, 503);
+    }
+  }
+
+  async readAll(prefix) {
+    return [...(await this.ctx.storage.list({ prefix })).values()];
+  }
+
+  async ensureDefault() {
+    const categories = await this.readAll(TOOL_CATEGORY_PREFIX);
+    if (categories.some((category) => category.id === DEFAULT_TOOL_CATEGORY_ID)) return;
+    await this.ctx.storage.put(TOOL_CATEGORY_PREFIX + DEFAULT_TOOL_CATEGORY_ID, {
+      id: DEFAULT_TOOL_CATEGORY_ID,
+      name: "未分类",
+      order: 0,
+      builtin: true,
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  async state() {
+    await this.ensureDefault();
+    const categories = (await this.readAll(TOOL_CATEGORY_PREFIX)).sort((a, b) => a.order - b.order);
+    const tools = (await this.readAll(TOOL_PREFIX)).sort((a, b) => a.order - b.order);
+    return { categories, tools };
+  }
+
+  async requireCategory(id) {
+    const category = await this.ctx.storage.get(TOOL_CATEGORY_PREFIX + id);
+    if (!category) throw new Error("工具所属分类不存在。");
+    return category;
+  }
+
+  cleanTool(input) {
+    const title = String(input?.title ?? "").trim();
+    const category = String(input?.category ?? "").trim();
+    const content = String(input?.content ?? "").replaceAll("\r\n", "\n");
+    if (!title || title.length > 80) throw new Error("工具标题长度应为 1 至 80 个字符。");
+    if (!category) throw new Error("请选择或创建工具分类。");
+    if (!content.trim()) throw new Error("工具正文不能为空。");
+    if (encoder.encode(content).length > TOOL_MAX_BYTES) throw new Error("工具正文不能超过 100 KB。");
+    return { title, category, content, hidden: Boolean(input?.hidden) };
+  }
+
+  async createTool(input) {
+    await this.ensureDefault();
+    const clean = this.cleanTool(input);
+    await this.requireCategory(clean.category);
+    const tools = (await this.readAll(TOOL_PREFIX)).sort((a, b) => a.order - b.order);
+    const now = new Date().toISOString();
+    const tool = {
+      id: crypto.randomUUID(),
+      ...clean,
+      order: (tools.at(-1)?.order ?? -1) + 1,
+      createdAt: now,
+      updatedAt: now,
+    };
+    await this.ctx.storage.put(TOOL_PREFIX + tool.id, tool);
+    return { tool };
+  }
+
+  async updateTool(id, input) {
+    const existing = await this.ctx.storage.get(TOOL_PREFIX + id);
+    if (!existing) throw new Error("工具不存在。");
+    const clean = this.cleanTool(input);
+    await this.requireCategory(clean.category);
+    const tool = { ...existing, ...clean, updatedAt: new Date().toISOString() };
+    await this.ctx.storage.put(TOOL_PREFIX + id, tool);
+    return { tool };
+  }
+
+  async deleteTool(id) {
+    if (!(await this.ctx.storage.get(TOOL_PREFIX + id))) throw new Error("工具不存在。");
+    await this.ctx.storage.delete(TOOL_PREFIX + id);
+    return { ok: true };
+  }
+
+  async reorder(input) {
+    const ids = Array.isArray(input?.ids) ? input.ids.map(String) : [];
+    const tools = await this.readAll(TOOL_PREFIX);
+    const map = new Map(tools.map((tool) => [tool.id, tool]));
+    if (ids.length !== tools.length || ids.some((id) => !map.has(id))) throw new Error("排序清单与云端工具不一致，请刷新后重试。");
+    for (let index = 0; index < ids.length; index += 1) {
+      const tool = map.get(ids[index]);
+      tool.order = index;
+      tool.updatedAt = new Date().toISOString();
+      await this.ctx.storage.put(TOOL_PREFIX + tool.id, tool);
+    }
+    return { ok: true };
+  }
+
+  async categoryNameExists(name, exceptId) {
+    const categories = await this.readAll(TOOL_CATEGORY_PREFIX);
+    return categories.some((category) => category.id !== exceptId && category.name.trim().toLowerCase() === name.trim().toLowerCase());
+  }
+
+  async createCategory(input) {
+    await this.ensureDefault();
+    const name = String(input?.name ?? "").trim();
+    if (!name || name.length > 30) throw new Error("分类名称长度应为 1 至 30 个字符。");
+    if (await this.categoryNameExists(name)) throw new Error("分类名称已存在。");
+    const categories = (await this.readAll(TOOL_CATEGORY_PREFIX)).sort((a, b) => a.order - b.order);
+    const category = {
+      id: "cat_" + crypto.randomUUID().replaceAll("-", ""),
+      name,
+      order: (categories.at(-1)?.order ?? -1) + 1,
+      builtin: false,
+      createdAt: new Date().toISOString(),
+    };
+    await this.ctx.storage.put(TOOL_CATEGORY_PREFIX + category.id, category);
+    return { category };
+  }
+
+  async renameCategory(id, input) {
+    const category = await this.ctx.storage.get(TOOL_CATEGORY_PREFIX + id);
+    if (!category) throw new Error("分类不存在。");
+    if (category.builtin) throw new Error("默认分类不能重命名。");
+    const name = String(input?.name ?? "").trim();
+    if (!name || name.length > 30) throw new Error("分类名称长度应为 1 至 30 个字符。");
+    if (await this.categoryNameExists(name, id)) throw new Error("分类名称已存在。");
+    const updated = { ...category, name, updatedAt: new Date().toISOString() };
+    await this.ctx.storage.put(TOOL_CATEGORY_PREFIX + id, updated);
+    return { category: updated };
+  }
+
+  async deleteCategory(id) {
+    const category = await this.ctx.storage.get(TOOL_CATEGORY_PREFIX + id);
+    if (!category) throw new Error("分类不存在。");
+    if (category.builtin) throw new Error("默认分类不能删除。");
+    const tools = await this.readAll(TOOL_PREFIX);
+    if (tools.some((tool) => tool.category === id)) throw new Error("该分类下仍有工具，请先移动或删除工具。");
+    await this.ctx.storage.delete(TOOL_CATEGORY_PREFIX + id);
+    return { ok: true };
+  }
+}
+
 function withNoStore(response) {
   const headers = new Headers(response.headers);
   headers.set("Cache-Control", "private, no-store");
@@ -336,15 +502,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const secretsReady = Boolean(env.LOGIN_EMAIL && env.LOGIN_PASSWORD && env.SESSION_SECRET);
+    const toolApi = url.pathname === "/api/tools" || url.pathname.startsWith("/api/tools/") || url.pathname === "/api/tool-categories" || url.pathname.startsWith("/api/tool-categories/");
     const tracksPresence =
       (request.method === "POST" &&
-        (url.pathname === "/api/login" || url.pathname === "/api/logout" || url.pathname === "/api/manuals")) ||
+        (url.pathname === "/api/login" || url.pathname === "/api/logout" || url.pathname === "/api/manuals" || toolApi)) ||
+      (["PUT", "DELETE"].includes(request.method) && toolApi) ||
       ((request.method === "GET" || request.method === "HEAD") &&
         (url.pathname === "/" ||
           url.pathname === "/workbench.html" ||
           url.pathname === "/api/session" ||
           url.pathname === "/api/presence" ||
-          url.pathname === "/api/manuals"));
+          url.pathname === "/api/manuals" ||
+          toolApi));
     const onlineCount = tracksPresence ? await touchPresence(request, env) : null;
 
     if (request.method === "POST" && url.pathname === "/api/login") {
@@ -430,8 +599,31 @@ export default {
       });
     }
 
-    if (request.method !== "GET" && request.method !== "HEAD") {
-      return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD, POST" } });
+    if (toolApi && ["GET", "POST", "PUT", "DELETE"].includes(request.method)) {
+      if (!secretsReady) return json({ error: "登录服务尚未完成配置，请联系管理员。" }, 503);
+      const session = await readSession(request, env.SESSION_SECRET);
+      if (!session) {
+        return json({ error: "登录已过期，请重新输入账号和密码。" }, 401, {
+          "Set-Cookie": expiredCookie(),
+        });
+      }
+      if (!env.TOOL_LIBRARY) return json({ error: "云端工具库尚未配置。" }, 503);
+      const stub = env.TOOL_LIBRARY.get(env.TOOL_LIBRARY.idFromName("global"));
+      const body = request.method === "GET" ? undefined : await request.text();
+      const internalPath = url.pathname.replace(/^\/api/u, "");
+      const response = await stub.fetch("https://tools.internal" + internalPath, {
+        method: request.method,
+        headers: request.method === "GET" ? undefined : { "Content-Type": "application/json" },
+        body,
+      });
+      return new Response(response.body, {
+        status: response.status,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
+
+    if (!["GET", "HEAD", "POST", "PUT", "DELETE"].includes(request.method)) {
+      return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD, POST, PUT, DELETE" } });
     }
 
     if (url.pathname === "/" && url.searchParams.get("expired") === "1") {

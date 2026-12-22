@@ -1,0 +1,21 @@
+{
+  "version": "10.1.25",
+  "previous": "10.1.24",
+  "notes": "新增云端工具库与分类管理，支持搜索、分页加载、复制、增删改、隐藏、拖拽排序和响应式布局。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "0fd9fb39aa6c6380eefbbcc1e12de73034fbce75a62713551336d85ac6eb5637",
+    "VERSION": "80f972bc495cf7d26674e615f4a58607a80ee08b1a27c2b5911b51a8e5166c91",
+    "site/index.html": "c21ed1b52fbfc7ec6171a854baff05274fda68005ced7fafc408589419c782a3",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "57b230d17a61e5d392c43be15ba71e3ff8f4c90b2c080eb29d4be5bb74c697ee",
+    "site/workbench.html": "46c0bc5087a2dcf63fcfa8765e207d76acdcbe2d76ff0bdb7c0c76ccfe30e08c",
+    "src/index.js": "cb87e27594737b59a7b07a7a2641075593fe7fd0128dbd4c6c5d8775fc835e7d",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "1223fe616b51a782de72c4320ae9b1aa46772043698ed139f50432b5204abb5c"
+  }
+}
