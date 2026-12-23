@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.28</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.29</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -480,7 +480,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.28</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.29</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -743,6 +743,8 @@ const ruleNumbers=new Map();
 for(const [n,line] of officialRules)ruleNumbers.set(ruleTopic(line),n);
 for(const [i,line] of legacyLines.entries())if(officialRules.has(i+1))ruleNumbers.set(ruleTopic(line),i+1);
 const libraryReplacements=new Map(Object.entries(legacyRules).map(([n,line])=>[line,officialRules.get(+n)??'']));
+// 2.0.8 只有前三个字段。按历史原文还原完整匹配表，不能只按题面覆盖手改内容。
+const threeFieldRules=legacyLines.slice(0,62);
 for(const [before,prefix] of previousFormatLines){
  const i=legacyLines.findIndex(line=>line.startsWith(prefix));
  if(i<0){
@@ -750,9 +752,14 @@ for(const [before,prefix] of previousFormatLines){
   if(line)libraryReplacements.set(before,line);
   continue;
  }
+ if(i<threeFieldRules.length&&before.includes('；验收：'))threeFieldRules[i]=before;
  const current=officialRules.get(i+1);
  libraryReplacements.set(before,current??'');
  if(current)ruleNumbers.set(ruleTopic(before),i+1);
+}
+for(const [i,line] of threeFieldRules.entries()){
+ const original=line.split('；验收：')[0];
+ libraryReplacements.set(original,officialRules.get(i+1)??'');
 }
 function upgradeLibraryFormat(markdown){
  const lines=defaultMd.split('\n');
@@ -776,23 +783,31 @@ function upgradeLibraryFormat(markdown){
   // 只有能从同份导出的变量说明反推原文时，才还原设置，保留改写过的条目。
   for(let i=tail.indexOf('、');i>=0;i=tail.indexOf('、',i+1)){
    const music=tail.slice(0,i),letter=tail.slice(i+1);
-   if(setTail===end.replace('{{music}}',()=>music).replace('{{letter}}',()=>letter)){
+   if([end,...libraryReplacements.keys()].some(template=>template.includes('{{music}}')&&setTail===template.replace('{{music}}',()=>music).replace('{{letter}}',()=>letter))){
     Object.assign(values,{music,letter});break;
    }
   }
   if(/^\d+(\.\d+)?[–-]\d+(\.\d+)?$/.test(hardRange)){
    replacements.set(header[0],lines.find(x=>x.startsWith('> 动态变量：')));
-   for(const line of [...legacyLines,...officialRules.values()].filter(x=>x.includes('{{'))){
+   for(const line of [...new Set([...libraryReplacements.keys(),...officialRules.values()])].filter(x=>x.includes('{{'))){
     replacements.set(line.replace(/\{\{(\w+)\}\}/g,(m,k)=>values[k]??m),replacements.get(line)??line);
    }
   }
  }
  const source=raw.split(/\r?\n/).filter(line=>replacements.get(line.trim())!=='').join('\n');
- return source.replace(/[^\r\n]+/g,line=>{
+ const upgraded=source.replace(/[^\r\n]+/g,line=>{
   if(/^- 条件：使用 [^；]+ 的参考音频或画布引用；问题：音频超额、空引用或只写角色名导致绑定错误；修改：遵守平台上限，必要时拆节点，引用写完整“\x40引用名”。$/.test(line))return upload;
   if(/^- 条件：每组成片提示词；问题：总时长超范围、漏标总时长或逐镜累加不等；修改：按真实耗时求和并在组首标注，使整组落入 [\d.–-]+ 秒、优先 [\d.–-]+ 秒。$/.test(line))return duration;
   return replacements.get(line.trim())??line;
  });
+ // 早期库没有版本与格式说明。全部非空行均来自原版时，补齐说明与正式排序。
+ if(!raw.includes('> 正式库版本：')&&/^# 问题库\s*$/m.test(raw)){
+  // 部分跨版升级会再次插入同名章节。仅合并重复标题，逐行核对正文。
+  const body=md=>md.split(/\r?\n/).filter((line,i,all)=>line.trim()&&(!line.startsWith('## ')||all.indexOf(line)===i)).sort().join('\n');
+  const earlyLayout=defaultMd.replace(/^> 正式库版本：.*$|^## 规则格式$|^每条规则使用同一行五字段：.*$/gm,'');
+  if(body(requiredLibraryRules(upgraded))===body(earlyLayout))return defaultMd;
+ }
+ return upgraded;
 }
 const requiredSections={"26":"## 动作接触与物理","63":"## 光影色彩与质感","64":"## 提示词表达与精简","65":"## 资产与参考","66":"## 特效变形与连续性","67":"## 特效变形与连续性","68":"## 资产与参考","69":"## 表演与可见范围","70":"## 表演与可见范围","71":"## 声音口型与音效","72":"## 时长与语速节奏","73":"## 空间构图与运镜","75":"## 动作接触与物理","76":"## 空间构图与运镜","77":"## 光影色彩与质感","78":"## 动作接触与物理"};
 function requiredLibraryRules(markdown){
@@ -904,12 +919,14 @@ if(!Array.isArray(state.tools.categories))state.tools.categories=[{id:'default',
 if(!state.tools.categories.some(c=>c.id==='default'))state.tools.categories.unshift({id:'default',name:'未分类',builtin:true,order:0});
 if(!Array.isArray(state.tools.items))state.tools.items=[];
 if(!state.library||typeof state.library.md!=='string')state.library={...base.library};
-if(state.library.version!==LIBVER){
+// 旧工作台可能已给三字段库写入新版号，修复标记独立于正式库版本。
+if(state.library.version!==LIBVER||!state.library.migratedThreeFields){
  if(state.library.md.trim()){
   state.library.md=requiredLibraryRules(upgradeLibraryFormat(state.library.md));
  }
   else state.library.md=defaultMd;
  state.library.version=LIBVER;
+ state.library.migratedThreeFields=true;
  persist();
 }
 state.library.md=requiredLibraryRules(state.library.md);
