@@ -1,0 +1,21 @@
+{
+  "version": "10.1.32",
+  "previous": "10.1.31",
+  "notes": "一次生成和 Q072 将单镜下限设为 1 秒，取消固定上限和强制拆镜，整组时长维持平台设置。正式库 2.0.14。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "16208e43288afb3ed67c4a3d15b1102318e5542e4e28e2b6dc6f421ef29b4ad5",
+    "VERSION": "82983e683f5f9904289af709a1869d4bc057ab767d54034fc20839210a59ea0a",
+    "site/index.html": "de505d97c74ada0bddd8453dab31f6119f7c996b16a420d57daa900f56cf9252",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "d4857262bc4e52d8500c393c294550bf89b56f03d792d1fa9d68a292d5a64457",
+    "site/workbench.html": "91dd43a4ecb0332a4cad7ea0cc1d30677c49493028eda35f25c974277078f150",
+    "src/index.js": "cb87e27594737b59a7b07a7a2641075593fe7fd0128dbd4c6c5d8775fc835e7d",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "1223fe616b51a782de72c4320ae9b1aa46772043698ed139f50432b5204abb5c"
+  }
+}
