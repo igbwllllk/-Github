@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.29</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.30</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -480,7 +480,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.29</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.30</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -1283,9 +1283,11 @@ function enhancePanels(){
 function scopeText(){
  const {ep,sc,target}=state.gen,episode=ep.trim().replace(/^E(?=\d+$)/i,'')||'1';
  const scene=sc.trim().replace(/[,，、\s]+/g,'、');
- const id='E'+episode.padStart(3,'0')+'-C'+(/^\d+$/.test(scene)?scene.padStart(3,'0'):'001')+'-S001';
+ const digits=value=>value.replace(/^0+(?=\d)/,'').padStart(2,'0');
+ const first=scene.match(/^C?(\d+)/i)?.[1]||'1';
+ const id='E'+digits(episode)+'-C'+digits(first)+'-G01-S01';
  return '第'+episode+'回'+(scene?'第'+scene+'场':'整回')+'。'+(target.trim()?'仅处理 '+target.trim()+'，沿用已定镜号和组号。':'')+
-  '镜号格式如 '+id+'，按实际回、场、镜编号，数字至少三位。每场新编从 S001 连排，跨组接续。';
+  '按实际回、场、组、镜编号，完整镜号如 '+id+'。各段数字用两位，不足补前导零，超过 99 保留实际位数。每场新编从 G01、S01 开始，换组递增组号，镜号跨组接续。分镜表、上传清单和逐镜正文使用同一完整镜号。';
 }
 function endLine(){
  return [state.settings.music,state.settings.letter].map(x=>String(x||'').trim().replace(/[。.!！]+$/,'')).filter(Boolean).map(x=>x+'。').join('');
@@ -1426,7 +1428,7 @@ function renderGen(){
  '<div class="panel"><h2>工作范围</h2><div class="grid3">'+
  '<div><label for="gEp">第几回</label><input id="gEp"></div>'+
  '<div><label for="gSc">场次 <small>留空为整回</small></label><input id="gSc" placeholder="如 1、3、5-8"></div>'+
- '<div><label for="gTarget">目标镜号或组号</label><input id="gTarget" placeholder="如 S001-S012 或 G001"></div>'+
+ '<div><label for="gTarget">目标镜号或组号</label><input id="gTarget" placeholder="如 E13-C04-G01-S01 或 G01"></div>'+
  '</div></div>'+
  platformPanel('g')+
  '<div class="panel"><h2>剧本与资产</h2>'+
@@ -1785,7 +1787,7 @@ function boardShotMatch(code,id){
  return code===id||code.endsWith('-'+id)||id.endsWith('-'+code);
 }
 function boardExcerpt(group,wanted){
- const shots=[...group.matchAll(/^[ \t　]*((?:E\d+-C\d+-)?S\d+)[　 \t：:（(]*(?=\d+(?:\.\d+)?\s*[-~～—–至]\s*\d+(?:\.\d+)?\s*秒)/gmi)];
+ const shots=[...group.matchAll(/^[ \t　]*((?:E\d+-C\d+-(?:G\d+-)?)?S\d+)[　 \t：:（(]*(?=\d+(?:\.\d+)?\s*[-~～—–至]\s*\d+(?:\.\d+)?\s*秒)/gmi)];
  const hits=shots.flatMap((m,i)=>wanted.some(id=>boardShotMatch(m[1],id))?[group.slice(m.index,shots[i+1]?.index).trim()]:[]);
  if(!hits.length)return group;
  const header=group.slice(0,shots[0].index).replace(/^[ \t　]*总时长[^\n]*\n?/m,'').trim();
@@ -1816,7 +1818,7 @@ function boardReference(raw,{ids,part,scope}){
   return hits.length===1?hits[0]:'';
  }
  const wanted=ids.split(/[\s,，、;；]+/).filter(Boolean);
- const codes=groups.map(g=>[...g.matchAll(/(?:^|[^a-z0-9-])((?:E\d+-C\d+-)?S\d+)(?![a-z0-9])/ig)].map(m=>m[1]));
+ const codes=groups.map(g=>[...g.matchAll(/(?:^|[^a-z0-9-])((?:E\d+-C\d+-(?:G\d+-)?)?S\d+)(?![a-z0-9])/ig)].map(m=>m[1]));
  if(groups.length===1&&!codes[0].length)return groups[0];
  const chosen=new Set();
  for(const id of wanted){
@@ -1877,7 +1879,7 @@ function readDelivery(source,name){
  const root=t.content;
  root.querySelectorAll('script,style,noscript,button').forEach(x=>x.remove());
  const rows=[...root.querySelectorAll('tr')].map(r=>[...r.cells].map(c=>c.textContent.trim()))
-  .filter(r=>r.length===5&&/^(?:E\d+-C\d+-)?S\d+$/i.test(r[0]));
+  .filter(r=>r.length===5&&/^(?:E\d+-C\d+-(?:G\d+-)?)?S\d+$/i.test(r[0]));
  const bodies=[...root.querySelectorAll('pre[data-prompt-body],section pre')].filter(p=>
   !p.closest('[data-quality-plan]')&&(p.hasAttribute('data-prompt-body')||(!p.closest('[data-upload-list]')&&!p.closest('section')?.querySelector('pre[data-prompt-body]')&&/总时长/.test(p.textContent))));
  const groups=bodies.map((pre,i)=>{
@@ -1961,7 +1963,7 @@ function auditSummary(reports){
   const list=hits.map(({group,shots})=>{
    const ids=new Map();
    for(const id of shots)ids.set(id,(ids.get(id)||0)+1);
-   const prefix=shots[0]?.match(/^E\d+-C\d+-/i)?.[0];
+   const prefix=shots[0]?.match(/^E\d+-C\d+-(?:G\d+-)?/i)?.[0];
    const sharedPrefix=prefix&&shots.every(id=>id.startsWith(prefix))?prefix:'';
    const label=group+(sharedPrefix?' · '+sharedPrefix.slice(0,-1):'');
    return '<div><b>'+esc(label)+'</b>'+[...ids].map(([id,n])=>esc(id.slice(sharedPrefix.length))+(n>1?' × '+n:'')).join('、')+'</div>';
@@ -1987,7 +1989,7 @@ function inspectDelivery(doc){
  const reports=doc.groups.map(g=>{
   const body=g.body, flags=[];
   const total=Number(body.match(/^\s*总时长[：:\s]*(\d+(?:\.\d+)?)\s*秒/)?.[1]);
-  const shots=[...body.matchAll(/^[ \t　]*((?:E\d+-C\d+-)?S\d+)[　 \t：:（(]*(\d+(?:\.\d+)?)\s*[-~～—–至]\s*(\d+(?:\.\d+)?)\s*秒/gmi)];
+  const shots=[...body.matchAll(/^[ \t　]*((?:E\d+-C\d+-(?:G\d+-)?)?S\d+)[　 \t：:（(]*(\d+(?:\.\d+)?)\s*[-~～—–至]\s*(\d+(?:\.\d+)?)\s*秒/gmi)];
   const pic=[...body.matchAll(/的图片(\d+)为锚定/g)],voice=[...body.matchAll(/音色以音频(\d+)为锚定/g)];
   if(!Number.isFinite(total))flags.push('首行缺总时长');
   else if(total<hardLow||total>hardHigh)flags.push('超出硬范围');
