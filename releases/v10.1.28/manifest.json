@@ -1,0 +1,21 @@
+{
+  "version": "10.1.28",
+  "previous": "10.1.27",
+  "notes": "整合一次生成的资产核对、动作与长台词规划，精简正式库至 55 条，通用 43 条与六项专项 12 条，旧编号和人工分镜修改保持不变。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "16208e43288afb3ed67c4a3d15b1102318e5542e4e28e2b6dc6f421ef29b4ad5",
+    "VERSION": "1307888cb945b1c3106bc898c59bfb1b2c2ce5beff0f6a5197015756033693a7",
+    "site/index.html": "12b364a590d278bda364d62f202a83fb1bb03f824c24a551b33b7a4d3ff9315b",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "2becd31d057f303135879bbdc9d754807498be83bdb9ceb213a9f4f976930767",
+    "site/workbench.html": "c750fb7ab29fd3179efdaa9969e5dfd7058e889b7a6ffedaeeba3b44d10ccea9",
+    "src/index.js": "cb87e27594737b59a7b07a7a2641075593fe7fd0128dbd4c6c5d8775fc835e7d",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "1223fe616b51a782de72c4320ae9b1aa46772043698ed139f50432b5204abb5c"
+  }
+}
