@@ -1,0 +1,21 @@
+{
+  "version": "10.1.33",
+  "previous": "10.1.32",
+  "notes": "一次生成以实际回场组镜编号和组内累计秒点编写逐组正文，移除固定示例时长。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "cf87803335ede1aaccaa230a70c403f774c104d8e2945312e95b98692238cc5b",
+    "README.md": "16208e43288afb3ed67c4a3d15b1102318e5542e4e28e2b6dc6f421ef29b4ad5",
+    "VERSION": "907d6527c98a41a4e0ba23c0a8ae787c9cca908d362c53417f57270e0b59e880",
+    "site/index.html": "964bd1ea8b5e88a3f6cbb4291d10c8e19f39cbeb69ec34e860f1a9c5a46bfd33",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "29ef1b1bcf73bd38c35c0d3432d70622e416d2a933d2ed0d430ba684c9bbb390",
+    "site/workbench.html": "f66a813107a5921c7fa5abfbfa7fc45c7b4eb9dc67485870c190ff3b5b1ad688",
+    "src/index.js": "cb87e27594737b59a7b07a7a2641075593fe7fd0128dbd4c6c5d8775fc835e7d",
+    "version.mjs": "8228136e04eaa6eb73bebbc1e6ae2f642e543662883dc97e2ad7dd710e21363f",
+    "wrangler.jsonc": "1223fe616b51a782de72c4320ae9b1aa46772043698ed139f50432b5204abb5c"
+  }
+}

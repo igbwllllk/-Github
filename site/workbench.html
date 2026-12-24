@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V10.1.32</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V10.1.33</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -480,7 +480,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.32</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V10.1.33</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -1284,12 +1284,8 @@ function enhancePanels(){
 function generationScope(){
  const {ep,sc,target}=state.gen,episode=ep.trim().replace(/^E(?=\d+$)/i,'')||'1';
  const scene=sc.trim().replace(/[,，、\s]+/g,'、');
- const digits=value=>value.replace(/^0+(?=\d)/,'').padStart(2,'0');
- const first=scene.match(/^C?(\d+)/i)?.[1]||'1';
- const id='E'+digits(episode)+'-C'+digits(first)+'-G01-S01';
- const description='第'+episode+'回'+(scene?'第'+scene+'场':'整回')+'。'+(target.trim()?'仅处理 '+target.trim()+'，沿用已定镜号和组号。':'')+
-  '按实际回、场、组、镜编号，完整镜号如 '+id+'。各段数字用两位，不足补前导零，超过 99 保留实际位数。每场新编从 G01、S01 开始，换组递增组号，镜号跨组接续。分镜表、上传清单和逐镜正文使用同一完整镜号。';
- return {id,description};
+ return '第'+episode+'回'+(scene?'第'+scene+'场':'整回')+'。'+(target.trim()?'仅处理 '+target.trim()+'，沿用已定镜号和组号。':'')+
+  '按实际回、场、组、镜编号。各段数字用两位，不足补前导零，超过 99 保留实际位数。每场新编从 G01、S01 开始，换组递增组号，镜号跨组接续。分镜表、上传清单和逐镜正文使用同一完整镜号。';
 }
 function endLine(){
  return [state.settings.music,state.settings.letter].map(x=>String(x||'').trim().replace(/[。.!！]+$/,'')).filter(Boolean).map(x=>x+'。').join('');
@@ -1314,13 +1310,13 @@ function sceneText(){
 }
 const directorBrief='你是一个国际电影导演与AI电影分镜大师，能熟练分析本次剧本的核心重点与核心表现方式，专业判断情绪变化和剪辑节奏，把一幕幕剧本画面编写成一组组节奏鲜明、剪辑流畅、叙事完整的视频片段。你尤其关注情绪如何通过表演传达，善于用丰富、大胆的运镜、前景遮挡和光圈虚化营造氛围与画面层次，放大情绪，增强视觉冲击力。每组至少安排一个镜头交代人物位置关系。拒绝段落式分镜设计，用丰富的反应镜头和细腻的表演强化剧本情绪。';
 
-function groupTemplate(id){
+function groupTemplate(){
  const {ratio,style}=state.settings;
  const [w,h]=ratio.split(':').map(Number);
  const frame=ratio+(w>h?'横屏':w<h?'竖屏':'方形');
  return [
-  '【逐组正文】每组只交一个独立纯文本代码块，严格按以下顺序和换行。组首七行，空一行后每镜三行，镜间空一行。只重复逐镜三行。替换所有示例、尖括号占位和编号，按实际内容填写。正文不加组标题、说明、额外字段或末行。',
-  '总时长：26.0秒',
+  '【逐组正文】每组只交一个独立纯文本代码块。组首七行，空一行后按实际镜数逐镜写三行，镜间空一行。每镜首行写本镜完整编号和组内起止秒点。按实际值替换全部〈占位内容〉及示例编号，去掉尖括号。正文不加组标题、说明、额外字段或末行。',
+  '总时长：〈本组各镜时长之和〉秒',
   '场景参考：场景名〈场景全称〉以文件名为〈文件名〉的图片1为锚定；',
   '人物参考：人物名〈人物全称〉以文件名为〈文件名〉的图片2为锚定；',
   '道具参考：道具〈道具全称〉以文件名为〈文件名〉的图片3为锚定；',
@@ -1328,7 +1324,7 @@ function groupTemplate(id){
   '画面风格：'+frame+'，〈项目帧率，如60fps〉，'+style+'。'+endLine(),
   '开场描述：〈时段、环境及陈设，人物位置关系、外观、朝向、表情、姿态、持物与明确的画面限制〉',
   '',
-  id+'　0.0–5.8秒',
+  'E〈回号〉-C〈场号〉-G〈组号〉-S〈镜号〉　〈起始秒点〉–〈结束秒点〉秒',
   '镜头：〈景别、焦段、景深、机位角度、构图与视觉重点〉',
   '表演与运镜：〈结合摄影机运动写完整表演、情绪变化、动作状态及同期人声和必要声音〉'
  ].join('\n');
@@ -1342,7 +1338,7 @@ function anchorRules(){
 }
 function shotWritingText(){
  return [
-  '【逐镜画面】上例只示范第一镜写法，完整交付须逐镜写到组末。总时长按实际求和，保留一位小数。每组从0.0秒连续计至总时长，起止秒点均保留一位小数。开场描述写出开镜时的具体画面，交代陈设数量与材质、人物服饰、神情及手中物件的初始状态，与首镜动作起势和前组末态一致，不预写后续事件。画面风格使用当前画幅和选定风格，帧率按项目，未指定则略去帧率。音乐和画面文字要求随画面风格写，不另起行。',
+  '【逐镜画面】每组首镜从 0.0 秒开始，后续每镜从上一镜的结束秒点开始。本镜结束秒点等于起始秒点加本镜实际时长，末镜结束秒点等于本组总时长。秒点和时长均保留一位小数。开场描述写出开镜时的具体画面，交代陈设数量与材质、人物服饰、神情及手中物件的初始状态，与首镜动作起势和前组末态一致，不预写后续事件。画面风格使用当前画幅和选定风格，帧率按项目，未指定则略去帧率。音乐和画面文字要求随画面风格写，不另起行。',
   '镜头写清这一镜怎样看、重点看什么。表演与运镜把摄影机变化和人物表演按发生顺序写在同一行，让观众看清情绪如何由一个反应转入下一个动作。',
   '表演与运镜中每次提及有图人物，必须逐字使用本组人物参考中的完整称呼并紧跟对应编号，格式为“人物全称（图片X）”，X填实际数字。不得简写、改写、换称或用代词代替，重复提及也要写全。全组纯画外发声者用完整称呼标明画外，不虚构图片。引号内的原话保持原样。',
   '动作、表情、状态描述一律不得省略或简写，只能在原有表演基础上更加丰富。把起始状态、动作展开、神情转折、对方反应与落定状态写具体，不能用情绪标签、动作概括、“同上”或“接上镜”替代。不得改变剧情、动作意图和原声。'
@@ -1488,7 +1484,7 @@ function renderGen(){
  bindPlatform('g');
 }
 function buildGen(){
- const {id,description}=generationScope();
+ const description=generationScope();
  const g=state.gen;
  const parts=[
   directorBrief,
@@ -1499,7 +1495,7 @@ function buildGen(){
   '每拍突出一至两个核心动作，先后累加，并行取较长耗时。核对空间、人物关系、屏幕方向、动作链和构图，能连拍先合并，不按句数或动作数切镜。蓄力、接触、受力与收势尽量连拍，攻守反转、新信息或重建空间才考虑换视角。不足 1 秒的节拍可并入相邻镜头，或按动作与语义调整切点。组超限先沿语义或动作停点调整未锁定的相邻边界。',
   '【避免字面误读】动作列、组首和逐镜正文中，易被误生为特效的修辞改写为实际受光、表演、空间变化或声音。普通窗光可写“靠窗一侧面部略亮，明暗过渡自然”。不堆否定词，不增编动作。保留真实光效和有意特效，台词与旁白逐字保留。意图不明在正文外询问。',
   '【五列分镜表】列名依次为分镜号、时长、运镜方式、动作、台词。仅表格使用这五列，一镜一行，秒数保留一位小数。动作列开头另述景别、机位与构图。不加注释或合计行。优先 .xlsx，无法生成时用 TSV 或 CSV。',
-  uploadText(),groupTemplate(id),anchorRules(),shotWritingText(),inlineSpeech(),
+  uploadText(),groupTemplate(),anchorRules(),shotWritingText(),inlineSpeech(),
   deliveryText(),genChecks(),qualityRequest(),saveText(g.folder)
  ];
  if(g.note.trim())parts.push('【本轮补充要求】\n'+g.note.trim());
