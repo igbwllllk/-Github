@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 const read=p=>fs.readFileSync(p,"utf8").replaceAll("\r\n","\n");
 const write=(p,s)=>fs.writeFileSync(p,s.replaceAll("\r\n","\n"));
 const current=read("VERSION").trim();
-assert.match(current,/^10\.1\.\d+$/);
+assert.match(current,/^(?:10\.1|11\.0)\.\d+$/);
 // V10.1.11 已用于本地目录整理，线上前版仍是 V10.1.10。
 const lastAssigned=current==="10.1.10"?"10.1.11":current;
-const next="10.1."+(Number(lastAssigned.split(".")[2])+1);
+const next=current==="10.1.33"?"11.0.0":lastAssigned.split(".").slice(0,2).join(".")+"."+(Number(lastAssigned.split(".")[2])+1);
 const [mode,source,...message]=process.argv.slice(2);
 function files(dir){
   return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{

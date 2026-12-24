@@ -1,0 +1,21 @@
+{
+  "version": "11.0.0",
+  "previous": "10.1.33",
+  "notes": "本地评审版：一次生成单 HTML，分镜修改按提示词选镜，优化 Seedance 2.5 制作指令",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "795a517db0e2d880144b649df4c0f80735c0d50eac54b511755782d930052dc6",
+    "README.md": "bafda31851fe755112545f322cc5e09d2e73df949dd0639fb81d17b8029bd907",
+    "VERSION": "7bd6bcbe3813e0cd55e0998053d182b7bc8c97dcfd0b85028e9f7f55af4ad61b",
+    "site/index.html": "64956ca0dd5c4c6e70e9312c14cb511d31d08e6e61d8ce67cb3c926bb441171c",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "9e622989119fdc87c329566abb365937eb26c1b0648848db5b5e209f2c9f4579",
+    "site/workbench.html": "8460da4d80f3fcca2bc36893c275fdeef7fd95bc4848dc2b567b018aacc94994",
+    "src/index.js": "cb87e27594737b59a7b07a7a2641075593fe7fd0128dbd4c6c5d8775fc835e7d",
+    "version.mjs": "22340b875aee4af1f9f9ea8f6888ac44741f1ff054495a11abcca2f4c679f1ff",
+    "wrangler.jsonc": "1223fe616b51a782de72c4320ae9b1aa46772043698ed139f50432b5204abb5c"
+  }
+}

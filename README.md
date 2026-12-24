@@ -55,3 +55,5 @@ Worker 使用签名的 HttpOnly、Secure 会话 Cookie。每次登录从成功�
 ## 仓库保护
 
 在 Settings → Rules → Rulesets 中为 `main` 添加规则，要求通过 Pull Request 更新，并禁止强制推送和删除分支。将写入权限仅给维护者，给 GitHub 账号开启双重验证。公开仓库中的源文件和历史记录始终可被任何人查看和下载。
+
+V11.0.0 为用户指定的大版本升级，前版 V10.1.33。本地验收后如需正式部署，先建 V11.0.1，按 --include-local 保留本地基线和线上前版。不覆盖历史快照。
