@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTRAY 斩光 · 分镜工作台 · V11.0.1</title>
+<title>CUTRAY 斩光 · 分镜工作台 · V11.0.2</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNVVFJBWSDmlqnlhYkiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjYiIGZpbGw9IiMwNjIzMjkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA5KSI+PHBhdGggZmlsbD0iIzY0ZmZkYSIgZD0iTTIgNTUgMjQgMTdRMzAgNyA0MiA3SDk5TDc2IDI4SDQwTDI1IDU0WiIvPjxwYXRoIGZpbGw9IiMxOWNjYjgiIGQ9Ik0yIDYySDI1TDMyIDc0SDcwTDk2IDU3IDc3IDg4UTczIDk0IDY0IDk0SDI1UTE5IDk0IDE1IDg2WiIvPjxwYXRoIGZpbGw9IiNmM2ZmZmIiIGQ9Ik00NSAzNSA3NSA1MCAzOCA2N1oiLz48L2c+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
@@ -479,7 +479,7 @@ body.comparing #workspace{grid-template-columns:minmax(0,1fr)}
 <path d="M106 0H155V12H138V50H123V12H106Z"/>
 <path d="M160 0H207V24L196 33 205 50H188L180 33H174V50H160ZM174 12V22H192L194 20V12Z"/>
 <path d="M209 50 231 0H249L270 50H254L251 42H229L225 50ZM233 31H247L240 13Z"/>
-<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V11.0.1</b></span></div>
+<path d="M256 0H273L285 19 298 0H315L292 32V50H278V32Z"/></g></svg><span>斩光 <b data-version>V11.0.2</b></span></div>
  </div>
  <nav id="nav" aria-label="工作台菜单"></nav>
  <canvas id="landscape" width="540" height="810" aria-hidden="true"></canvas>
@@ -859,7 +859,7 @@ function loadPlatform(s){
 }
 const defaults=()=>({
  settings:{platform:'Seedance2.5',...platformPresets['Seedance2.5'],ratio:'16:9',style:'3D国漫电影质感',unifiedLine:'16:9横屏，3D国漫电影质感。无背景音乐。无画面文字、字幕、标题。',slowMin:4,slowMax:5,normalMin:5,normalMax:6,fastMin:7,fastMax:8,music:'无背景音乐',letter:'无画面文字、字幕、标题',folder:''},
- gen:{note:'',folder:'',source:'',assetLedger:false,specials:[]},
+ gen:{episode:'',scenes:'',note:'',folder:'',source:'',assetLedger:false,specials:[]},
 board:{raw:'',prompt:'',note:'',folder:'',rows:[['S001','','','','']],mode:'prompt',scope:'auto',output:'independent',durationMode:'ai',duration:'',readFiles:true,format:false,alsoPrompt:false,bookName:'',edited:false,ids:'',part:'',partMode:'script',sourceFolder:'',assetNotes:''},
 repair:{modify:false,readFiles:true,issue:'',folder:'',script:'',duration:'',format:true},
  sweep:{board:'',assets:'',prompt:'',script:'',confirm:''},
@@ -1214,7 +1214,7 @@ function foldedCaption(i){
  const manualCap=manualCaption();
  const toolCap=toolCaption();
  const titles=[
-  [platform(),asset||'剧本另行提供',g.note.trim()?'含补充要求':g.folder.trim()?'指定目录':'默认目录'],
+  [platform()+' · '+(episodeNumber(g.episode)?'第'+episodeNumber(g.episode)+'集 · '+(g.scenes.trim()||'全部场次'):'请填写目标集数'),'统一要求',asset||'剧本另行提供',g.folder.trim()?'指定目录':'默认目录'],
   [state.board.prompt.trim()?'已载入提示词':'待提供提示词',state.board.ids.trim()?'已选镜号':'按范围修改'],
   manualCap,
   [sweepImport?sweepImport.groups.length+' 组 · 导入稿':q.prompt.trim()?'已粘贴提示词':'待提供资料',q.confirm.trim()?'已填确认项':'尚未确认'],
@@ -1292,8 +1292,14 @@ function enhancePanels(){
 
 // 制作指令与用户资料分开组装。
 
+function episodeNumber(value){
+ const m=String(value).normalize('NFKC').trim().match(/^(?:第\s*|E)?0*([1-9]\d*)\s*集?$/i);
+ return m?.[1]||'';
+}
 function generationScope(){
- return '以本次另行提供的剧本全文为范围。剧本标明回号、场次时沿用原标记。只提供一场或一个片段时，完整编写已提供的内容。按剧本已有编号沿用；需要新编时依剧情顺序生成连续组号和镜号，不虚构剧本中没有的回号或场次。';
+ const g=state.gen,ep=episodeNumber(g.episode),sc=g.scenes.trim();
+ const scene=/^\d+$/.test(sc)?'第'+sc+'场':sc||'全部场次';
+ return '目标集数：第'+ep+'集。目标场次：'+scene+'。只为目标集内'+(sc?'指定的场次':'全部场次')+'编写分组视频提示词，按剧本顺序输出。范围外内容仅供理解衔接。沿用剧本已有场次标记和编号，新编组号、镜号按剧情顺序连续排列。剧本明确与目标不符或找不到指定场次时，先请用户确认，不自行改换范围。';
 }
 function endLine(){
  const line=String(state.settings.unifiedLine||'').trim();
@@ -1391,8 +1397,9 @@ const fieldId=(prefix,key)=>prefix+key[0].toUpperCase()+key.slice(1);
 function platformPanel(prefix){
  const labels=Object.entries(platformPresets).map(([name,limit])=>
   '<button type="button" data-platform="'+name+'" aria-pressed="'+(state.settings.platform===name)+'"><strong>'+name+'</strong><small>'+rangeText(limit.hardLow,limit.hardHigh)+' 秒</small></button>');
- return '<div class="panel"><h2>平台与每组时长<span class="tag">全局同步</span></h2>'+
+ return '<div class="panel"><h2>平台与每组时长'+(prefix==='g'?' · 生成范围':'')+'<span class="tag">全局同步</span></h2>'+
   '<div class="platforms" role="group" aria-label="视频平台" id="'+prefix+'Platform">'+labels.join('')+'</div>'+
+  (prefix==='g'?'<div class="grid" style="margin:16px 0"><div><label for="gEpisode">目标集数 <small>必填</small></label><input id="gEpisode" required inputmode="numeric" placeholder="例如 30" aria-describedby="gScopeTip"></div><div><label for="gScenes">目标场次 <small>选填</small></label><input id="gScenes" placeholder="全部场次" aria-describedby="gScopeTip"></div></div><small id="gScopeTip">场次留空默认该集全部场次，也可填写第 5 场、6–8 场或 2、4、7 场。</small>':'')+
   durationInputs(prefix)+'<small id="'+prefix+'DurationState" role="status"></small></div>';
 }
 function bindPlatform(prefix){
@@ -1444,6 +1451,12 @@ function updateDuration(prefix){
   Object.assign(state.settings,next);
   persist();
  }
+ if(prefix==='g'){
+  const field=$('gEpisode'),issue=episodeNumber(field.value)?'':field.value.trim()?'目标集数请填写大于零的整数。':'请填写目标集数。';
+  field.setCustomValidity(issue);
+  field.setAttribute('aria-invalid',String(!!issue));
+  if(issue){showOut('',issue);return}
+ }
  showOut(prefix==='g'?buildGen():settingsText());
 }
 
@@ -1458,7 +1471,7 @@ function renderGen(){
  '<div class="panel"><h2>HTML 交付</h2><label for="gFolder">HTML 保存文件夹 <small>留空使用默认文件夹</small></label><input id="gFolder" placeholder="例如 E:\\桌面文件夹\\工作台\\成片"></div>'+
  '<fieldset class="panel"><legend>附带的质量建议专项 <small>只为本次勾选项生成正文区外建议</small></legend><div class="grid3" id="gSpecials">'+qualitySpecialOptions(g.specials)+'</div></fieldset>'+
  '<div class="panel"><label for="gNote">本轮补充要求 <small>可选，附在通用规则之后、剧本之前</small></label><textarea id="gNote" placeholder="填写本轮明确要求、锁定项或已批准调整"></textarea></div>';
- for(const k of ['source','folder','note']){
+ for(const k of ['episode','scenes','source','folder','note']){
   const input=$('g'+k[0].toUpperCase()+k.slice(1));
   input.value=g[k]||'';
   input.oninput=()=>{g[k]=input.value;persist();updateDuration('g')};
@@ -1475,9 +1488,10 @@ function renderGen(){
 }
 function buildGen(){
  const g=state.gen;
+ if(!episodeNumber(g.episode))return '';
  const parts=[
   directorBrief,
-  '【任务与范围】一次生成一段制作指令，剧本由用户另行提供。'+generationScope()+'目标平台为 '+state.settings.platform+'。共用导演与分镜规则，只带入当前平台时长硬范围及本轮明确提供、确实影响成稿的平台规则。',
+  '【任务与范围】'+generationScope()+'目标平台为 '+state.settings.platform+'。共用导演与分镜规则，只带入当前平台时长硬范围及本轮明确提供、确实影响成稿的平台规则。',
   '没有收到本次剧本时，只请求用户提供剧本，不生成示例或占位剧情。规划与格式核对在内部完成。',
   sceneText(),
   '【镜头取舍】同一段连续表演在平台时长上限内能自然完成时，优先写成一组。分组后检查相邻短组，能在上限内连贯呈现的就合并。剧情已自然收住时，不为凑时长拼入新事件。首次进入场景、人物位置改变或观众可能混淆方向时，用镜头交代空间关系；位置清楚且未变时跨组不强制重复。当叙事重点从说话人转到听者、从动作转到结果或出现需突出的细节时，可在变化发生处切镜；当前镜头已能清楚呈现时可继续拍，不按句数或动作数机械切镜。连续动作可以跨镜，切镜前后接准动作阶段、运动方向和接触位置，不重复发力或跳过决定结果的接触。每镜明确观众主要看什么，连续动作按先后写，并行动作分清主次。',
@@ -2909,7 +2923,7 @@ function projectData(data){
  }
  const draft={};
  for(const key of ['gen','board','sweep','settings','repair']){
-  const source=key==='board'?{scope:'auto',...data.board}:data[key];
+  const source=key==='gen'&&data.gen?{episode:'',scenes:'',...data.gen}:key==='board'?{scope:'auto',...data.board}:data[key];
   draft[key]=fields(source,model[key]);
  }
  draft.sweep.quality=reviewState(data.sweep.quality);
@@ -2959,7 +2973,7 @@ function bindBackup(){
     audit.groups.forEach((_,i)=>{if(typeof a.samples[i]==='string')audit.samples[i]=a.samples[i]});
    }
    if(!input.isConnected)return;
-   if(!confirm('恢复第 '+draft.gen.ep+' 回 · '+(draft.gen.sc||'整回')+'（'+new Date(meta.date).toLocaleString()+'）？\n'+(meta.wordName||'无 Word')+' / '+(draft.board.bookName||'无原表文件名')+'\n将替换当前项目草稿、临时导入和制作参数。未备份的内容将丢失，问题库保留。')){
+   if(!confirm('恢复'+(draft.gen.episode?'第'+draft.gen.episode+'集 · '+(draft.gen.scenes.trim()||'全部场次'):'未指定集数的项目')+'（'+new Date(meta.date).toLocaleString()+'）？\n'+(meta.wordName||'无 Word')+' / '+(draft.board.bookName||'无原表文件名')+'\n将替换当前项目草稿、临时导入和制作参数。未备份的内容将丢失，问题库保留。')){
     status.textContent='已取消恢复。';return;
    }
    const next={...state,...draft};
@@ -3122,7 +3136,7 @@ function showOut(text,error=''){
  $('copyState').textContent='';
  rawOut.value=text||'';rawOut.placeholder=error;
  $('outCopy').disabled=!!error||!rawOut.value;
- const count=error?(state.tab===1&&!$('bInvalid').textContent?'请选择范围':'请检查时长'):Array.from(rawOut.value).length.toLocaleString('zh-CN')+' 字';
+ const count=error?(state.tab===0&&error.includes('目标集数')?'请检查集数':state.tab===1&&!$('bInvalid').textContent?'请选择范围':'请检查时长'):Array.from(rawOut.value).length.toLocaleString('zh-CN')+' 字';
  $('outCount').textContent=count;
  $('mobilePreview').innerHTML=icon('read')+'预览与复制 <small>'+count+'</small>';
  richPreview(rawOut.value,error);chooseView();reader.scrollTop=top;rawOut.scrollTop=rawTop;
