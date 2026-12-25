@@ -1,0 +1,21 @@
+{
+  "version": "11.0.3",
+  "previous": "11.0.2",
+  "notes": "本地维护版，工作总则新增修改范围必读项，工作台仅递增版本标识",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "795a517db0e2d880144b649df4c0f80735c0d50eac54b511755782d930052dc6",
+    "README.md": "5a5cfdf198305f49b6e390c8b9ffe26a07d9cb65de4847428563fca785b01fdd",
+    "VERSION": "a2ee2b4f003ea29f2d31d56e970ff162c8d15698e97d36b747708558b9ea6a07",
+    "site/index.html": "6fc340bb39982827ea223d9f7906e91b927ca8260531edd7d5e700d63bb4a780",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "9712c71d0882d0729e405028f04d2ea9941576e1ddfef59ac9fc49f0f8cf0362",
+    "site/workbench.html": "911c3f0655d6a101a9f384e1ed2b598cf940b99e4442261a20b7ecb72c003dd1",
+    "src/index.js": "cb87e27594737b59a7b07a7a2641075593fe7fd0128dbd4c6c5d8775fc835e7d",
+    "version.mjs": "22340b875aee4af1f9f9ea8f6888ac44741f1ff054495a11abcca2f4c679f1ff",
+    "wrangler.jsonc": "1223fe616b51a782de72c4320ae9b1aa46772043698ed139f50432b5204abb5c"
+  }
+}
