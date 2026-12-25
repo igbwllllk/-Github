@@ -1,0 +1,22 @@
+{
+  "version": "11.0.6",
+  "previous": "11.0.2",
+  "basedOn": "11.0.5",
+  "notes": "问题库 2.0.17 按逐项确认更新通用与专项排查，删除九项旧规则，交付核对仅查 HTML，取消导入单镜不足一秒提示。",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "795a517db0e2d880144b649df4c0f80735c0d50eac54b511755782d930052dc6",
+    "README.md": "5a5cfdf198305f49b6e390c8b9ffe26a07d9cb65de4847428563fca785b01fdd",
+    "VERSION": "7fc808ef43354159e99100084f8bb9c1d81ce283a298ed6225f05d3a1661c94e",
+    "site/index.html": "e516092fefd86f49559698956227a10a4cc94d957e896403eb65df2afc712ca0",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "082cdadd6bafb06a54fdbf330e3c69a0521150deda06b25fa5a543bdc0541141",
+    "site/workbench.html": "4b7cb49111e77c0b5a444ce08f4ebf26bdf22285aad1d394d7461b1226c06255",
+    "src/index.js": "cb87e27594737b59a7b07a7a2641075593fe7fd0128dbd4c6c5d8775fc835e7d",
+    "version.mjs": "22340b875aee4af1f9f9ea8f6888ac44741f1ff054495a11abcca2f4c679f1ff",
+    "wrangler.jsonc": "1223fe616b51a782de72c4320ae9b1aa46772043698ed139f50432b5204abb5c"
+  }
+}
