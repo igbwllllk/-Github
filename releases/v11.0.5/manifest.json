@@ -1,0 +1,22 @@
+{
+  "version": "11.0.5",
+  "previous": "11.0.2",
+  "basedOn": "11.0.4",
+  "notes": "本地评审问题库 2.0.16，通用40项、专项12项，保留原编号，不部署",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/deploy-pages.yml": "3431de5658ee65fa2a85cf1cac1422190c13645e193b4d88469528f17d4699fc",
+    ".github/workflows/preserve-release.yml": "2baae4475c0c88ce7338df907b2d59a13052cdb85c28549e7e66375d999d0961",
+    "AGENTS.md": "795a517db0e2d880144b649df4c0f80735c0d50eac54b511755782d930052dc6",
+    "README.md": "5a5cfdf198305f49b6e390c8b9ffe26a07d9cb65de4847428563fca785b01fdd",
+    "VERSION": "3c75e23943cb6bcae0d0a52421d2a557110354faf84414d9b718f1101a218a35",
+    "site/index.html": "e314fa8bec5faacca72398614ef0bd859ffc74114d1dedc745b8f9561edee365",
+    "site/manuals/index.json": "fbe8c92bc50b420751dec0368f75d2edde9eb6ec5d39c098f24311e77f1c92db",
+    "site/manuals/movie-camera.md": "d18fe56bd8028ccc612af8005f9a1e5e113f3d672c188ef26869493eafccdd55",
+    "site/pages-preview.html": "550f82f08fac174359adfa59fa22bd4912214da4a1eb47cccab075af03a66186",
+    "site/workbench.html": "b74ce0a7aa631dc7508a5d8aa36a163fcaf7534ec8b1028cbb40d21bcf4c2e16",
+    "src/index.js": "cb87e27594737b59a7b07a7a2641075593fe7fd0128dbd4c6c5d8775fc835e7d",
+    "version.mjs": "22340b875aee4af1f9f9ea8f6888ac44741f1ff054495a11abcca2f4c679f1ff",
+    "wrangler.jsonc": "1223fe616b51a782de72c4320ae9b1aa46772043698ed139f50432b5204abb5c"
+  }
+}
